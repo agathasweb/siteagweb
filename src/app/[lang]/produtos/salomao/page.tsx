@@ -9,8 +9,9 @@ import { BotaoWhatsApp, WhatsAppFlutuanteSalomao } from '@/components/salomao/Wh
 import BarraCompra from '@/components/salomao/lp/BarraCompra'
 import MedicaoSalomao from '@/components/salomao/MedicaoSalomao'
 import { Compra, Confianca, Perguntas, TabelaPrecos } from '@/components/salomao/lp/Secoes'
-import { AntesDepois, AppFamilia, Avisos, ComoComeca, CtaFinal, Extras, FAQ_VENDA, FaixaConfianca, HeroVenda, PortariaVenda, TudoNumApp, diasDeOferta } from '@/components/salomao/lp/Venda'
+import { AntesDepois, AppFamilia, Avisos, ComoComeca, CtaFinal, Extras, FAQ_VENDA, FaixaConfianca, HeroVenda, PortariaVenda, TudoNumApp, diasDeOferta, VagasLancamento } from '@/components/salomao/lp/Venda'
 import { getRecaptchaSiteKey } from '@/lib/recaptcha'
+import { vagasLancamento } from '@/lib/db/salomao'
 
 /**
  * Salomão — app da escola (SaaS escolar). Venda só no Brasil: a página existe só em pt-BR.
@@ -44,6 +45,7 @@ export default async function SalomaoPage({ params, searchParams }: PageProps<'/
   const sp = await searchParams
   const dias = diasDeOferta()
   const oferta = dias !== null
+  const vagas = vagasLancamento()
   // Com a oferta no ar, o cupom já vem preenchido no checkout (quem chega com outro cupom na URL mantém o dele).
   const cupom = typeof sp.cupom === 'string' ? sp.cupom.slice(0, 30) : oferta ? 'SALOMAO30' : ''
   const pixelId = pixelSalomao()
@@ -59,7 +61,7 @@ export default async function SalomaoPage({ params, searchParams }: PageProps<'/
       <MedicaoSalomao clarityId={process.env.CLARITY_PROJECT_ID?.trim() || null} pixelId={pixelId} pagina="produto" />
 
       {/* Destino único de todos os anúncios (23/11/2026): página curta, uma promessa (testar a demo na hora) e o preço. */}
-      <HeroVenda dias={dias}
+      <HeroVenda dias={dias} vagas={vagas}
         acao={demo('Testar grátis agora', `${OURO} w-full sm:w-auto`)}
         acao2={<a href="#assinar" className="rounded-lg border border-white/30 px-6 py-3.5 text-center font-semibold text-white hover:border-white">Ver planos e preços</a>} />
       <FaixaConfianca />
@@ -71,11 +73,12 @@ export default async function SalomaoPage({ params, searchParams }: PageProps<'/
       <Confianca acao={<>{demo('Testar grátis agora')}{whats('confiança', 'Falar com um especialista')}</>} />
       <ComoComeca acao={<>{demo('Começar pelo teste grátis')}{whats('migração', 'Tirar dúvidas sobre a migração')}</>} />
       <Compra titulo={oferta ? 'Assine até 31/12 com 30% de desconto' : 'Comece hoje'} texto={<>
+        <div className="mb-4"><VagasLancamento vagas={vagas} /></div>
         <TabelaPrecos cupom={oferta} />
         {oferta && <p className="mt-2 text-xs text-slate-500">Valor com o cupom SALOMAO30 nos 3 primeiros meses do plano mensal; depois, o valor normal.</p>}
         <ul className="mt-5 space-y-1.5 text-sm">
           <li><strong className="text-[#1f2a44]">Preço fixo, não por aluno:</strong> com 250 alunos, sai a R$ 0,99 por aluno por mês{oferta ? ' (R$ 0,70 nos 3 primeiros meses)' : ''}.</li>
-          <li>Tudo incluso, sem módulo cobrado à parte e sem taxa de implantação.</li>
+          <li>Tudo incluso, sem módulo cobrado à parte e sem taxa de implantação nas 50 vagas de lançamento.</li>
           <li>Migração do sistema atual por nossa conta, sem custo.</li>
           <li>30 dias de garantia: não serviu, devolvemos o valor pago.</li>
           <li>Sem fidelidade: cancele quando quiser, sem multa.</li>
@@ -91,7 +94,7 @@ export default async function SalomaoPage({ params, searchParams }: PageProps<'/
       <Extras acao={whats('opcionais', 'Falar sobre os opcionais')} />
       <Perguntas itens={FAQ_VENDA} />
       <CtaFinal oferta={oferta} acao={<>{demo('Testar grátis agora', `${OURO} w-full sm:w-auto`)}{whats('fecho', 'Falar com um especialista', `${VERDE} w-full sm:w-auto`)}</>} />
-      <BarraCompra detalhe={oferta ? 'Até 31/12: 30% de desconto nos 3 primeiros meses' : 'R$ 249/mês até 250 alunos, sem taxa de implantação'} acao={demo('Testar grátis', 'shrink-0 rounded-lg bg-[#d4a72c] px-5 py-3 text-sm font-bold text-[#1f2a44]')} />
+      <BarraCompra detalhe={oferta ? 'Até 31/12: 30% de desconto nos 3 primeiros meses' : 'R$ 249/mês até 250 alunos, sem implantação nas vagas de lançamento'} acao={demo('Testar grátis', 'shrink-0 rounded-lg bg-[#d4a72c] px-5 py-3 text-sm font-bold text-[#1f2a44]')} />
     </main>
   )
 }

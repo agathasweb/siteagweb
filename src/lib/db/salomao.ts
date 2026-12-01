@@ -67,3 +67,26 @@ export function pendentesDeCriacao(): SubscriptionRow[] {
     )
     .all() as SubscriptionRow[];
 }
+
+/**
+ * Vagas da oferta de lançamento (01/12/2026, decisão do Gutto): 50 escolas com isenção da taxa de implantação
+ * do App nas Lojas. O contador é REAL: escolas fechadas fora do checkout (VAGAS_FORA_DO_CHECKOUT) + assinaturas
+ * do Salomão pagas no checkout. Fora do checkout hoje: Colégio Provérbios e a escola da Maira G. Basso (fechamento
+ * combinado). Se a Maira assinar pelo checkout, baixe para 1 para não contar duas vezes.
+ */
+export const VAGAS_LANCAMENTO = 50;
+const VAGAS_FORA_DO_CHECKOUT = 2;
+
+export function vagasLancamento(): { total: number; ocupadas: number; restantes: number } {
+  let pagas = 0;
+  try {
+    const r = db
+      .prepare(`SELECT COUNT(*) AS n FROM subscriptions WHERE category = 'salomao' AND status IN ('CONFIRMED','RECEIVED')`)
+      .get() as { n: number } | undefined;
+    pagas = r?.n ?? 0;
+  } catch {
+    pagas = 0;
+  }
+  const ocupadas = Math.min(VAGAS_LANCAMENTO, VAGAS_FORA_DO_CHECKOUT + pagas);
+  return { total: VAGAS_LANCAMENTO, ocupadas, restantes: VAGAS_LANCAMENTO - ocupadas };
+}

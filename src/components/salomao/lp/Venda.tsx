@@ -61,7 +61,27 @@ export function diasDeOferta(agora = new Date()): number | null {
   return Math.round((Date.parse(`${FIM_OFERTA}T00:00:00Z`) - Date.parse(`${hoje}T00:00:00Z`)) / 86_400_000)
 }
 
-export function HeroVenda({ acao, acao2, dias }: { acao: ReactNode; acao2?: ReactNode; dias: number | null }) {
+/** Isenção das 50 vagas de lançamento: só a taxa de implantação do Salomão. O App nas Lojas mantém a dele. */
+export const ISENCAO_LANCAMENTO = 'isenção da taxa de implantação'
+
+export type Vagas = { total: number; ocupadas: number; restantes: number }
+
+/** Contador das vagas de lançamento: número real (ver vagasLancamento em lib/db/salomao). */
+export function VagasLancamento({ vagas, escuro = false }: { vagas: Vagas; escuro?: boolean }) {
+  if (vagas.restantes <= 0) return null
+  const pct = Math.max(4, Math.round((vagas.ocupadas / vagas.total) * 100))
+  return (
+    <div className={`max-w-md rounded-xl border p-3 text-sm ${escuro ? 'border-white/15 bg-white/5 text-slate-200' : 'border-[#d4a72c]/40 bg-[#fbf6e6] text-slate-700'}`}>
+      <p><strong className={escuro ? 'text-white' : 'text-[#1f2a44]'}>Restam {vagas.restantes} de {vagas.total} vagas</strong> de lançamento com {ISENCAO_LANCAMENTO}.</p>
+      <div className={`mt-2 h-2 overflow-hidden rounded-full ${escuro ? 'bg-white/10' : 'bg-slate-200'}`} role="progressbar" aria-valuemin={0} aria-valuemax={vagas.total} aria-valuenow={vagas.ocupadas} aria-label="Vagas de lançamento ocupadas">
+        <div className="h-full rounded-full bg-[#d4a72c]" style={{ width: `${pct}%` }} />
+      </div>
+      <p className={`mt-1 text-xs ${escuro ? 'text-slate-400' : 'text-slate-500'}`}>{vagas.ocupadas} {vagas.ocupadas === 1 ? 'escola já garantiu a vaga' : 'escolas já garantiram a vaga'}</p>
+    </div>
+  )
+}
+
+export function HeroVenda({ acao, acao2, dias, vagas }: { acao: ReactNode; acao2?: ReactNode; dias: number | null; vagas?: Vagas }) {
   const a = HERO
   const prazo = dias === null ? '' : dias === 0 ? ' · termina hoje' : dias === 1 ? ' · falta 1 dia' : ` · faltam ${dias} dias`
   return (
@@ -73,13 +93,14 @@ export function HeroVenda({ acao, acao2, dias }: { acao: ReactNode; acao2?: Reac
           <p className={`mt-3 max-w-xl text-base leading-7 text-slate-200 sm:mt-5 sm:text-lg sm:leading-8 ${s.entra3}`}>{a.sub}</p>
           <p className={`mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 ${s.entra3}`}>
             <span className="text-2xl font-bold tabular-nums text-white sm:text-3xl">R$ 249<span className="text-base font-semibold text-slate-300">/mês</span></span>
-            <span className="text-sm text-slate-300">preço fixo até 250 alunos, sem taxa de implantação</span>
+            <span className="text-sm text-slate-300">preço fixo até 250 alunos, sem taxa de implantação nas vagas de lançamento</span>
           </p>
           {dias !== null && (
             <p className={`mt-2 inline-flex items-center gap-2 rounded-full bg-[#d4a72c]/15 px-3 py-1 text-sm font-semibold text-[#f0cf73] ${s.entra3}`}>
               <span className={`h-2 w-2 rounded-full bg-[#d4a72c] ${s.pulso}`} aria-hidden /> 30% de desconto nos 3 primeiros meses{prazo}
             </p>
           )}
+          {vagas && <div className={`mt-3 ${s.entra3}`}><VagasLancamento vagas={vagas} escuro /></div>}
           <div className={`mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center ${s.entra3}`}>{acao}{acao2}</div>
         </div>
         {/* No celular a animação fica de fora: empurrava a prova social para baixo e quem chega do vídeo do
@@ -99,7 +120,7 @@ export function HeroVenda({ acao, acao2, dias }: { acao: ReactNode; acao2?: Reac
 export function FaixaConfianca() {
   const itens = [
     ['48 h', 'para a escola estar no ar'],
-    ['R$ 0', 'de implantação e de migração'],
+    ['R$ 0', 'de implantação (vagas de lançamento) e de migração'],
     ['30 dias', 'de garantia, com o valor de volta'],
     ['Sem multa', 'e sem fidelidade: cancele quando quiser'],
   ]
@@ -337,7 +358,7 @@ export function ComoComeca({ acao }: { acao?: ReactNode }) {
 export function Extras({ acao }: { acao?: ReactNode }) {
   const itens = [
     ['WhatsApp oficial da escola', 'Opcional', 'O número da escola na API oficial da Meta: aviso também pelo WhatsApp, vários atendentes, envio em massa e o WhatsApp continua no celular. Ativado pelo nosso suporte.'],
-    ['App nas lojas', 'R$ 2.749 + R$ 99/mês', 'O app com o nome da escola na App Store e na Google Play, na conta da própria escola. A aprovação das lojas leva de 45 a 90 dias: quem quer começar o ano letivo com ele precisa pedir agora.'],
+    ['App nas lojas', 'R$ 2.749 + mensalidade de R$ 349', 'O app com o nome da escola na App Store e na Google Play, na conta da própria escola. Tem taxa de implantação própria (não entra na isenção de lançamento) e o plano até 250 alunos passa de R$ 249 para R$ 349/mês. A aprovação das lojas leva de 45 a 90 dias: quem quer começar o ano letivo com ele precisa pedir agora.'],
     ['Domínio próprio', 'Adicional', 'O app no endereço da escola (app.suaescola.com.br). É o mesmo app, só muda o endereço.'],
     ['Catraca, facial, carteirinha e módulos novos', 'Sob projeto', 'Integração com catraca, reconhecimento facial, biometria e carteirinha, combinada com o nosso suporte. Módulo que serve a todas as escolas nós desenvolvemos sem custo; o que é só da sua escola recebe valor e prazo antes de começar.'],
   ]
@@ -370,7 +391,7 @@ export function CtaFinal({ acao, oferta }: { acao: ReactNode; oferta: boolean })
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Veja o Salomão funcionando agora, antes de falar com qualquer pessoa</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg leading-8 text-slate-200">Entre como diretor numa escola de exemplo, mande um aviso, chame um aluno na portaria e venda um lanche na cantina. Leva dois minutos.</p>
         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">{acao}</div>
-        <p className="mt-4 text-sm text-slate-300">30 dias de garantia · sem fidelidade · sem taxa de implantação{oferta ? ' · 30% de desconto até 31/12' : ''}</p>
+        <p className="mt-4 text-sm text-slate-300">30 dias de garantia · sem fidelidade · sem taxa de implantação nas vagas de lançamento{oferta ? ' · 30% de desconto até 31/12' : ''}</p>
       </div>
     </section>
   )
@@ -378,7 +399,7 @@ export function CtaFinal({ acao, oferta }: { acao: ReactNode; oferta: boolean })
 
 /** FAQ da página de vendas: objeções primeiro (preço, troca de sistema, cancelamento), detalhes depois. */
 export const FAQ_VENDA = [
-  ['Quanto custa? Tem taxa de implantação?', 'R$ 249 por mês para escolas com até 250 alunos e R$ 499 por mês até 500 alunos, com tudo incluso. Não há taxa de implantação nem de migração. No plano anual você paga 10 mensalidades e usa 12 meses.'],
+  ['Quanto custa? Tem taxa de implantação?', 'R$ 249 por mês para escolas com até 250 alunos e R$ 499 por mês até 500 alunos, com tudo incluso. Nas 50 vagas da oferta de lançamento não há taxa de implantação, e a migração é sempre sem custo. O app próprio nas lojas (opcional) tem taxa de implantação de R$ 2.749 e o plano até 250 alunos passa para R$ 349/mês. No plano anual você paga 10 mensalidades e usa 12 meses.'],
   ['E se a escola já usa outro sistema?', 'A migração é por nossa conta e sem custo: a escola manda o que usa hoje (exportação do sistema atual, planilhas ou PDFs), nós passamos alunos, turmas e responsáveis para o Salomão e acompanhamos a equipe na virada. Dá para começar pela portaria e pelos avisos e ir ligando o resto.'],
   ['Posso testar antes de assinar?', 'Pode, agora mesmo e sem falar com ninguém: o botão “Testar grátis” abre na hora uma escola de exemplo, e você entra como diretor e como família. Não pede cartão. Depois, se quiser ver com a cara da sua escola, liberamos o Salomão com a logo e as cores da escola por 7 dias, sem custo: é só pedir pelo WhatsApp.'],
   ['E se não servir para a minha escola?', 'Você tem 30 dias de garantia: se o Salomão não servir, devolvemos o valor pago, sem burocracia. Basta pedir pelo WhatsApp ou por e-mail.'],
