@@ -63,21 +63,7 @@
     },
     "products": {
       "heading": "Nossos Produtos",
-      "subheading": "Soluções prontas e inovadoras para acelerar seu negócio",
-      "items": {
-        "hospedagemMoodle": {
-          "title": "Hospedagem Moodle",
-          "description": "Hospedagem especializada e otimizada exclusivamente para plataformas Moodle."
-        },
-        "hospedagemGerenciada": {
-          "title": "Hospedagem Gerenciada",
-          "description": "Hospedagem otimizada e segura para sites, sistemas e plataformas educacionais."
-        },
-        "voyia": {
-          "title": "Voyia",
-          "description": "Sistema de Gerenciamento de API Oficial do Whatsapp Cloud API para empresas."
-        }
-      }
+      "subheading": "Soluções prontas e inovadoras para acelerar seu negócio"
     },
     "reviews": {
       "heading": "Nossas Avaliações",
@@ -429,7 +415,7 @@
           "description": "Plataforma completa de gestão da API Oficial do WhatsApp Cloud API. Automação, multiatendimento e campanhas de marketing em uma única solução.",
           "features": [
             "Disparos em massa de campanhas",
-            "Chatbot inteligente e automações",
+            "Atendente Virtual com IA",
             "Sistema de multiatendentes",
             "Métricas e relatórios completos"
           ],
@@ -577,14 +563,14 @@
     "voyia": {
       "metadata": {
         "title": "Voyia — Plataforma WhatsApp Business API Oficial | Agathas Web",
-        "description": "Voyia é a plataforma brasileira de atendimento e vendas via WhatsApp Business API Oficial. Disparos em massa, multi-atendentes, chatbot e integração com IA — sem markup nas mensagens da Meta, 100% em BRL."
+        "description": "Voyia é a plataforma brasileira de atendimento e vendas via WhatsApp Business API Oficial. Disparos em massa, multi-atendentes, Atendente Virtual com IA e relatórios — sem markup nas mensagens da Meta, 100% em BRL."
       },
       "hero": {
         "badge": "API Oficial Meta · Powered by Agathas",
         "titlePrefix": "Atendimento e vendas no",
         "titleHighlight": "WhatsApp",
         "subtitle": "Sua operação na API Oficial, sem markup nas mensagens da Meta.",
-        "lead": "Voyia centraliza inbox multi-atendente, disparos em massa, chatbot, integração com IA e relatórios numa única plataforma — repassando as taxas oficiais da Meta sem nenhuma margem adicional.",
+        "lead": "Voyia centraliza inbox multi-atendente, disparos em massa, Atendente Virtual com IA e relatórios numa única plataforma — repassando as taxas oficiais da Meta sem nenhuma margem adicional.",
         "ctaPrimary": "Falar com equipe de vendas",
         "ctaSecondary": "Ver planos",
         "bullets": [
@@ -624,7 +610,7 @@
         },
         {
           "value": "IA",
-          "label": "BYO — Claude, GPT, Gemini"
+          "label": "Atendente Virtual incluso, pago por uso"
         },
         {
           "value": "BRL",
@@ -642,8 +628,8 @@
           },
           {
             "icon": "🤖",
-            "title": "Integração com IA — use o modelo que quiser",
-            "desc": "Conecte Claude, GPT, Gemini, DeepSeek ou outro modelo de sua escolha. Você usa seu próprio plano (pago ou gratuito) e o Voyia cuida da orquestração do atendimento. Sem aprisionamento de fornecedor."
+            "title": "IA pronta, sem chave de API",
+            "desc": "Você não contrata nem configura OpenAI, Gemini ou Claude: a IA já vem integrada ao Voyia. Paga só o que usar, em AGW (1 AGW = R$ 1,00), recarregado por PIX ou cartão no painel."
           },
           {
             "icon": "🇧🇷",
@@ -659,7 +645,7 @@
       },
       "features": {
         "heading": "Tudo que sua operação precisa",
-        "subheading": "Inbox, automação, chatbot, integração com IA, campanhas e relatórios numa única plataforma.",
+        "subheading": "Inbox, Atendente Virtual com IA, campanhas e relatórios numa única plataforma.",
         "items": [
           {
             "icon": "💬",
@@ -668,8 +654,8 @@
           },
           {
             "icon": "🤖",
-            "title": "Integração com IA (BYO)",
-            "desc": "Conecte seu modelo de IA preferido (Claude, GPT, Gemini, DeepSeek, etc.) com sua própria chave de API — gratuita ou paga, decisão sua. Voyia orquestra o atendimento sobre o modelo que você escolher."
+            "title": "Atendente Virtual com IA",
+            "desc": "Cada produto com suas próprias instruções. A IA identifica de onde veio o lead (anúncio da Meta, UTM, clique no site), atende, faz follow-up antes de a janela de 24h fechar e passa para um humano na hora certa."
           },
           {
             "icon": "📨",
@@ -678,8 +664,8 @@
           },
           {
             "icon": "🧠",
-            "title": "Chatbot configurável",
-            "desc": "Fluxos de chatbot que você monta sozinho, com base em templates prontos, tutoriais em vídeo e documentação passo-a-passo."
+            "title": "IA nos disparos",
+            "desc": "Quem responder ao modelo é atendido pela IA, com as instruções do disparo, follow-up automático e transferência para a equipe."
           },
           {
             "icon": "📊",
@@ -717,7 +703,7 @@
           },
           {
             "title": "Configure você mesmo",
-            "desc": "Importe contatos, monte equipes, templates e fluxos de chatbot usando os vídeos, tutoriais e documentação do Voyia. Autossuficiência total."
+            "desc": "Importe contatos, monte equipes, templates e as instruções do Atendente Virtual usando os vídeos, tutoriais e documentação do Voyia. Autossuficiência total."
           },
           {
             "title": "Comece a atender",
@@ -749,11 +735,10 @@
               "Sem multi-atendente",
               "Até 250 conversas armazenadas (alerta de limpeza após o limite)",
               "Até 1.000 contatos salvos",
-              "Chatbot básico (no-code)",
+              "Atendente Virtual com IA (pago por uso, em AGW)",
               "Respostas rápidas e templates",
               "Disparos em massa segmentados",
               "App iOS e Android",
-              "Sem integração com IA",
               "Suporte em português"
             ],
             "setupFee": true
@@ -770,7 +755,7 @@
               "Até 3 usuários / agentes",
               "1 número WhatsApp",
               "Multi-atendente com transferência e fila",
-              "Integração com IA (não nativa) — use Claude, GPT, Gemini, DeepSeek com sua própria chave",
+              "Atendente Virtual com IA (pago por uso, em AGW)",
               "Disparos em massa segmentados",
               "Relatórios avançados",
               "Conversas e contatos ilimitados"
@@ -788,7 +773,7 @@
               "Tudo do Profissional, mais:",
               "Até 5 usuários / agentes",
               "1 número WhatsApp",
-              "Integração com IA (não nativa) — use Claude, GPT, Gemini, DeepSeek com sua própria chave",
+              "Atendente Virtual com IA (pago por uso, em AGW)",
               "Dashboard de analytics e BI",
               "Templates avançados e variáveis dinâmicas",
               "Suporte em português"
@@ -870,12 +855,12 @@
             "a": "Sim, nos planos Starter e Profissional existe uma taxa única de instalação e configuração, cobrada à parte da mensalidade. O valor depende do seu cenário (número, migração, integrações) — consulte a nossa equipe de vendas antes de contratar. O plano Business não tem taxa de instalação."
           },
           {
-            "q": "Vocês ajudam a configurar o chatbot?",
-            "a": "Disponibilizamos toda a documentação, vídeos e tutoriais passo-a-passo para você configurar o chatbot por conta própria — o painel é desenhado para autossuficiência. Caso prefira que a Agathas faça a configuração personalizada por você, oferecemos esse serviço dedicado com custo adicional sob orçamento, baseado no escopo do seu fluxo."
+            "q": "Vocês ajudam a configurar o Atendente Virtual?",
+            "a": "O painel tem instruções passo a passo, um simulador para testar a IA antes de ligar e treino com cliente fictício, para você configurar por conta própria. Se preferir que a Agathas escreva as instruções e configure por você, oferecemos esse serviço sob orçamento."
           },
           {
-            "q": "Como funciona a integração com IA?",
-            "a": "Voyia se conecta ao modelo de IA da sua escolha (Claude, GPT, Gemini, DeepSeek, etc.) usando a sua própria chave de API — você decide se usa o plano gratuito ou pago do fornecedor. O Voyia orquestra a conversa, mantém contexto e transfere para humano quando necessário; o custo do modelo fica direto entre você e o fornecedor de IA, sem markup."
+            "q": "Como funciona a IA do Voyia?",
+            "a": "A IA já vem integrada: você não cadastra chave de API de nenhum fornecedor. O uso é pago com AGW, a moeda de IA da Agathas (1 AGW = R$ 1,00), comprada no painel por PIX ou cartão. Você escolhe o nível da IA (Econômica, Padrão ou Avançada) e o painel mostra a média gasta por resposta e o extrato. O Atendente Virtual atende por produto, retoma a conversa antes de a janela de 24h fechar e transfere para um humano quando necessário."
           },
           {
             "q": "Os dados ficam onde?",

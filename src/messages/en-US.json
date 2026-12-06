@@ -63,21 +63,7 @@
     },
     "products": {
       "heading": "Our Products",
-      "subheading": "Ready-made and innovative solutions to accelerate your business",
-      "items": {
-        "hospedagemMoodle": {
-          "title": "Moodle Hosting",
-          "description": "Specialized hosting optimized exclusively for Moodle platforms."
-        },
-        "hospedagemGerenciada": {
-          "title": "Managed Hosting",
-          "description": "Optimized and secure hosting for websites, systems and educational platforms."
-        },
-        "voyia": {
-          "title": "Voyia",
-          "description": "Official WhatsApp Cloud API management system for companies."
-        }
-      }
+      "subheading": "Ready-made and innovative solutions to accelerate your business"
     },
     "reviews": {
       "heading": "Our Reviews",
@@ -429,7 +415,7 @@
           "description": "Complete management platform for the Official WhatsApp Cloud API. Automation, multi-agent service, and marketing campaigns in a single solution.",
           "features": [
             "Mass campaign sending",
-            "Smart chatbot and automations",
+            "AI Virtual Agent",
             "Multi-agent system",
             "Complete metrics and reports"
           ],
@@ -564,14 +550,14 @@
     "voyia": {
       "metadata": {
         "title": "Voyia — Official WhatsApp Business API Platform | Agathas Web",
-        "description": "Voyia is the platform for sales and support on the Official WhatsApp Business API. Broadcasts, multi-agent inbox, chatbot and AI integration — no per-message markup on Meta fees."
+        "description": "Voyia is the Brazilian customer service and sales platform on the Official WhatsApp Business API. Bulk messaging, multi-agent inbox, AI Virtual Agent and reports — no markup on Meta messages, 100% in BRL."
       },
       "hero": {
         "badge": "Official Meta API · Powered by Agathas",
         "titlePrefix": "Sales and support on",
         "titleHighlight": "WhatsApp",
         "subtitle": "Your operation on the Official API — no markup on Meta's message fees.",
-        "lead": "Voyia centralizes multi-agent inbox, broadcasts, chatbot, AI integration and reports on a single platform — passing through Meta's official rates with zero added margin.",
+        "lead": "Voyia brings together a multi-agent inbox, bulk messaging, an AI Virtual Agent and reports in a single platform — passing on Meta's official rates with no extra margin.",
         "ctaPrimary": "Request a demo",
         "ctaSecondary": "See pricing",
         "bullets": [
@@ -611,7 +597,7 @@
         },
         {
           "value": "AI",
-          "label": "BYO — Claude, GPT, Gemini"
+          "label": "Virtual Agent included, pay per use"
         },
         {
           "value": "Stable",
@@ -629,8 +615,8 @@
           },
           {
             "icon": "🤖",
-            "title": "AI integration — use any model",
-            "desc": "Plug in Claude, GPT, Gemini, DeepSeek or any other model you prefer. Use your own provider plan (free or paid) and Voyia orchestrates the conversation. No vendor lock-in."
+            "title": "AI ready to go, no API key",
+            "desc": "You don't sign up for or configure OpenAI, Gemini or Claude: the AI is built into Voyia. You only pay for what you use, in AGW (1 AGW = R$ 1.00), topped up by PIX or card in the dashboard."
           },
           {
             "icon": "🌎",
@@ -646,7 +632,7 @@
       },
       "features": {
         "heading": "Everything your operation needs",
-        "subheading": "Inbox, automation, chatbot, AI integration, campaigns and analytics on a single platform.",
+        "subheading": "Inbox, AI Virtual Agent, campaigns and reports in a single platform.",
         "items": [
           {
             "icon": "💬",
@@ -655,8 +641,8 @@
           },
           {
             "icon": "🤖",
-            "title": "AI integration (BYO)",
-            "desc": "Connect your preferred AI model (Claude, GPT, Gemini, DeepSeek, etc.) using your own API key — free or paid, your choice. Voyia orchestrates the conversation on top of whatever model you pick."
+            "title": "AI Virtual Agent",
+            "desc": "Each product with its own instructions. The AI identifies where the lead came from (Meta ad, UTM, website click), handles the conversation, follows up before the 24-hour window closes and hands over to a human at the right time."
           },
           {
             "icon": "📨",
@@ -665,8 +651,8 @@
           },
           {
             "icon": "🧠",
-            "title": "Configurable chatbot",
-            "desc": "Chatbot flows you set up yourself, with ready-made templates, video walkthroughs and step-by-step documentation."
+            "title": "AI in campaigns",
+            "desc": "Anyone who replies to the template is handled by the AI, with the campaign's instructions, automatic follow-up and transfer to your team."
           },
           {
             "icon": "📊",
@@ -704,7 +690,7 @@
           },
           {
             "title": "Configure it yourself",
-            "desc": "Import contacts, set up teams, templates and chatbot flows using Voyia's videos, tutorials and documentation. Total self-sufficiency."
+            "desc": "Import contacts, set up teams, templates and the Virtual Agent's instructions using Voyia's videos, tutorials and documentation. Fully self-service."
           },
           {
             "title": "Start chatting",
@@ -736,10 +722,9 @@
               "No multi-agent",
               "Up to 250 stored conversations (cleanup alert at limit)",
               "Up to 1,000 saved contacts",
-              "Basic no-code chatbot",
+              "AI Virtual Agent (pay per use, in AGW)",
               "Quick replies and templates",
               "iOS and Android app",
-              "No AI integration",
               "English/Portuguese support"
             ],
             "setupFee": true
@@ -756,7 +741,7 @@
               "Up to 3 users / agents",
               "1 WhatsApp number",
               "Multi-agent with transfer and queue",
-              "AI integration (non-native) — use Claude, GPT, Gemini, DeepSeek with your own API key",
+              "AI Virtual Agent (pay per use, in AGW)",
               "Segmented broadcasts",
               "Advanced reports",
               "Unlimited conversations and contacts"
@@ -774,7 +759,7 @@
               "Everything in Professional, plus:",
               "Up to 5 users / agents",
               "1 WhatsApp number",
-              "AI integration (non-native) — use Claude, GPT, Gemini, DeepSeek with your own API key",
+              "AI Virtual Agent (pay per use, in AGW)",
               "Analytics and BI dashboard",
               "Advanced templates and dynamic variables",
               "English/Portuguese support"
@@ -856,12 +841,12 @@
             "a": "Yes, the Starter and Professional plans have a one-time installation and setup fee, charged separately from the monthly subscription. The amount depends on your scenario (number, migration, integrations) — check with our sales team before signing up. The Business plan has no setup fee."
           },
           {
-            "q": "Do you help configure the chatbot?",
-            "a": "We provide complete documentation, videos and step-by-step tutorials so you can configure the chatbot yourself — the panel is built for self-sufficiency. If you'd rather have Agathas do the personalized configuration for you, we offer that as a dedicated service for an additional fee, quoted by flow scope."
+            "q": "Do you help set up the Virtual Agent?",
+            "a": "The dashboard has step-by-step instructions, a simulator to test the AI before turning it on and training with a mock customer, so you can set it up yourself. If you'd rather have Agathas write the instructions and configure it for you, we offer that service on a quote basis."
           },
           {
-            "q": "How does the AI integration work?",
-            "a": "Voyia connects to the AI model you pick (Claude, GPT, Gemini, DeepSeek, etc.) using your own API key — you decide whether to use the provider's free or paid plan. Voyia orchestrates the conversation, keeps context and hands off to a human when needed; the model cost stays directly between you and the AI provider, with no markup."
+            "q": "How does Voyia's AI work?",
+            "a": "The AI comes built in: you don't register an API key from any provider. Usage is paid in AGW, Agathas' AI currency (1 AGW = R$ 1.00), bought in the dashboard by PIX or card. You choose the AI level (Economy, Standard or Advanced) and the dashboard shows the average spent per reply and a statement. The Virtual Agent works per product, picks the conversation back up before the 24-hour window closes and transfers to a human when needed."
           },
           {
             "q": "Where is the data stored?",

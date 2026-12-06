@@ -56,38 +56,8 @@ const serviceVisuals = [
   },
 ];
 
-const productVisuals = [
-  {
-    key: "hospedagemMoodle" as const,
-    href: "/produtos/hospedagem-moodle",
-    // Ícone próprio, não o logotipo da Moodle: a marca figurativa é registrada e usá-la
-    // sugere vínculo oficial que a Agathas não tem (não somos Moodle Partner). A palavra
-    // "Moodle" continua no texto, que é uso descritivo e legítimo.
-    image: "/assets/ead.webp",
-    imageAlt: "Hospedagem para plataformas EAD",
-    imageWidth: 452,
-    imageHeight: 356,
-    imageStyle: undefined as React.CSSProperties | undefined,
-  },
-  {
-    key: "hospedagemGerenciada" as const,
-    href: "/produtos/hospedagem-gerenciada",
-    image: "/assets/cloud.webp",
-    imageAlt: "Cloud Hosting",
-    imageWidth: 512,
-    imageHeight: 459,
-    imageStyle: undefined as React.CSSProperties | undefined,
-  },
-  {
-    key: "voyia" as const,
-    href: "/produtos/voyia",
-    image: "/assets/voyia.webp",
-    imageAlt: "Voyia",
-    imageWidth: 501,
-    imageHeight: 126,
-    imageStyle: { width: "200px", height: "auto" } as React.CSSProperties,
-  },
-];
+// Os cards de "Nossos Produtos" saem da mesma lista da página /produtos
+// (productsPages.index.items): produto novo cadastrado lá aparece aqui sozinho.
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -293,35 +263,29 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
 
           <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {productVisuals.map((product) => {
-              const item = t.products.items[product.key];
-              return (
-                <div key={product.key} className="feature-card bg-voyia-gray rounded-2xl p-4 text-center">
-                  <div className="mb-6">
-                    <div className="w-24 h-24 rounded-lg flex items-center justify-center mx-auto">
-                      <Image
-                        src={product.image}
-                        alt={product.imageAlt}
-                        width={product.imageWidth}
-                        height={product.imageHeight}
-                        className="w-20 h-auto object-contain"
-                        style={product.imageStyle}
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-                  <h3 className="text-xl font-semibold text-white mb-4">{item.title}</h3>
-                  <p className="text-gray-300 mb-6">{item.description}</p>
-                  <Link
-                    href={product.href}
-                    aria-label={dict.common.learnMoreAbout.replace("{topic}", item.title)}
-                    className="inline-block bg-voyia-blue hover:bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
-                  >
-                    {dict.common.learnMore}
-                  </Link>
+            {dict.productsPages.index.items.map((product) => (
+              <div key={product.href} className="feature-card bg-voyia-gray rounded-2xl p-4 text-center flex flex-col">
+                <div className="mb-6 h-24 flex items-center justify-center">
+                  <Image
+                    src={product.image}
+                    alt={product.title}
+                    width={300}
+                    height={100}
+                    className="max-h-20 max-w-[200px] w-auto h-auto object-contain"
+                    loading="lazy"
+                  />
                 </div>
-              );
-            })}
+                <h3 className="text-xl font-semibold text-white mb-4">{product.title}</h3>
+                <p className="text-gray-300 mb-6 flex-1">{product.description}</p>
+                <Link
+                  href={product.href}
+                  aria-label={dict.common.learnMoreAbout.replace("{topic}", product.title)}
+                  className="inline-block bg-voyia-blue hover:bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
+                >
+                  {dict.common.learnMore}
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>
