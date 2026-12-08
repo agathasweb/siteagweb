@@ -43,7 +43,7 @@ export const PRODUTO_BLOG: Record<ProdutoBlog, { href: string; titulo: string; t
   salomao: {
     href: "/produtos/salomao",
     titulo: "O app da sua escola, com a marca da escola",
-    texto: "Avisos com confirmação de leitura, cantina com PIX, portaria digital, diário infantil, notas e financeiro num app só.",
+    texto: "Matrícula online, avisos com confirmação de leitura, ocorrências, quadro de horários, cantina com PIX, portaria digital, notas e financeiro num app só.",
     botao: "Conhecer o Salomão",
   },
   moodle: {

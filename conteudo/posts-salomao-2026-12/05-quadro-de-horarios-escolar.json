@@ -1,0 +1,75 @@
+{
+  "slug": "quadro-de-horarios-escolar",
+  "source_locale": "pt-BR",
+  "status": "draft",
+  "article_type": "BlogPosting",
+  "category_slug": "gestao-escolar",
+  "money_page": "/produtos/salomao",
+  "search_intent": "informacional",
+  "cover_image": null,
+  "tags": [
+    "gestao-escolar",
+    "escola-particular",
+    "quadro-de-horarios",
+    "coordenacao-pedagogica",
+    "professores"
+  ],
+  "translations": [
+    {
+      "locale": "pt-BR",
+      "title": "Quadro de horários escolar: como montar sem choque de aulas",
+      "excerpt": "Professor em duas salas ao mesmo tempo nasce de uma troca de última hora. Veja como montar e manter a grade semanal da escola.",
+      "content": "Montar o quadro de horários escolar é o quebra-cabeça de todo início de ano: cada turma precisa da carga certa de cada disciplina, cada professor tem os dias em que pode dar aula, e basta uma troca para alguém ficar em duas salas ao mesmo tempo. Em muita escola, isso ainda é feito numa planilha que só uma pessoa entende. Neste guia eu mostro um método para montar a grade semanal, os erros que mais causam choque de horário e como publicar o resultado para professores e famílias.\n\n> **Resumo**\n>\n> - O quadro de horários escolar distribui as aulas de cada turma na semana, respeitando a carga de cada disciplina e a disponibilidade de cada professor.\n> - O erro mais comum é o choque: o mesmo professor em duas turmas no mesmo horário. Ele quase sempre nasce de uma troca feita depois.\n> - Comece pela grade (disciplina, professor e carga de cada turma), depois pelas restrições, e só então distribua as aulas.\n> - O professor precisa ver as próprias aulas; a família precisa ver o horário da turma. Os dois sem PDF desatualizado.\n> - No [Salomão](/produtos/salomao), você monta a semana de cada turma e o sistema avisa quando um professor fica em duas turmas no mesmo horário.\n\n## O que é um quadro de horários escolar\n\nO quadro de horários é a grade semanal de aulas de cada turma: em cada dia e em cada horário, qual disciplina e qual professor. Parece uma tabela simples, mas carrega várias regras ao mesmo tempo:\n\n- **Carga de cada disciplina.** O 6º ano tem cinco aulas de Português e duas de Arte por semana, por exemplo.\n- **Disponibilidade dos professores.** Quem trabalha em outra escola às terças, quem só pode de manhã.\n- **Professores compartilhados.** O mesmo professor de Educação Física atende várias turmas.\n- **Espaços.** Laboratório, quadra e sala de informática não cabem duas turmas ao mesmo tempo.\n- **Preferências pedagógicas.** Evitar duas aulas de Matemática seguidas na última hora da sexta, por exemplo.\n\nQuanto maior a escola, mais essas regras se cruzam. Numa escola com dez turmas e vinte professores, uma troca aparentemente inofensiva pode gerar um choque em outra turma que ninguém percebe até o primeiro dia de aula.\n\n### Quadro de horários e grade curricular não são a mesma coisa\n\nA **grade** (ou matriz curricular) diz o que cada turma estuda e quantas aulas por semana: disciplina, professor responsável e carga horária. O **quadro de horários** diz quando cada uma dessas aulas acontece. Primeiro vem a grade; depois, o quadro.\n\n## Por que o quadro de horários dá tanto trabalho\n\nTrês motivos explicam por que a montagem consome dias da coordenação:\n\n1. **As restrições se cruzam.** Mexer numa turma mexe nas outras que dividem os mesmos professores.\n2. **As mudanças continuam depois de pronto.** Professor que sai, professor que entra, turma nova aberta em fevereiro.\n3. **A planilha não avisa nada.** Ela aceita o mesmo nome em duas células do mesmo horário sem reclamar.\n\nO terceiro é o mais perigoso. Choque de horário raramente nasce na primeira versão, que costuma ser feita com cuidado. Ele nasce na troca de última hora, feita às pressas, sem conferir as outras turmas.\n\n## Passo a passo para montar o quadro de horários\n\n### 1. Feche a grade de cada turma\nPara cada turma: lista de disciplinas, professor de cada uma e número de aulas por semana. Sem isso, qualquer quadro é chute.\n\n### 2. Levante as restrições dos professores\nDias e turnos disponíveis, limite de aulas por dia, janelas que o professor não quer ter. Coloque por escrito e peça confirmação. Restrição falada no corredor é esquecida.\n\n### 3. Defina o formato da semana\nQuantos horários por turno, duração da aula, horário do intervalo. Isso define as \"células\" do quadro.\n\n### 4. Comece pelos casos mais difíceis\nProfessores que atendem muitas turmas e professores com pouca disponibilidade primeiro. Depois, os espaços disputados (quadra, laboratório). Os casos fáceis se encaixam no final.\n\n### 5. Distribua as aulas turma a turma\nPreenchendo a semana de cada turma e conferindo, a cada aula colocada, se o professor já está em outra turma naquele horário.\n\n### 6. Confira os choques antes de publicar\nMesmo professor em duas turmas no mesmo horário. Mesmo espaço com duas turmas. Carga incompleta (a turma ficou com quatro aulas de Português em vez de cinco).\n\n### 7. Publique para quem usa\nO professor precisa ver as próprias aulas, de todas as turmas, num lugar só. A família precisa ver o horário da turma do filho.\n\n### 8. Trate mudanças com o mesmo cuidado\nToda troca passa pela mesma conferência. É aqui que a planilha falha e o sistema ajuda.\n\n## Checklist do quadro de horários\n\n- Todas as turmas com a carga completa de cada disciplina.\n- Nenhum professor em duas turmas no mesmo horário.\n- Restrições de disponibilidade respeitadas.\n- Espaços compartilhados sem conflito.\n- Intervalos e horários de entrada e saída corretos.\n- Versão publicada para professores e famílias.\n- Data da última alteração conhecida por todos.\n\n## Erros comuns na montagem do horário\n\n- **Montar sem a grade fechada.** O professor ainda não foi contratado, a carga de Inglês ainda está em discussão. O quadro vira rascunho eterno.\n- **Confiar na memória para trocas.** \"Troquei a aula de Ciências com a de História na terça\" e esqueceu que o professor de História estava no 8º ano naquele horário.\n- **Publicar em PDF.** Primeira troca e o PDF já está errado. Família com horário errado manda o filho sem o material certo.\n- **Esquecer as janelas.** Professor com três horários vagos espalhados no dia fica insatisfeito, e professor insatisfeito pede para mudar o horário.\n- **Uma pessoa só sabe mexer.** Se a planilha depende de uma única coordenadora, as férias dela param a escola.\n\n## O horário na mão do professor e da família\n\nO quadro de horários só cumpre o papel quando chega a quem usa:\n\n- **Professor:** precisa da visão \"minhas aulas da semana\", com todas as turmas que atende. A planilha por turma obriga o professor a montar o próprio horário juntando várias abas.\n- **Família:** precisa do horário da turma do filho, para saber o que vai na mochila em cada dia e quando tem Educação Física.\n- **Coordenação:** precisa ver o quadro completo e conferir choques.\n\nQuando os três veem a mesma fonte, uma troca feita pela coordenação aparece para todos sem reenvio.\n\n## Exemplo: como uma troca gera choque de horário\n\nImagine uma escola com duas turmas de 6º ano e duas de 7º ano. O professor de História dá aula nas quatro. O quadro foi montado com cuidado em janeiro, e não há conflito.\n\nEm março, a professora de Ciências do 6º A pede para trocar a aula de terça às 9h por quinta às 9h, por causa de um curso. A coordenadora faz a troca: Ciências vai para quinta, e a aula de História que estava na quinta às 9h vai para terça às 9h no 6º A.\n\nO problema: na terça às 9h, o professor de História já estava no 7º B. Ninguém percebeu, porque a planilha do 6º A e a do 7º B estão em abas diferentes. Na terça seguinte, o 6º A fica sem professor, e o 7º B recebe um professor dividido entre duas salas.\n\nEsse tipo de erro não é falta de atenção da coordenação. É limitação da ferramenta. Uma conferência automática do professor em todas as turmas, a cada mudança, teria mostrado o choque antes de a troca valer.\n\n## O que perguntar ao escolher uma ferramenta de horários\n\nSe a escola está avaliando um sistema para o quadro de horários, estas perguntas ajudam:\n\n- **O quadro usa a grade cadastrada da turma?** Ou é preciso digitar professor e disciplina de novo em cada célula?\n- **O sistema avisa quando um professor fica em duas turmas no mesmo horário?** É a conferência mais importante.\n- **O professor tem uma visão das próprias aulas?** Com todas as turmas que ele atende, num lugar só.\n- **A família vê o horário da turma?** No mesmo canal em que recebe avisos e boletim.\n- **Mudanças aparecem na hora para todos?** Ou é preciso exportar e reenviar?\n- **O horário conversa com o resto?** Calendário, chamada e notas ligados à mesma turma e ao mesmo professor.\n\nTambém vale perguntar o que a ferramenta não faz. Se ela não gera o horário automaticamente a partir das restrições, isso não é necessariamente um problema: muitas escolas preferem montar a semana com critério pedagógico e ter o sistema conferindo os choques. O importante é saber o que esperar antes de contratar.\n\n## Como o Salomão resolve o quadro de horários escolar\n\nNo [Salomão](/produtos/salomao), sistema de gestão escolar da Agathas Web, o quadro de horários faz parte da estrutura acadêmica:\n\n- **Grade de cada turma** com disciplina, professor e carga horária, cadastrada na estrutura acadêmica.\n- **Montagem da semana de cada turma** no próprio sistema.\n- **Aviso de choque:** o sistema avisa quando um professor fica em duas turmas no mesmo horário.\n- **Professor vê as aulas dele**, de todas as turmas, num lugar só.\n- **Família vê o horário da turma** no app com a marca da escola.\n\nEle não substitui a decisão pedagógica da coordenação: quem decide onde cada aula fica é a escola. O que muda é que o sistema confere o choque a cada mudança, e o resultado chega na hora para professores e famílias. O mesmo sistema tem calendário escolar, chamada e notas, avisos e financeiro. Veja planos e o teste grátis na [página do Salomão](/produtos/salomao).\n\nSe você está organizando o próximo ano letivo, também vale ler sobre [boletim escolar online e chamada pelo celular do professor](/blog/boletim-escolar-online) e sobre [sistema de gestão escolar para a secretaria sair do papel](/blog/sistema-de-gestao-escolar-secretaria-sem-papel).\n\n## Conclusão: grade primeiro, conferência sempre\n\nUm quadro de horários escolar bem feito começa pela grade fechada, respeita as restrições levantadas por escrito, confere choques antes de publicar e trata cada troca com o mesmo cuidado. Publicado para professores e famílias numa fonte só, ele deixa de ser a planilha frágil de uma pessoa e vira parte da rotina da escola.\n\nQuer ver o quadro e o aviso de choque funcionando? [Teste o Salomão grátis](/produtos/salomao) e entre como diretor numa escola de exemplo.\n",
+      "meta_title": "Quadro de horários escolar: como montar sem choque",
+      "meta_description": "Quadro de horários escolar passo a passo: grade de cada turma, disponibilidade dos professores, como evitar choque de aulas e publicar a semana.",
+      "og_title": "Quadro de horários escolar: como montar sem choque de aulas",
+      "og_description": "Professor em duas salas ao mesmo tempo nasce de uma troca de última hora. Veja como montar e manter a grade semanal da escola.",
+      "twitter_card_type": "summary_large_image",
+      "focus_keyword": "quadro de horários escolar",
+      "secondary_keywords": "grade de horários escolar, horário de aulas, choque de horário professor, montar horário escolar, grade curricular da turma",
+      "cover_image_alt": "Coordenadora montando o quadro de horários semanal das turmas no computador"
+    }
+  ],
+  "faqs": [
+    {
+      "sort_order": 0,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "Como montar o quadro de horários de uma escola?",
+          "answer": "Primeiro, feche a grade de cada turma: disciplinas, professor de cada uma e número de aulas por semana. Depois, levante por escrito a disponibilidade dos professores e defina o formato da semana (horários por turno, intervalo). Comece pelos casos mais difíceis, como professores que atendem muitas turmas ou têm pouca disponibilidade, distribua as aulas turma a turma e confira os choques antes de publicar. Por fim, publique para professores e famílias e trate cada troca posterior com a mesma conferência."
+        }
+      ]
+    },
+    {
+      "sort_order": 1,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "O que é choque de horário?",
+          "answer": "É quando o mesmo professor fica marcado em duas turmas no mesmo dia e horário, ou quando o mesmo espaço (laboratório, quadra) recebe duas turmas ao mesmo tempo. Raramente nasce na primeira versão do quadro, que costuma ser feita com cuidado; quase sempre surge numa troca de última hora feita sem conferir as outras turmas. Planilhas não avisam esse tipo de conflito, por isso a conferência a cada mudança é essencial."
+        }
+      ]
+    },
+    {
+      "sort_order": 2,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "Qual a diferença entre grade curricular e quadro de horários?",
+          "answer": "A grade (ou matriz curricular) define o que cada turma estuda e quanto: quais disciplinas, com qual professor e quantas aulas por semana. O quadro de horários define quando cada uma dessas aulas acontece ao longo da semana. A grade vem primeiro: sem ela fechada, qualquer quadro de horários é provisório, porque a falta de um professor contratado ou uma carga ainda em discussão obriga a refazer a distribuição."
+        }
+      ]
+    },
+    {
+      "sort_order": 3,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "O sistema monta o horário sozinho?",
+          "answer": "Depende da ferramenta. No Salomão, a coordenação monta a semana de cada turma e o sistema avisa quando um professor fica em duas turmas no mesmo horário; a decisão de onde cada aula fica continua sendo da escola, que conhece as preferências pedagógicas e as restrições dos professores. Depois de montado, o professor vê as aulas dele e a família vê o horário da turma no app, sempre na versão atual."
+        }
+      ]
+    }
+  ]
+}

@@ -9,8 +9,10 @@ import { BotaoWhatsApp, WhatsAppFlutuanteSalomao } from '@/components/salomao/Wh
 import BarraCompra from '@/components/salomao/lp/BarraCompra'
 import MedicaoSalomao from '@/components/salomao/MedicaoSalomao'
 import { Compra, Confianca, Perguntas, TabelaPrecos } from '@/components/salomao/lp/Secoes'
-import { AntesDepois, AppFamilia, Avisos, ComoComeca, CtaFinal, Extras, FAQ_VENDA, FaixaConfianca, HeroVenda, PortariaVenda, TudoNumApp, diasDeOferta, VagasLancamento } from '@/components/salomao/lp/Venda'
+import { AntesDepois, AppFamilia, Avisos, ComoComeca, CtaFinal, Extras, FAQ_VENDA, FaixaConfianca, GestaoEscolar, HeroVenda, PortariaVenda, TudoNumApp, diasDeOferta, VagasLancamento } from '@/components/salomao/lp/Venda'
 import { getRecaptchaSiteKey } from '@/lib/recaptcha'
+import JsonLd from '@/components/JsonLd'
+import { pageSchemas } from '@/lib/structured-data'
 import { vagasLancamento } from '@/lib/db/salomao'
 
 /**
@@ -23,15 +25,18 @@ function pixelSalomao(): string | null {
   return id && /^\d{10,20}$/.test(id) ? id : null
 }
 
+const TITULO = 'Salomão — sistema de gestão escolar e app da escola, R$ 249/mês | Agathas Web'
+const DESCRICAO =
+  'Sistema de gestão escolar e app com a marca da escola: matrícula online, avisos com leitura, ocorrências, quadro de horários, portaria digital, cantina com PIX, notas e financeiro. Instalação em 48 horas, R$ 249/mês até 250 alunos. Teste grátis.'
+
 export async function generateMetadata({ params }: PageProps<'/[lang]/produtos/salomao'>): Promise<Metadata> {
   const { lang } = await params
   if (lang !== 'pt-BR') return {}
   const meta = buildPageMetadata({
     lang,
     path: '/produtos/salomao',
-    title: 'Salomão — sistema de gestão escolar e app da escola, R$ 249/mês | Agathas Web',
-    description:
-      'Sistema de gestão escolar e agenda digital com a marca da escola: avisos com leitura, WhatsApp oficial, portaria digital, cantina com PIX, diário infantil, notas e financeiro. No ar em 48 horas, R$ 249/mês até 250 alunos. Teste grátis.',
+    title: TITULO,
+    description: DESCRICAO,
   })
   return { ...meta, alternates: { canonical: meta.alternates?.canonical } }
 }
@@ -56,6 +61,8 @@ export default async function SalomaoPage({ params, searchParams }: PageProps<'/
 
   return (
     <main id="main-content" role="main" data-salomao-lp className="overflow-x-clip bg-white text-slate-900">
+      {/* Dados estruturados: o FAQ é o mesmo que a página mostra (FAQ_VENDA); sem preço no JSON-LD, que muda com a oferta. */}
+      <JsonLd data={pageSchemas({ lang, path: '/produtos/salomao', title: 'Salomão — Sistema de gestão escolar e app da escola', description: DESCRICAO, kind: 'SoftwareApplication', faq: FAQ_VENDA.map(([q, a]) => ({ q, a })) })} />
       <WhatsAppFlutuanteSalomao pixelId={pixelId} recaptchaSiteKey={recaptcha} />
       <SalomaoPixel pixelId={pixelId} valor={249} />
       <MedicaoSalomao clarityId={process.env.CLARITY_PROJECT_ID?.trim() || null} pixelId={pixelId} pagina="produto" />
@@ -70,6 +77,7 @@ export default async function SalomaoPage({ params, searchParams }: PageProps<'/
       <Avisos />
       <PortariaVenda />
       <AppFamilia />
+      <GestaoEscolar />
       <Confianca acao={<>{demo('Testar grátis agora')}{whats('confiança', 'Falar com um especialista')}</>} />
       <ComoComeca acao={<>{demo('Começar pelo teste grátis')}{whats('migração', 'Tirar dúvidas sobre a migração')}</>} />
       <Compra titulo={oferta ? 'Assine até 31/12 com 30% de desconto' : 'Comece hoje'} texto={<>

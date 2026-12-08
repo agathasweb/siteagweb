@@ -1,0 +1,75 @@
+{
+  "slug": "controle-de-estoque-de-uniforme-escolar",
+  "source_locale": "pt-BR",
+  "status": "draft",
+  "article_type": "BlogPosting",
+  "category_slug": "gestao-escolar",
+  "money_page": "/produtos/salomao",
+  "search_intent": "informacional",
+  "cover_image": null,
+  "tags": [
+    "gestao-escolar",
+    "escola-particular",
+    "financeiro-escolar",
+    "uniforme-escolar",
+    "controle-de-estoque"
+  ],
+  "translations": [
+    {
+      "locale": "pt-BR",
+      "title": "Controle de estoque de uniforme escolar: venda com recibo e caixa certo",
+      "excerpt": "Falta tamanho 10, sobra 16 e o caixa não fecha? Veja como controlar estoque e venda de uniforme, apostila e material na escola.",
+      "content": "O controle de estoque de uniforme escolar costuma ser lembrado só na volta às aulas, quando a fila se forma na secretaria, falta camiseta tamanho 10, sobra moletom tamanho 16 e ninguém sabe quanto entrou no caixa. Uniforme, apostila e material vendidos pela própria escola são dinheiro parado na prateleira e dinheiro entrando no balcão, e os dois precisam ser controlados. Neste guia eu mostro como organizar o estoque, registrar as vendas com recibo e ligar tudo ao financeiro.\n\n> **Resumo**\n>\n> - Controle de estoque de uniforme escolar é saber, a qualquer momento, quantas peças de cada item e tamanho existem, quanto entrou e quanto saiu.\n> - Cada peça deve ser cadastrada por item e tamanho (camiseta 8, camiseta 10...). Sem isso, o número total engana.\n> - Toda venda precisa baixar o estoque, gerar recibo e entrar no financeiro no mesmo movimento. Venda anotada à parte é onde o dinheiro some.\n> - Faça contagem física antes do pico de vendas e compare com o sistema.\n> - No [Salomão](/produtos/salomao), estoque e venda de uniforme, apostila e material ficam integrados ao financeiro, com recibo.\n\n## Por que a escola precisa controlar o estoque\n\nMuitas escolas particulares vendem diretamente às famílias itens como:\n\n- Uniforme (camiseta, bermuda, calça, moletom, agasalho).\n- Apostilas e material didático próprio.\n- Material de uso individual (kits, cadernos personalizados).\n- Itens de eventos (camiseta de formatura, festa junina).\n\nCada um desses itens é dinheiro investido antes de ser vendido. Sem controle, três coisas acontecem:\n\n1. **Compra errada.** A escola repõe o tamanho que já tinha e deixa faltar o que mais sai.\n2. **Perda sem explicação.** Peça que some, peça entregue sem pagamento, peça trocada sem registro.\n3. **Caixa que não fecha.** O dinheiro das vendas não bate com o que saiu da prateleira.\n\n### Uma observação sobre material de uso coletivo\n\nA Lei 9.870/1999, no **art. 1º, § 7º** (incluído pela Lei 12.886/2013), considera nula a cláusula contratual que obrigue o contratante \"ao pagamento adicional ou ao fornecimento de qualquer material escolar de uso coletivo dos estudantes ou da instituição\". O custo desse material deve estar na anuidade. Ou seja: a venda de uniforme e de material de uso individual é uma coisa; cobrar à parte por material coletivo é outra, e a lei não permite. Na dúvida sobre o que entra em cada categoria, consulte o jurídico da escola.\n\n## O que cadastrar no controle de estoque\n\n### Item e variação\nO erro clássico é cadastrar \"camiseta do uniforme: 120 unidades\". Cento e vinte de qual tamanho? O cadastro certo trata cada combinação como um item de estoque:\n\n| Item | Tamanho | Quantidade |\n|---|---|---|\n| Camiseta manga curta | 6 | 14 |\n| Camiseta manga curta | 8 | 22 |\n| Camiseta manga curta | 10 | 3 |\n| Camiseta manga curta | 12 | 31 |\n\nCom esse nível de detalhe, a falta do tamanho 10 aparece antes da fila.\n\n### Preço de venda\nDefina o preço de cada item. Se o preço muda de um ano para o outro, a venda antiga mantém o preço da época.\n\n### Entradas\nToda compra de fornecedor entra no estoque com data e quantidade. Isso permite saber quando chegou o lote e quanto foi comprado.\n\n### Saídas\nToda venda, troca, doação ou perda sai do estoque com o motivo. Só \"venda\" tem dinheiro associado, mas as outras saídas precisam existir para a conta fechar.\n\n## Passo a passo para organizar o estoque de uniforme\n\n1. **Faça uma contagem física.** Antes de qualquer sistema, conte o que existe, item por item, tamanho por tamanho.\n2. **Cadastre os itens com variação.** Camiseta 6, camiseta 8, e assim por diante. Apostila do 3º ano, apostila do 4º ano.\n3. **Lance o saldo inicial.** O resultado da contagem.\n4. **Defina quem vende.** Uma ou duas pessoas responsáveis pelo balcão. Muita gente vendendo multiplica erro.\n5. **Registre cada venda no sistema na hora.** Com baixa no estoque, recibo para a família e lançamento no financeiro.\n6. **Registre também trocas e perdas.** Troca de tamanho é saída de um item e entrada de outro.\n7. **Compare semanalmente no pico.** Na volta às aulas, confira o estoque físico com o sistema toda semana.\n8. **Use o histórico para comprar.** O que vendeu mais no ano passado indica o que comprar para o próximo.\n\n## Venda, recibo e financeiro: o mesmo movimento\n\nO ponto mais frágil do controle de estoque escolar é a separação entre a venda e o dinheiro. É comum ver três registros diferentes para a mesma camiseta:\n\n- Uma anotação no caderno do balcão.\n- Um recibo de papel preenchido à mão.\n- Um lançamento no financeiro, feito dias depois, quando alguém lembra.\n\nCada etapa separada é uma chance de erro. O ideal é um movimento só: a venda baixa o estoque, gera o recibo e entra no financeiro. Assim, o relatório de vendas, o saldo de estoque e o caixa contam a mesma história.\n\n### Recibo para a família\nO recibo protege as duas partes. A família tem a prova do pagamento; a escola tem o registro do que entregou. Recibo emitido pelo sistema também evita a caligrafia ilegível e o talão perdido.\n\n## Checklist do controle de estoque de uniforme escolar\n\n- Itens cadastrados por tamanho ou variação.\n- Saldo inicial lançado a partir de contagem física.\n- Entradas registradas a cada compra.\n- Vendas com baixa automática no estoque e recibo.\n- Venda lançada no financeiro na mesma hora.\n- Trocas, doações e perdas registradas com motivo.\n- Contagem física periódica e comparação com o sistema.\n- Responsáveis definidos pelo balcão.\n\n## Erros comuns na venda de uniforme pela escola\n\n- **Estoque sem tamanho.** O total parece suficiente, mas falta o tamanho que mais vende.\n- **Venda fiado sem registro.** \"Depois o pai paga\" vira prejuízo esquecido. Se a escola aceita pagar depois, isso precisa estar registrado como valor a receber.\n- **Troca sem registro.** A camiseta 8 voltou, a 10 saiu, e o estoque das duas ficou errado.\n- **Nunca contar o estoque.** O sistema só reflete a realidade se alguém confere de tempos em tempos.\n- **Dinheiro da venda misturado com o troco da cantina.** Caixas diferentes, controles diferentes.\n- **Comprar pelo olho.** Sem histórico de vendas, a compra do ano seguinte repete os erros do anterior.\n\n## E a apostila e o material?\n\nA mesma lógica vale para apostilas e material de uso individual, com um detalhe: apostila costuma ter uma por série e por ano letivo. Cadastre separadamente \"Apostila 5º ano – volume 1\" e \"volume 2\", e trate a sobra no fim do ano (devolução ao fornecedor, uso no ano seguinte ou baixa).\n\n## Exemplo: a semana da volta às aulas\n\nImagine uma escola com cerca de 300 alunos que vende o uniforme na própria secretaria. Em janeiro, ela faz o seguinte:\n\n1. **Na primeira semana de janeiro**, conta o estoque: camisetas, bermudas, calças e moletons, tamanho por tamanho. Lança o saldo no sistema.\n2. **Compara com o histórico** de vendas do ano anterior. Percebe que o tamanho 10 esgotou na segunda semana de fevereiro no ano passado e faz um pedido maior desse tamanho ao fornecedor.\n3. **Quando o lote chega**, registra a entrada com data e quantidade.\n4. **Na semana de volta às aulas**, duas pessoas ficam no balcão. Cada venda é registrada no sistema na hora: o estoque baixa, a família recebe o recibo e o valor entra no financeiro.\n5. **No fim de cada dia**, o caixa do balcão é conferido com o relatório de vendas.\n6. **Uma troca de tamanho** é registrada como devolução de um item e saída de outro.\n7. **No fim da semana**, uma contagem rápida dos itens que mais saíram confirma se o sistema bate com a prateleira.\n\nO resultado esperado é simples: o tamanho que mais vende não falta, o caixa fecha no mesmo dia e, em março, a escola sabe exatamente quanto vendeu e quanto sobrou para o restante do ano.\n\n## Indicadores para acompanhar\n\nCom estoque e vendas no sistema, alguns números passam a estar à mão:\n\n- **Itens mais vendidos por tamanho.** Base para a compra do ano seguinte.\n- **Itens parados.** Peças que não saem há meses ocupam espaço e dinheiro. Talvez valha uma promoção ou a devolução ao fornecedor.\n- **Divergências na contagem.** Diferenças frequentes entre o sistema e a prateleira apontam vendas não registradas ou trocas esquecidas.\n- **Faturamento das vendas por período.** Quanto a venda de produtos representa no caixa da escola.\n- **Trocas por motivo.** Muitas trocas do mesmo item podem indicar uma tabela de medidas mal explicada às famílias.\n\nNenhum desses indicadores exige relatório complexo. Exige que cada movimento tenha sido registrado no mesmo lugar.\n\n## Como o Salomão resolve o controle de estoque de uniforme\n\nO [Salomão](/produtos/salomao), sistema de gestão escolar da Agathas Web, tem estoque e venda de produtos dentro do mesmo sistema que cuida do financeiro da escola:\n\n- **Cadastro de produtos** como uniforme, apostila e material.\n- **Controle de estoque** com entradas e saídas.\n- **Venda com baixa no estoque**, integrada ao financeiro.\n- **Recibo** da venda.\n- **Perfis de acesso:** quem vê as vendas e o financeiro segue os perfis e as permissões que a escola definir.\n\nO mesmo sistema tem mensalidades, despesas, cartões de crédito da escola e conciliação bancária, então a venda de uniforme entra na mesma visão do caixa. Veja os planos e faça o teste grátis na [página do Salomão](/produtos/salomao).\n\nSe a sua escola também tem cantina, o post sobre [cantina escolar com PIX](/blog/cantina-escolar-pix-saldo-recarga) mostra como separar o crédito do lanche do resto. E para entender a gestão financeira mais ampla, vale ler sobre [inadimplência escolar na rematrícula](/blog/inadimplencia-escolar-rematricula-2027).\n\n## Conclusão: estoque por tamanho, venda com recibo, caixa que fecha\n\nControlar o estoque de uniforme escolar não exige um almoxarifado sofisticado. Exige cadastro por item e tamanho, saldo inicial confiável, venda que baixa o estoque e entra no financeiro com recibo, e contagem periódica. Com isso, a escola compra melhor, perde menos e fecha o caixa sem susto.\n\nQuer ver como funciona? [Teste o Salomão grátis](/produtos/salomao) e entre como diretor numa escola de exemplo.\n",
+      "meta_title": "Controle de estoque de uniforme escolar: guia",
+      "meta_description": "Controle de estoque de uniforme escolar: cadastro por tamanho, venda com recibo ligada ao financeiro, contagem física e erros que fazem o caixa não fechar.",
+      "og_title": "Controle de estoque de uniforme escolar: venda com recibo e caixa certo",
+      "og_description": "Falta tamanho 10, sobra 16 e o caixa não fecha? Veja como controlar estoque e venda de uniforme, apostila e material na escola.",
+      "twitter_card_type": "summary_large_image",
+      "focus_keyword": "controle de estoque de uniforme escolar",
+      "secondary_keywords": "venda de uniforme na escola, estoque de apostilas, controle de estoque escolar, recibo de venda escola, financeiro escolar",
+      "cover_image_alt": "Prateleira de uniformes escolares organizados por tamanho na secretaria da escola"
+    }
+  ],
+  "faqs": [
+    {
+      "sort_order": 0,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "Como controlar o estoque de uniforme da escola?",
+          "answer": "Comece com uma contagem física, item por item e tamanho por tamanho. Cadastre cada combinação como um item de estoque (camiseta 8, camiseta 10), lance o saldo inicial e registre toda entrada de fornecedor. Cada venda deve baixar o estoque, gerar recibo e entrar no financeiro no mesmo movimento. Trocas, doações e perdas também saem do estoque, com motivo. No pico da volta às aulas, compare o estoque físico com o sistema toda semana."
+        }
+      ]
+    },
+    {
+      "sort_order": 1,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "A escola pode vender uniforme diretamente às famílias?",
+          "answer": "Muitas escolas particulares vendem uniforme, apostila e material de uso individual. O que a Lei 9.870/1999 proíbe, no art. 1º, § 7º, é a cláusula contratual que obrigue a família a pagar à parte ou a fornecer material escolar de uso coletivo, cujo custo deve estar na anuidade. Questões como exclusividade de fornecedor e condições de venda devem ser avaliadas pelo jurídico da escola, à luz do contrato e do Código de Defesa do Consumidor."
+        }
+      ]
+    },
+    {
+      "sort_order": 2,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "Por que a venda precisa estar ligada ao financeiro?",
+          "answer": "Porque é na separação entre venda e dinheiro que as perdas aparecem. Quando a venda é anotada num caderno, o recibo sai de um talão e o lançamento no financeiro é feito dias depois, cada etapa é uma chance de erro. Num movimento só, a venda baixa o estoque, gera o recibo e entra no caixa, e o relatório de vendas, o saldo de estoque e o financeiro passam a contar a mesma história."
+        }
+      ]
+    },
+    {
+      "sort_order": 3,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "De quanto em quanto tempo contar o estoque?",
+          "answer": "Fora do pico, uma contagem mensal ou bimestral costuma bastar para escolas pequenas. Na volta às aulas, quando as vendas se concentram, vale conferir toda semana. A contagem compara o estoque físico com o que o sistema mostra; divergências apontam vendas não registradas, trocas esquecidas ou perdas. Use também o histórico de vendas do ano para decidir quanto comprar de cada tamanho no ano seguinte."
+        }
+      ]
+    }
+  ]
+}

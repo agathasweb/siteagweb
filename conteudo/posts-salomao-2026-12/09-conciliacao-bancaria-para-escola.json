@@ -1,0 +1,75 @@
+{
+  "slug": "conciliacao-bancaria-para-escola",
+  "source_locale": "pt-BR",
+  "status": "draft",
+  "article_type": "BlogPosting",
+  "category_slug": "gestao-escolar",
+  "money_page": "/produtos/salomao",
+  "search_intent": "informacional",
+  "cover_image": null,
+  "tags": [
+    "gestao-escolar",
+    "escola-particular",
+    "financeiro-escolar",
+    "conciliacao-bancaria",
+    "cartao-de-credito"
+  ],
+  "translations": [
+    {
+      "locale": "pt-BR",
+      "title": "Conciliação bancária para escola: extrato OFX e cartões sob controle",
+      "excerpt": "Saldo do sistema diferente do banco e mensalidade paga sendo cobrada? Veja como conciliar o extrato e controlar os cartões da escola.",
+      "content": "A conciliação bancária para escola é a tarefa que o financeiro empurra para o fim do mês e que, quando atrasa, transforma o fechamento num mutirão: extrato impresso de um lado, planilha de mensalidades do outro, e uma marca a caneta em cada linha que bate. Some a isso a fatura do cartão de crédito da escola, com compras parceladas que ninguém lembra de lançar, e o saldo do sistema raramente é o saldo do banco. Neste guia eu mostro o que é conciliar, como fazer com o extrato digital e como controlar os cartões da escola sem surpresas.\n\n> **Resumo**\n>\n> - Conciliação bancária é conferir, linha a linha, se o que o banco registrou bate com o que a escola lançou no financeiro.\n> - O extrato em OFX ou CSV, baixado no internet banking, evita digitação e permite sugerir automaticamente a correspondência entre o banco e o sistema.\n> - Concilie toda semana, não só no fim do mês. Diferença pequena encontrada cedo é fácil de explicar.\n> - Cartão de crédito da escola precisa de controle próprio: faturas, parcelas futuras e limite disponível.\n> - No [Salomão](/produtos/salomao), a conciliação importa o extrato OFX ou CSV com sugestão automática, e os cartões da escola têm faturas, parcelamento e limite.\n\n## O que é conciliação bancária para escola\n\nConciliar é comparar duas fontes que deveriam contar a mesma história:\n\n- **O extrato do banco:** tudo o que de fato entrou e saiu da conta.\n- **O financeiro da escola:** tudo o que a escola registrou como recebido ou pago.\n\nCada linha do extrato precisa ter um par no financeiro, e cada lançamento do financeiro que envolve a conta precisa aparecer no extrato. Quando tudo bate, o saldo do sistema é igual ao saldo do banco. Quando não bate, sobra uma lista de diferenças para investigar.\n\n### Por que o saldo não bate\n\nAs causas mais comuns numa escola são:\n\n- **Mensalidade paga e não baixada.** A família pagou, o dinheiro entrou, mas ninguém marcou como recebido. Pior: a família recebe cobrança de algo que já pagou.\n- **Tarifas bancárias.** Pequenas, frequentes e quase nunca lançadas.\n- **Pagamento lançado com valor diferente.** Juros, multa, desconto.\n- **Despesa paga e não registrada.** O fornecedor foi pago direto no app do banco e ninguém avisou o financeiro.\n- **Lançamento duplicado.** A mesma despesa registrada duas vezes.\n- **Datas diferentes.** O lançamento foi feito no dia do vencimento; o banco compensou dois dias depois.\n\n## Por que conciliar é tão importante na escola\n\n### Cobrar só quem deve\nA pior consequência de não conciliar é cobrar uma família que já pagou. Isso desgasta a relação e consome tempo da secretaria com explicação. Escrevi sobre cobrança com cuidado no post sobre [inadimplência escolar na rematrícula](/blog/inadimplencia-escolar-rematricula-2027).\n\n### Saber o caixa real\nPlanejamento de folha, compra de material e investimento dependem do caixa real, não do caixa \"previsto\". Sem conciliação, a escola decide com um número que pode estar errado.\n\n### Encontrar erro e desvio cedo\nDiferença não explicada precisa ser investigada. Encontrada na mesma semana, é fácil de esclarecer. Encontrada três meses depois, vira um problema.\n\n### Facilitar o trabalho da contabilidade\nO contador trabalha melhor com lançamentos conciliados. Menos perguntas, menos idas e vindas.\n\n## OFX e CSV: o extrato que o sistema entende\n\nQuase todo banco permite baixar o extrato em formatos digitais pelo internet banking:\n\n- **OFX (Open Financial Exchange):** formato padrão para troca de dados financeiros. Traz data, valor, descrição e um identificador para cada lançamento.\n- **CSV:** planilha em texto, com colunas separadas por vírgula ou ponto e vírgula. Os bancos usam layouts diferentes, mas data, descrição e valor quase sempre estão lá.\n\nA vantagem é não digitar nada. O sistema lê o arquivo e lista as linhas do extrato. A partir daí, ele pode comparar cada linha com os lançamentos do financeiro e sugerir o par mais provável (mesmo valor, data próxima, descrição parecida). A pessoa do financeiro confirma, corrige ou cria o lançamento que faltava.\n\n### Por que não pular a conferência humana\nA sugestão automática acelera, mas quem confirma é o financeiro. Duas mensalidades de mesmo valor pagas no mesmo dia por famílias diferentes, por exemplo, precisam de olho humano para casar com o aluno certo.\n\n## Passo a passo da conciliação bancária\n\n1. **Defina a frequência.** Semanal é o ideal; quinzenal é aceitável. Mensal acumula demais.\n2. **Baixe o extrato do período em OFX ou CSV** no internet banking da conta da escola.\n3. **Importe no sistema financeiro.**\n4. **Confirme as sugestões de correspondência.** Linha a linha, com atenção a valores repetidos.\n5. **Trate o que sobrou do banco.** Tarifa não lançada, pagamento esquecido: crie o lançamento.\n6. **Trate o que sobrou do sistema.** Lançamento que não aparece no extrato: ainda não compensou, foi duplicado ou está errado.\n7. **Confira o saldo final.** Saldo do sistema igual ao saldo do banco no fim do período.\n8. **Registre o que ficou pendente.** Com a explicação, para a próxima conciliação.\n\n## Cartão de crédito da escola: o outro lado do financeiro\n\nMuitas escolas usam cartão de crédito empresarial para compras do dia a dia: material de escritório, assinaturas de software, manutenção, compras online. O cartão facilita, mas cria três armadilhas:\n\n- **Parcelas futuras invisíveis.** A compra de dez vezes aparece na fatura deste mês, mas o compromisso dos próximos nove meses não aparece em lugar nenhum.\n- **Limite estourado.** Várias pessoas usando o mesmo cartão sem visão do limite disponível.\n- **Fatura paga sem conferência.** Cobrança indevida passa despercebida.\n\n### Como controlar\n- Registre cada compra no cartão quando ela acontece, com o número de parcelas.\n- Acompanhe a fatura de cada mês: o que vai vencer e quanto.\n- Veja o limite disponível antes de autorizar uma compra grande.\n- Confira a fatura contra os lançamentos antes de pagar.\n- Lance o pagamento da fatura no financeiro e concilie com o extrato do banco.\n\n## Checklist de conciliação e cartões\n\n- Extrato importado em OFX ou CSV, sem digitação.\n- Todas as linhas do banco com par no financeiro.\n- Tarifas bancárias lançadas.\n- Mensalidades pagas baixadas.\n- Saldo do sistema igual ao do banco.\n- Compras no cartão registradas com parcelas.\n- Fatura do mês conferida antes do pagamento.\n- Limite disponível conhecido.\n\n## Erros comuns na conciliação bancária da escola\n\n- **Conciliar uma vez por mês, ou por trimestre.** O volume acumula e a investigação fica impossível.\n- **Digitar o extrato.** Além de lento, cria erro de digitação.\n- **Aceitar todas as sugestões sem olhar.** Valores repetidos enganam.\n- **Usar a conta pessoal para pagar despesa da escola.** Mistura tudo e impossibilita a conciliação.\n- **Ignorar a diferença pequena.** Diferença pequena repetida vira diferença grande.\n- **Esquecer as parcelas do cartão.** O orçamento do próximo semestre já está comprometido e ninguém sabe.\n\n## Exemplo: uma semana de conciliação\n\nImagine o financeiro de uma escola que concilia toda segunda-feira.\n\n1. **Segunda, 8h:** a responsável baixa o extrato da semana anterior em OFX no internet banking e importa no sistema.\n2. O sistema lista 64 linhas do extrato e sugere o par de cada uma. A maioria são mensalidades recebidas, com valor e data compatíveis.\n3. Ela confirma as sugestões, uma a uma. Em duas, há mensalidades de mesmo valor pagas no mesmo dia; ela confere pela descrição qual pagamento é de qual família.\n4. Sobram três linhas do banco sem par: uma tarifa de manutenção de conta, uma tarifa de transferência e um pagamento ao fornecedor de material de limpeza feito pela direção no app do banco. Ela cria os três lançamentos.\n5. Sobra um lançamento do sistema sem par no extrato: um pagamento a fornecedor agendado que ainda não foi compensado. Fica pendente para a próxima semana.\n6. O saldo do sistema bate com o saldo do banco, considerando o pagamento pendente.\n\nO processo leva poucos minutos quando feito toda semana. A mesma conferência feita uma vez por trimestre, com centenas de linhas, vira um dia inteiro de trabalho e muitas perguntas sem resposta.\n\n## Separar contas, cartões e responsabilidades\n\nAlgumas decisões de organização tornam a conciliação muito mais simples:\n\n- **Uma conta para a escola, separada das contas pessoais dos sócios.** Sem isso, a conciliação é impossível.\n- **Cartões identificados.** Se a escola tem mais de um cartão, cada um deve ser controlado separadamente, com as próprias faturas e o próprio limite.\n- **Quem pode comprar no cartão.** Defina quem usa e até que valor sem autorização da direção.\n- **Quem concilia e quem aprova.** Em escolas maiores, separar quem lança de quem confere reduz erros.\n- **Prazo fixo.** Dia da semana para conciliar, dia do mês para conferir a fatura do cartão antes do vencimento.\n- **Comprovantes guardados.** Toda despesa paga deve ter comprovante ligado ao lançamento, o que facilita a vida do contador.\n\n## Como o Salomão resolve a conciliação bancária e os cartões\n\nO [Salomão](/produtos/salomao), sistema de gestão escolar da Agathas Web, tem conciliação e cartões no mesmo financeiro que cuida de mensalidades e despesas:\n\n- **Conciliação bancária** por importação do extrato **OFX ou CSV**.\n- **Sugestão automática** para conciliar as linhas do extrato com os lançamentos do sistema; o financeiro confirma.\n- **Cartões de crédito da escola** com **faturas, parcelamento e limite**.\n- **Integração com o restante do financeiro:** mensalidades, despesas, atrasados e vendas de produtos (uniforme, apostila, material).\n- **Perfis de acesso:** o financeiro vê essa área; a secretaria, a cantina ou a portaria só veem se a escola liberar.\n\nImportante para não criar expectativa errada: a conciliação parte do extrato que a escola baixa do banco. Ela facilita a conferência, mas não é uma ligação direta com o banco. Veja os planos e o teste grátis na [página do Salomão](/produtos/salomao).\n\nSe a sua escola quer organizar o financeiro como um todo, vale ler também sobre [sistema de gestão escolar sem papel](/blog/sistema-de-gestao-escolar-secretaria-sem-papel).\n\n## Conclusão: banco e sistema contando a mesma história\n\nConciliação bancária para escola é rotina, não evento. Com extrato digital, sugestão automática e conferência semanal, o saldo do sistema passa a ser o saldo do banco, a família que pagou não é cobrada e a direção decide com o caixa real. Com os cartões sob controle, as parcelas futuras deixam de ser surpresa.\n\nQuer ver o financeiro do Salomão por dentro? [Teste o Salomão grátis](/produtos/salomao) e entre como diretor numa escola de exemplo.\n",
+      "meta_title": "Conciliação bancária para escola: guia prático",
+      "meta_description": "Conciliação bancária para escola com extrato OFX ou CSV: por que o saldo não bate, passo a passo semanal e como controlar faturas e parcelas do cartão.",
+      "og_title": "Conciliação bancária para escola: extrato OFX e cartões sob controle",
+      "og_description": "Saldo do sistema diferente do banco e mensalidade paga sendo cobrada? Veja como conciliar o extrato e controlar os cartões da escola.",
+      "twitter_card_type": "summary_large_image",
+      "focus_keyword": "conciliação bancária para escola",
+      "secondary_keywords": "conciliação bancária OFX, extrato OFX, financeiro escolar, cartão de crédito empresarial escola, fechamento de caixa escola",
+      "cover_image_alt": "Responsável pelo financeiro da escola conferindo o extrato bancário com os lançamentos do sistema"
+    }
+  ],
+  "faqs": [
+    {
+      "sort_order": 0,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "O que é conciliação bancária?",
+          "answer": "É a conferência, linha a linha, entre o extrato do banco e os lançamentos do financeiro da escola. Cada entrada e saída do banco precisa ter um par no sistema, e cada lançamento que envolve a conta precisa aparecer no extrato. Quando tudo bate, o saldo do sistema é igual ao do banco. As diferenças que sobram (tarifas não lançadas, mensalidades pagas e não baixadas, despesas esquecidas, duplicidades) são investigadas e corrigidas."
+        }
+      ]
+    },
+    {
+      "sort_order": 1,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "O que é extrato OFX?",
+          "answer": "OFX (Open Financial Exchange) é um formato padrão para troca de dados financeiros que a maioria dos bancos oferece no internet banking. O arquivo traz data, valor, descrição e um identificador de cada lançamento, o que permite ao sistema financeiro ler o extrato sem digitação. Muitos bancos também exportam o extrato em CSV, uma planilha em texto; o layout varia de banco para banco, mas data, descrição e valor costumam estar presentes."
+        }
+      ]
+    },
+    {
+      "sort_order": 2,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "Com que frequência a escola deve fazer a conciliação bancária?",
+          "answer": "O ideal é semanal; quinzenal ainda é aceitável. Conciliar só no fim do mês, ou a cada trimestre, acumula linhas demais e torna difícil explicar diferenças antigas. Com extrato digital e sugestão automática de correspondência, a conciliação semanal leva pouco tempo e evita o pior efeito de um financeiro desatualizado: cobrar uma família que já pagou a mensalidade."
+        }
+      ]
+    },
+    {
+      "sort_order": 3,
+      "translations": [
+        {
+          "locale": "pt-BR",
+          "question": "Como controlar o cartão de crédito da escola?",
+          "answer": "Registre cada compra quando ela acontece, com o número de parcelas, para que os compromissos dos meses seguintes fiquem visíveis. Acompanhe a fatura de cada mês, confira-a contra os lançamentos antes de pagar e saiba o limite disponível antes de autorizar uma compra grande. Depois, lance o pagamento da fatura no financeiro e concilie com o extrato do banco. Evite usar conta ou cartão pessoal para despesas da escola, porque isso inviabiliza a conciliação."
+        }
+      ]
+    }
+  ]
+}

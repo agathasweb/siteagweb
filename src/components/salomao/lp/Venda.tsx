@@ -15,7 +15,10 @@ import { AVALIACOES_GOOGLE } from '@/lib/avaliacoes-google'
  * landing pages dos concorrentes (salomao/docs/benchmarking-2026-11/landing-pages/).
  *
  * Regras que valem para qualquer texto daqui:
- * - Só recurso que está publicado. Sem boleto, matrícula online, nota fiscal ou autorização digital.
+ * - Só recurso que está publicado. Matrícula online, rematrícula, ocorrências, calendário, quadro de horários,
+ *   perfis/permissões, estoque, patrimônio, cartões e conciliação bancária entraram em 08/12/2026.
+ *   Ainda NÃO existem: nota fiscal (NFS-e), boleto com baixa automática pelo banco, Censo Escolar, sistema de
+ *   notas configurável e autorização digital. Não citar nada disso como recurso.
  * - Nunca "o mais barato"; preço fixo e "a partir de". O app nas lojas é adicional.
  * - Depoimento só o que o cliente escreveu ou autorizou (ver DEPOIMENTOS em Secoes.tsx).
  */
@@ -119,7 +122,7 @@ export function HeroVenda({ acao, acao2, dias, vagas }: { acao: ReactNode; acao2
 /** Faixa de confiança logo abaixo da primeira tela: é o que quase todo visitante ainda vê. */
 export function FaixaConfianca() {
   const itens = [
-    ['48 h', 'para a escola estar no ar'],
+    ['48 h', 'de instalação, com a escola no ar'],
     ['R$ 0', 'de implantação (vagas de lançamento) e de migração'],
     ['30 dias', 'de garantia, com o valor de volta'],
     ['Sem multa', 'e sem fidelidade: cancele quando quiser'],
@@ -158,6 +161,9 @@ export function AntesDepois({ acao }: { acao?: ReactNode }) {
     ['Saída', 'Fila de carros, gritaria no portão e nenhum registro', 'A TV chama o nome e fica gravado quem buscou e quando'],
     ['Cantina', 'Dinheiro na mochila, troco e fiado no caderno', 'Crédito por PIX que entra sozinho e extrato para a família'],
     ['Educação infantil', 'Agenda de papel preenchida criança por criança', 'Diário no celular: a turma toda lançada em um minuto'],
+    ['Matrícula', 'Fila na secretaria, papelada e documento chegando pelo WhatsApp', 'Matrícula online com documentos e aceite do contrato; rematrícula pelo app dos pais'],
+    ['Ocorrências', 'Caderno na coordenação e a família sabendo só na reunião', 'Registro no sistema, aviso no app da família e a resposta dela guardada'],
+    ['Horários', 'Planilha da grade e professor marcado em duas turmas na mesma aula', 'Quadro de horários que avisa quando um professor cai em duas turmas no mesmo horário'],
     ['Mensalidades', 'Planilha e ligação constrangedora para cobrar', 'Painel de atrasados e lembrete automático no celular da família'],
     ['Sistemas', 'Um fornecedor para cada coisa, cada um com a marca dele', 'Um app só, com o nome e a logo da escola, por preço fixo'],
   ]
@@ -198,6 +204,10 @@ export function TudoNumApp() {
     ['Tarefas de casa', 'O professor publica com vídeo e anexos; a família acompanha.'],
     ['Notas e frequência', 'Chamada e notas pelo celular do professor; boletim no app.'],
     ['Financeiro', 'Mensalidades, despesas, atrasados e lembrete automático.'],
+    ['Matrícula online', 'Página da escola com envio de documentos e aceite do contrato; rematrícula pelo app.'],
+    ['Ocorrências', 'Comportamento, atraso, saúde ou elogio, com aviso e resposta da família.'],
+    ['Calendário e horários', 'Calendário letivo, agenda e quadro de horários de cada turma.'],
+    ['Equipe com permissões', 'Perfis por função; cada pessoa vê só as áreas liberadas para ela.'],
     ['App com a sua marca', 'Nome, logo e cores da escola, instalado no celular da família.'],
   ]
   return (
@@ -309,6 +319,7 @@ export function AppFamilia() {
         <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#b8891a]">App da família</p>
         <h2 className="mt-2 max-w-2xl text-3xl font-bold tracking-tight text-[#1f2a44] sm:text-4xl">A escola no celular dos pais, com a marca da escola</h2>
         <p className="mt-3 max-w-2xl text-slate-600">Nome, logo e cores da sua escola. Instala direto do navegador, avisa por notificação e entra com digital ou rosto. Na educação infantil, a professora lança o dia da turma toda em um minuto.</p>
+        <p className="mt-2 max-w-2xl text-slate-600">No mesmo app, a família também vê a agenda e o horário da turma, recebe e responde as ocorrências e faz a rematrícula.</p>
       </div>
       <div className={`${s.trilho} mt-8 flex gap-6 overflow-x-auto px-5 pb-14 sm:px-6 lg:mx-auto lg:max-w-6xl lg:justify-between lg:overflow-visible lg:px-8 lg:pb-20`}>
         {telas.map(([img, t, d]) => (
@@ -320,6 +331,60 @@ export function AppFamilia() {
             </figcaption>
           </figure>
         ))}
+      </div>
+    </section>
+  )
+}
+
+/**
+ * Gestão da escola por dentro (08/12/2026): estrutura acadêmica, matrícula online, ocorrências, calendário,
+ * horários, perfis de acesso, estoque, patrimônio, cartões e conciliação. Só o que está publicado (ver regras no topo).
+ */
+export function GestaoEscolar() {
+  const blocos: [string, string[]][] = [
+    ['Secretaria e matrícula', [
+      'Períodos letivos, cursos e séries, disciplinas, salas e turmas com a grade (disciplina, professor e carga horária)',
+      'Matrícula por ano letivo, com situação e histórico do aluno',
+      'Ficha completa do aluno: documentos, endereço, saúde, alergias e medicamentos, transporte, pessoas autorizadas a buscar e uso de imagem',
+      'Responsáveis com cadastro próprio: vários por aluno, o responsável financeiro e quem pode buscar',
+      'Matrícula online na página da escola, com envio de documentos, aceite do contrato e acompanhamento por protocolo',
+      'Rematrícula pelo app dos pais; a secretaria aprova escolhendo a turma',
+    ]],
+    ['Coordenação e professores', [
+      'Ocorrências (comportamento, atraso, saúde, elogio…) com aviso no app da família e resposta dela',
+      'Calendário escolar com feriados, provas, reuniões e fechamento de notas, e a contagem de dias letivos',
+      'Agenda para a equipe e para as famílias no app',
+      'Quadro de horários de cada turma, com aviso quando um professor fica em duas turmas no mesmo horário',
+      'O professor vê as aulas dele; a família vê o horário da turma',
+    ]],
+    ['Financeiro e administrativo', [
+      'Estoque e venda de uniforme, apostila e material, ligados ao financeiro e com recibo',
+      'Controle patrimonial: bens por sala, estado de conservação, baixa e inventário em planilha',
+      'Cartões de crédito da escola: faturas, parcelamento e limite',
+      'Conciliação bancária pelo extrato OFX ou CSV, com sugestão automática',
+    ]],
+    ['Equipe e acesso', [
+      'Perfis por função: secretaria, coordenação, financeiro, portaria, professor, cantina e gestor',
+      'Permissões: o administrador liga e desliga cada área por perfil e por pessoa',
+      'Cada um entra com o próprio login e vê só o que precisa para o trabalho dele',
+    ]],
+  ]
+  return (
+    <section id="gestao" className="scroll-mt-20 bg-white [content-visibility:auto] [contain-intrinsic-size:auto_1100px]">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#b8891a]">Gestão escolar completa</p>
+        <h2 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-[#1f2a44] sm:text-4xl">Da matrícula ao extrato do banco, a escola inteira no mesmo sistema</h2>
+        <p className="mt-3 max-w-2xl text-slate-600">Além do app da família, o Salomão organiza a secretaria, a coordenação e o financeiro, com cada pessoa da equipe vendo só a parte dela.</p>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {blocos.map(([t, itens]) => (
+            <div key={t} className="rounded-2xl border border-slate-200 bg-[#f7f6f2] p-6">
+              <h3 className="text-lg font-semibold text-[#1f2a44]">{t}</h3>
+              <ul className="mt-3 space-y-2">
+                {itens.map((i) => <li key={i} className="flex gap-2.5 text-sm leading-6 text-slate-700"><Check /> <span>{i}</span></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -406,6 +471,11 @@ export const FAQ_VENDA = [
   ['Posso cancelar quando quiser?', 'Pode, sem multa e sem fidelidade. No mensal a cobrança para no ciclo seguinte.'],
   ['O Salomão envia aviso pelo WhatsApp?', 'Envia, com o WhatsApp oficial da escola, que é um opcional contratado à parte: o aviso publicado no app também chega no WhatsApp das famílias, do número da escola, pela API oficial da Meta. O mesmo número passa a ter vários atendentes e envio em massa, e continua funcionando no celular.'],
   ['O Salomão substitui o grupo de WhatsApp da turma?', 'Substitui para os recados da escola: o aviso chega por notificação só para quem deve receber, sem conversa paralela, e a escola vê quem abriu. O que o grupo não mostra, o app mostra.'],
+  ['Tem matrícula online e rematrícula?', 'Tem. A escola ganha uma página pública de matrícula: a família preenche os dados, envia os documentos, aceita o contrato e acompanha o pedido pelo número de protocolo. Quem já é aluno faz a rematrícula pelo app dos pais. Nos dois casos, a secretaria confere e aprova escolhendo a turma.'],
+  ['Dá para controlar o que cada funcionário vê?', 'Dá. Cada pessoa entra com o próprio login e um perfil por função (secretaria, coordenação, financeiro, portaria, professor, cantina ou gestor). No módulo de Permissões, o administrador liga e desliga cada área por perfil e, se precisar, por pessoa: dá para deixar, por exemplo, a cantina sem acesso ao financeiro e a portaria sem acesso às notas.'],
+  ['O Salomão tem cadastro completo de alunos e turmas?', 'Tem. Períodos letivos, cursos e séries, disciplinas, salas e turmas com a grade (disciplina, professor e carga horária); matrícula por ano com situação e histórico; responsáveis com cadastro próprio, inclusive o responsável financeiro e quem pode buscar; e a ficha do aluno com documentos, endereço, saúde, alergias e medicamentos, transporte, pessoas autorizadas e uso de imagem.'],
+  ['Tem ocorrências, calendário e quadro de horários?', 'Tem os três. A coordenação registra a ocorrência (comportamento, atraso, saúde, elogio…) e a família recebe o aviso no app e pode responder. O calendário escolar marca feriados, provas, reuniões e fechamento de notas e conta os dias letivos. O quadro de horários monta a semana de cada turma e avisa quando um professor fica em duas turmas no mesmo horário.'],
+  ['Controla estoque, patrimônio e conta bancária?', 'Controla. A escola vende uniforme, apostila e material com baixa no estoque, lançamento no financeiro e recibo. O patrimônio fica organizado por sala, com estado de conservação, baixa e inventário em planilha. Os cartões de crédito da escola têm faturas, parcelamento e limite, e a conciliação bancária importa o extrato OFX ou CSV com sugestão automática para conciliar os lançamentos.'],
   ['Tem diário para a educação infantil?', 'Sim. A professora lança refeições, sono, humor, higiene, recados e o que trazer, por criança ou para a turma toda de uma vez, e a família recebe no celular.'],
   ['Preciso instalar ou comprar algum equipamento?', 'Não. Funciona no navegador do computador e do celular. Na portaria basta uma TV com navegador (ou um computador ligado nela).'],
   ['Como os pais recebem o acesso?', 'A escola importa a lista de alunos e cada responsável cria o próprio acesso com o CPF cadastrado. Depois é só instalar o app pelo navegador.'],
