@@ -711,8 +711,8 @@
           {
             "icon": "🌱",
             "name": "Starter",
-            "price": "149",
-            "annualPrice": "119.20",
+            "price": "279",
+            "annualPrice": "223,20",
             "tagline": "SMEs starting on the Official API — lean operation, 1 agent",
             "featured": false,
             "features": [
@@ -732,8 +732,8 @@
           {
             "icon": "🚀",
             "name": "Professional",
-            "price": "349",
-            "annualPrice": "279.20",
+            "price": "549",
+            "annualPrice": "439,20",
             "tagline": "Growing sales and support teams",
             "featured": true,
             "features": [
@@ -751,8 +751,8 @@
           {
             "icon": "🏢",
             "name": "Business",
-            "price": "749",
-            "annualPrice": "599.20",
+            "price": "849",
+            "annualPrice": "679,20",
             "tagline": "High-volume operations with advanced analytics",
             "featured": false,
             "features": [

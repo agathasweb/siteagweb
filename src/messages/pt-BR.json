@@ -725,8 +725,8 @@
           {
             "icon": "🌱",
             "name": "Starter",
-            "price": "149",
-            "annualPrice": "119,20",
+            "price": "279",
+            "annualPrice": "223,20",
             "tagline": "PMEs começando na API Oficial — operação enxuta, 1 atendente",
             "featured": false,
             "features": [
@@ -747,8 +747,8 @@
           {
             "icon": "🚀",
             "name": "Profissional",
-            "price": "349",
-            "annualPrice": "279,20",
+            "price": "549",
+            "annualPrice": "439,20",
             "tagline": "Times de vendas e atendimento em crescimento",
             "featured": true,
             "features": [
@@ -766,8 +766,8 @@
           {
             "icon": "🏢",
             "name": "Business",
-            "price": "749",
-            "annualPrice": "599,20",
+            "price": "849",
+            "annualPrice": "679,20",
             "tagline": "Operações com alto volume e analytics avançado",
             "featured": false,
             "features": [

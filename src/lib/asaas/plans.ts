@@ -53,13 +53,13 @@ export const PLAN_CATALOG: Record<PlanKey, PlanConfig> = {
   // ----- Voyia -----
   // Estes `value` são enviados à ASAAS na criação da assinatura (checkout),
   // portanto refletem o preço efetivamente cobrado por ciclo — mudar aqui E no
-  // `productsPages.voyia.pricing` dos 4 dicionários. Tabela desde 29/09/2026
-  // (fim da promoção de lançamento). Assinaturas antigas seguem com o valor
+  // `productsPages.voyia.pricing` dos 4 dicionários. Tabela desde 09/12/2026
+  // (Starter 279, Profissional 549, Business 849; antes 149/349/749). Assinaturas antigas seguem com o valor
   // com que foram criadas na ASAAS: esta tabela só vale para as novas.
   // Starter e Profissional têm taxa de instalação, negociada com vendas.
   "voyia-starter": {
     name: "Voyia — Starter",
-    value: 149,
+    value: 279,
     cycle: "MONTHLY",
     billingType: "UNDEFINED",
     description: "Voyia WhatsApp API — plano Starter",
@@ -67,7 +67,7 @@ export const PLAN_CATALOG: Record<PlanKey, PlanConfig> = {
   },
   "voyia-profissional": {
     name: "Voyia — Profissional",
-    value: 349,
+    value: 549,
     cycle: "MONTHLY",
     billingType: "UNDEFINED",
     description: "Voyia WhatsApp API — plano Profissional",
@@ -75,7 +75,7 @@ export const PLAN_CATALOG: Record<PlanKey, PlanConfig> = {
   },
   "voyia-business": {
     name: "Voyia — Business",
-    value: 749,
+    value: 849,
     cycle: "MONTHLY",
     billingType: "UNDEFINED",
     description: "Voyia WhatsApp API — plano Business",

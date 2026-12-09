@@ -45,7 +45,7 @@ export default async function VoyiaPage({ params }: PageProps<'/[lang]/produtos/
   // Valor de referência pro ViewContent — preço do plano Profissional (featured).
   // Em locales não-BR a moeda continua BRL porque a venda só ocorre via BR.
   const referencePlan = getPlan('voyia-profissional')
-  const referenceValue = referencePlan?.value ?? 349
+  const referenceValue = referencePlan?.value ?? 549
 
   // Mesmos planos e preços da tabela da página, para o JSON-LD.
   const voyiaOffers = t.pricing.plans.map((p) => ({

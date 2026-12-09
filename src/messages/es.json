@@ -711,8 +711,8 @@
           {
             "icon": "🌱",
             "name": "Starter",
-            "price": "149",
-            "annualPrice": "119,20",
+            "price": "279",
+            "annualPrice": "223,20",
             "tagline": "PYMEs iniciando en la API Oficial — operación ligera, 1 agente",
             "featured": false,
             "features": [
@@ -732,8 +732,8 @@
           {
             "icon": "🚀",
             "name": "Profesional",
-            "price": "349",
-            "annualPrice": "279,20",
+            "price": "549",
+            "annualPrice": "439,20",
             "tagline": "Equipos de ventas y atención en crecimiento",
             "featured": true,
             "features": [
@@ -751,8 +751,8 @@
           {
             "icon": "🏢",
             "name": "Business",
-            "price": "749",
-            "annualPrice": "599,20",
+            "price": "849",
+            "annualPrice": "679,20",
             "tagline": "Operaciones de alto volumen y analytics avanzado",
             "featured": false,
             "features": [
