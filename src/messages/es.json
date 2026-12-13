@@ -645,6 +645,11 @@
             "desc": "Cada producto con sus propias instrucciones. La IA identifica de dónde vino el lead (anuncio de Meta, UTM, clic en el sitio), atiende, hace seguimiento antes de que cierre la ventana de 24 h y pasa a un humano en el momento adecuado."
           },
           {
+            "icon": "🛒",
+            "title": "Ventas dentro de WhatsApp",
+            "desc": "Cobros en la propia conversación con Pix, enlace de pago o boleto, catálogo de productos y pedidos con estado actualizado para el cliente."
+          },
+          {
             "icon": "📨",
             "title": "Envíos masivos",
             "desc": "Campañas con plantillas aprobadas por Meta, segmentación por etiquetas y programación por huso horario."
@@ -663,6 +668,21 @@
             "icon": "📱",
             "title": "App iOS y Android",
             "desc": "Tu equipo atiende desde cualquier lugar con notificaciones push y sincronización en tiempo real."
+          },
+          {
+            "icon": "🎠",
+            "title": "Plantillas que venden más",
+            "desc": "Carrusel de productos, oferta con cronómetro y cupón con botón de copiar, además del canal de marketing oficial de Meta para promociones."
+          },
+          {
+            "icon": "📍",
+            "title": "Recursos de la API Oficial",
+            "desc": "Enlace con botón, pedido de ubicación, tarjeta de contacto, bloqueo de contactos y códigos QR que muestran de dónde vino cada cliente."
+          },
+          {
+            "icon": "💲",
+            "title": "Costo real de Meta",
+            "desc": "Voyia lee de Meta el valor cobrado y el desempeño de cada plantilla (lecturas, clics y costo por clic), todos los días."
           },
           {
             "icon": "🔐",

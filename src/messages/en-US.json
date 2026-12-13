@@ -645,6 +645,11 @@
             "desc": "Each product with its own instructions. The AI identifies where the lead came from (Meta ad, UTM, website click), handles the conversation, follows up before the 24-hour window closes and hands over to a human at the right time."
           },
           {
+            "icon": "🛒",
+            "title": "Sell inside WhatsApp",
+            "desc": "Charge right in the chat with Pix, payment link or boleto, product catalog and orders with status updates for the customer."
+          },
+          {
             "icon": "📨",
             "title": "Mass broadcasts",
             "desc": "Campaigns with Meta-approved templates, tag segmentation and timezone-aware scheduling."
@@ -663,6 +668,21 @@
             "icon": "📱",
             "title": "iOS and Android app",
             "desc": "Your team responds from anywhere with push notifications and real-time sync."
+          },
+          {
+            "icon": "🎠",
+            "title": "Templates that sell more",
+            "desc": "Product carousels, countdown offers and coupons with a copy button, plus Meta's official marketing channel for promotions."
+          },
+          {
+            "icon": "📍",
+            "title": "Official API features",
+            "desc": "Link buttons, location requests, contact cards, contact blocking and QR codes that show where each customer came from."
+          },
+          {
+            "icon": "💲",
+            "title": "Real Meta cost",
+            "desc": "Voyia reads from Meta the amount charged and each template's performance (reads, clicks and cost per click), every day."
           },
           {
             "icon": "🔐",

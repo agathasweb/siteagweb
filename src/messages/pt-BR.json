@@ -659,6 +659,11 @@
             "desc": "Cada produto com suas próprias instruções. A IA identifica de onde veio o lead (anúncio da Meta, UTM, clique no site), atende, faz follow-up antes de a janela de 24h fechar e passa para um humano na hora certa."
           },
           {
+            "icon": "🛒",
+            "title": "Venda dentro do WhatsApp",
+            "desc": "Cobrança na própria conversa com Pix copia e cola, link de pagamento ou boleto, catálogo de produtos e pedidos com situação atualizada para o cliente."
+          },
+          {
             "icon": "📨",
             "title": "Disparos em massa",
             "desc": "Campanhas com templates aprovados pela Meta, segmentação por tags e agendamento por fuso horário."
@@ -677,6 +682,21 @@
             "icon": "📱",
             "title": "App iOS e Android",
             "desc": "Sua equipe atende de qualquer lugar com notificações push e sincronização em tempo real."
+          },
+          {
+            "icon": "🎠",
+            "title": "Templates que vendem mais",
+            "desc": "Carrossel de produtos, oferta com cronômetro e cupom com botão de copiar, além do canal de marketing oficial da Meta para promoções."
+          },
+          {
+            "icon": "📍",
+            "title": "Recursos da API Oficial",
+            "desc": "Link com botão, pedido de localização, cartão de contato, bloqueio de contatos e QR Codes que mostram de onde veio cada cliente."
+          },
+          {
+            "icon": "💲",
+            "title": "Custo real da Meta",
+            "desc": "O Voyia lê da Meta o valor cobrado e o desempenho de cada template (leituras, cliques e custo por clique), todo dia."
           },
           {
             "icon": "🔐",
