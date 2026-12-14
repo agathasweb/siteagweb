@@ -171,3 +171,40 @@ export function pageSchemas({
 
   return { "@context": "https://schema.org", "@graph": graph };
 }
+
+/** Id estável do fundador — /quem-somos declara o nó completo com este @id. */
+export function founderId(lang: Locale): string {
+  return `${getOriginForLocale(lang)}/quem-somos#fundador`;
+}
+
+/**
+ * Fundador e autor do blog. Um só lugar para nome, cargo e perfis: dado
+ * divergente entre páginas faz o buscador e a IA desconfiarem da entidade.
+ */
+export function founderSchema(lang: Locale, extra: Record<string, unknown> = {}) {
+  return {
+    "@type": "Person",
+    "@id": founderId(lang),
+    name: "Cleverson Gouvêa",
+    jobTitle: lang === "pt-BR" ? "Fundador e CTO" : lang === "es" ? "Fundador y CTO" : "Founder and CTO",
+    url: `${getOriginForLocale(lang)}/quem-somos`,
+    worksFor: { "@id": organizationId(lang) },
+    knowsAbout: ["Moodle", "WhatsApp Business API", "Desenvolvimento de software", "Hospedagem de servidores", "Inteligência artificial"],
+    sameAs: [
+      "https://www.linkedin.com/in/cleversongouvea/",
+      "https://github.com/agathasweb",
+      "https://www.instagram.com/guttodev/",
+    ],
+    ...extra,
+  };
+}
+
+/**
+ * O SQLite grava "AAAA-MM-DD HH:MM:SS" em UTC, que não é ISO 8601: sem o "T" e
+ * sem fuso, o leitor de schema.org pode ignorar a data ou ler no fuso errado.
+ */
+export function isoDate(value: string | null | undefined): string | undefined {
+  if (!value) return undefined;
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)) return `${value.replace(" ", "T")}Z`;
+  return value;
+}

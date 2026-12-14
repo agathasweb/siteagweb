@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getDictionary } from '../dictionaries'
-import { isLocale, buildPageMetadata, type Locale } from '@/lib/i18n'
+import { isLocale, buildPageMetadata, getOriginForLocale, type Locale } from '@/lib/i18n'
+import { founderSchema, organizationId } from '@/lib/structured-data'
 
 // Strings adicionais (3 sections novas) inline pra não inflar 4 JSONs.
 const STRINGS: Record<Locale, {
@@ -218,8 +219,30 @@ export default async function QuemSomosPage({ params }: PageProps<'/[lang]/quem-
   const s = STRINGS[lang]
   const timeline = t.timeline.items.map((item, i) => ({ ...item, color: TIMELINE_COLORS[i] ?? 'bg-voyia-blue' }))
 
+  // AboutPage + fundador: é aqui que buscador e IA confirmam quem está por
+  // trás da Agathas Web (os posts do blog apontam o autor para este @id).
+  const origin = getOriginForLocale(lang)
+  const aboutSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': `${origin}/quem-somos#pagina`,
+        url: `${origin}/quem-somos`,
+        name: t.metadata.title,
+        description: t.metadata.description,
+        inLanguage: lang,
+        about: { '@id': organizationId(lang) },
+        mainEntity: { '@id': organizationId(lang) },
+      },
+      { '@type': 'Organization', '@id': organizationId(lang), name: 'Agathas Web', url: origin, founder: { '@id': `${origin}/quem-somos#fundador` } },
+      founderSchema(lang, { image: `${origin}/uploads/avatars/2026/cleverson/avatar-gutto-8en7imiqfb-400.webp` }),
+    ],
+  }
+
   return (
     <main id="main-content" role="main">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }} />
       {/* Hero + Stats + Story */}
       <section className="py-24 bg-black">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">

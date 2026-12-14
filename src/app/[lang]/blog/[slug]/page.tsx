@@ -19,6 +19,7 @@ import {
   type PostDetail,
 } from "@/lib/db/posts";
 import { listPostTags, listPostFaqs } from "@/lib/db/taxonomy";
+import { founderSchema, isoDate, organizationId } from "@/lib/structured-data";
 import { buildToc } from "@/lib/toc";
 import { assuntoDaCategoria, PRODUTO_BLOG, type AssuntoBlog } from "@/lib/blog-assunto";
 
@@ -133,10 +134,11 @@ function buildArticleSchema(post: PostDetail, lang: Locale, origin: string) {
     inLanguage: htmlLangAttr[lang],
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    datePublished: post.published_at ?? post.created_at,
-    dateModified: post.updated_at,
+    datePublished: isoDate(post.published_at ?? post.created_at),
+    dateModified: isoDate(post.updated_at),
     publisher: {
       "@type": "Organization",
+      "@id": organizationId(lang),
       name: "Agathas Web",
       url: origin,
       logo: {
@@ -163,14 +165,21 @@ function buildArticleSchema(post: PostDetail, lang: Locale, origin: string) {
         /* ignore */
       }
     }
-    schema.author = {
-      "@type": "Person",
-      name: post.author_name,
-      email: post.author_email ?? undefined,
-      description: post.author_bio ?? undefined,
-      image: post.author_avatar ?? undefined,
-      sameAs,
-    };
+    // O fundador é o autor dos posts: usa o nó estável dele (mesmo @id da
+    // página Quem somos). E-mail fica fora do JSON-LD (só atrai spam).
+    const avatar = post.author_avatar
+      ? post.author_avatar.startsWith("http") ? post.author_avatar : `${origin}${post.author_avatar}`
+      : undefined;
+    schema.author =
+      post.author_name === "Cleverson Gouvêa"
+        ? founderSchema(lang, { description: post.author_bio ?? undefined, image: avatar })
+        : {
+            "@type": "Person",
+            name: post.author_name,
+            description: post.author_bio ?? undefined,
+            image: avatar,
+            sameAs,
+          };
   } else {
     schema.author = { "@type": "Organization", name: "Agathas Web", url: origin };
   }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import TypewriterText from "@/components/ui/TypewriterText";
 import { getDictionary } from "./dictionaries";
 import { isLocale, getOriginForLocale } from "@/lib/i18n";
-import { organizationId } from "@/lib/structured-data";
+import { founderId, organizationId } from "@/lib/structured-data";
 import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { AVALIACOES_GOOGLE } from "@/lib/avaliacoes-google";
 
@@ -105,6 +105,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       bestRating: "5",
       worstRating: "1",
     },
+    founder: { "@id": founderId(lang) },
     sameAs: [
       "https://linkedin.com/company/agathasweb",
       "https://instagram.com/agathasweb",
