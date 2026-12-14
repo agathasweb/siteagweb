@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { buildPageMetadata } from '@/lib/i18n'
@@ -106,6 +107,7 @@ export default async function FitTrackerGymPage({ params }: PageProps<'/[lang]/p
 
       <section className="py-24">
         <div className="mx-auto max-w-5xl px-6 text-center">
+          <Image src="/assets/fittracker_icone.webp" alt="Logo do FitTracker Gym" width={96} height={96} priority className="mx-auto mb-6 h-24 w-24" />
           <p className="text-sm font-semibold uppercase tracking-wide text-voyia-blue">Pré-lançamento · Sistema para academia</p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">FitTracker Gym</h1>
           <p className="mx-auto mt-6 max-w-3xl text-xl text-gray-300">
