@@ -80,7 +80,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       width: 250,
       height: 60,
     },
-    foundingDate: "2009",
+    foundingDate: "2008-12",
     // Mesmo endereço do Perfil da Empresa no Google: fonte divergente faz a
     // IA desconfiar da entidade.
     address: {
@@ -197,7 +197,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </h2>
             <p className="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
               {t.about.since}{" "}
-              <strong className="text-voyia-blue">2009</strong>
+              <strong className="text-voyia-blue">2008</strong>
               {t.about.body1Before}
               <strong className="text-white">{t.about.projectsLabel}</strong>
               {t.about.body1Mid}

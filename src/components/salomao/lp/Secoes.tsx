@@ -300,7 +300,7 @@ export const FAQ_PADRAO = [
   ['Posso cancelar?', 'Pode, quando quiser, sem multa. No mensal a cobrança para no ciclo seguinte.'],
   ['E se não servir para a minha escola?', 'Você tem 30 dias de garantia: se o Salomão não servir para a escola, devolvemos o valor pago, sem burocracia. Basta pedir pelo WhatsApp ou e-mail.'],
   ['Como é o pagamento?', 'Cartão de crédito, boleto ou PIX: você escolhe na tela de pagamento segura da ASAAS. Mensal ou anual (o anual sai por 10 mensalidades).'],
-  ['Quem está por trás do Salomão?', 'A Agathas Web, empresa de tecnologia de Senador Canedo (GO) que desenvolve sites, sistemas e plataformas de ensino desde 2009. O suporte é feito pela nossa equipe, por WhatsApp, e a implantação inclui a importação da lista de alunos.'],
+  ['Quem está por trás do Salomão?', 'A Agathas Web, empresa de tecnologia de Senador Canedo (GO) que desenvolve sites, sistemas e plataformas de ensino desde 2008. O suporte é feito pela nossa equipe, por WhatsApp, e a implantação inclui a importação da lista de alunos.'],
   ['Posso falar com alguém antes de assinar?', 'Claro. Chame no WhatsApp (62) 9690-1469: a gente tira as dúvidas, mostra o sistema funcionando e ajuda a decidir o plano.'],
 ] as const
 
@@ -363,7 +363,7 @@ const CLIENTES = [
 
 export function Confianca({ acao }: { acao?: ReactNode }) {
   const pilares = [
-    ['Desde 2009', 'A Agathas Web desenvolve sites, sistemas e plataformas de ensino há 17 anos, em Senador Canedo (GO).'],
+    ['Desde 2008', 'A Agathas Web desenvolve sites, sistemas e plataformas de ensino há 18 anos, em Senador Canedo (GO).'],
     ['Gente de verdade no suporte', 'Migração do sistema atual feita por nós, sem custo, e atendimento humano pelo WhatsApp.'],
     ['Garantia de 30 dias', 'Se o Salomão não servir para a sua escola, devolvemos o valor pago. Sem fidelidade e sem multa.'],
     ['Dados protegidos', 'Cada escola só vê os próprios dados, com login individual, tratamento conforme a LGPD e pagamento pela ASAAS.'],

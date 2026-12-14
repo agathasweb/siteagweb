@@ -59,6 +59,7 @@ const LABELS: Record<Locale, Labels> = {
       { href: "/produtos/aplicativo-moodle", label: "Aplicativo Moodle Personalizado" },
       { href: "/produtos/voyia", label: "Voyia" },
       { href: "/produtos/salomao", label: "Salomão — App da Escola" },
+      { href: "/produtos/fittracker-gym", label: "FitTracker Gym — Sistema para academia" },
       { href: "/produtos/savemind-world", label: "SaveMind World — Jogo educativo" },
       { href: "/produtos/sk-render", label: "SK Render — Render para SketchUp e Revit" },
     ],

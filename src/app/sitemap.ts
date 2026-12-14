@@ -24,6 +24,7 @@ const STATIC_PATHS: Array<{ path: string; priority: number; freq: MetadataRoute.
   { path: "/produtos/voyia", priority: 0.7, freq: "monthly" },
   // Salomão só existe em pt-BR (venda só no Brasil): fica fora dos sitemaps dos outros idiomas (filtro abaixo)
   { path: "/produtos/salomao", priority: 0.8, freq: "monthly" },
+  { path: "/produtos/fittracker-gym", priority: 0.8, freq: "monthly" },
   { path: "/produtos/savemind-world", priority: 0.7, freq: "monthly" },
   { path: "/produtos/sk-render", priority: 0.7, freq: "monthly" },
   { path: "/privacidade", priority: 0.3, freq: "yearly" },
@@ -41,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_PATHS.filter(({ path }) =>
-    (locale === "pt-BR" || path !== "/produtos/salomao") && (locale !== "pt-BR" || path !== "/eu-clients")).map(({ path, priority, freq }) => ({
+    (locale === "pt-BR" || (path !== "/produtos/salomao" && path !== "/produtos/fittracker-gym")) && (locale !== "pt-BR" || path !== "/eu-clients")).map(({ path, priority, freq }) => ({
     url: `${origin}${path || "/"}`,
     lastModified: now,
     changeFrequency: freq,

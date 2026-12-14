@@ -438,6 +438,20 @@
           "image": "/assets/salomao/card-salomao.webp"
         },
         {
+          "title": "FitTracker Gym — Sistema para Academia",
+          "description": "Sistema de gestão para academias: alunos, planos, contratos, cobrança pelo WhatsApp e renovações. R$ 249/mês até 300 alunos; R$ 549/mês até 600 alunos com app próprio da academia nas lojas.",
+          "features": [
+            "Alunos, planos, contratos e parcelas",
+            "Cobrança e renovações pelo WhatsApp",
+            "Trancamento e cancelamento com multa",
+            "App com a marca da academia (plano Pro)",
+            "R$ 249/mês até 300 alunos"
+          ],
+          "href": "/produtos/fittracker-gym",
+          "cta": "Conhecer o FitTracker Gym",
+          "image": "/assets/logo_fittracker_gym.webp"
+        },
+        {
           "title": "SaveMind World",
           "description": "Jogo educativo de blocos alinhado à BNCC: a criança aprende matemática, ciências e geografia explorando, e os pais acompanham tudo por um painel.",
           "features": [
