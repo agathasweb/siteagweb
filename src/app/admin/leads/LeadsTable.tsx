@@ -61,8 +61,10 @@ function exportCsv(leads: LeadRow[]) {
   ];
   const escape = (v: unknown) => {
     if (v == null) return "";
-    const s = String(v);
-    if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+    let s = String(v);
+    // Texto digitado por visitante não pode virar fórmula no Excel. Telefone (+55...) fica como está.
+    if (/^\s*[=+\-@]/.test(s) && !/^\+?[\d\s()-]+$/.test(s)) s = `'${s}`;
+    if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
     return s;
   };
   const lines = [headers.join(",")];
