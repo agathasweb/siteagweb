@@ -4,6 +4,7 @@ import { decidirRecaptcha, verifyRecaptcha } from "@/lib/recaptcha";
 import { registrarRecusaRecaptcha } from "@/lib/db/recaptcha-recusas";
 import { validateEmail, validateName, validatePhone } from "@/lib/phone";
 import { createLead, markLeadMetaSent } from "@/lib/db/leads";
+import { visitaDoPedido } from "@/lib/visita-servidor";
 import { sendCapiEvent } from "@/lib/meta/capi";
 import { sendTikTokEvent } from "@/lib/tiktok/events-api";
 import { extractGeoFromHeaders } from "@/lib/meta/user-data";
@@ -82,7 +83,9 @@ export async function POST(req: Request) {
   })();
   const deUrl = (k: string) => opcional(b[k]) ?? opcional(daUrl.get(k));
 
+  const visita = await visitaDoPedido();
   const leadId = createLead({
+    visita,
     source: "whatsapp_cta",
     name: nome.normalized!,
     email: email.normalized ?? "",

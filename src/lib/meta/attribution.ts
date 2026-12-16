@@ -15,6 +15,8 @@
  *   subdomainIndex: 1 = .com (1 ponto), 2 = subdomain.com (2 pontos)
  */
 
+import { classificarVisita, lerVisita, ORIGEM_DIRETA, VISITA_COOKIE, VISITA_MAX_AGE } from "@/lib/visita";
+
 const FBP_NAME = "_fbp";
 const FBC_NAME = "_fbc";
 const COOKIE_MAX_AGE_DAYS = 90; // padrão Meta
@@ -262,6 +264,19 @@ export function readUtmsFromCookie(): UtmSnapshot | null {
   }
 }
 
+/**
+ * Guarda de onde a pessoa veio (ver @/lib/visita). Vale o primeiro acesso, como nas UTMs; só
+ * "direto" cede lugar a uma origem de verdade que apareça depois.
+ */
+export function persistVisita(): void {
+  if (typeof window === "undefined") return;
+  const atual = lerVisita(readCookie(VISITA_COOKIE));
+  if (atual && atual.origem !== ORIGEM_DIRETA) return;
+  const nova = classificarVisita(window.location.href, document.referrer, navigator.userAgent, new Date());
+  if (!nova || (atual && nova.origem === ORIGEM_DIRETA)) return;
+  document.cookie = `${VISITA_COOKIE}=${encodeURIComponent(JSON.stringify(nova))}; max-age=${VISITA_MAX_AGE}; path=/; SameSite=Lax; Secure`;
+}
+
 /** Snapshot de attribution pra enviar junto com payloads do server. */
 export interface AttributionSnapshot {
   fbp: string | null;
@@ -291,6 +306,7 @@ export function snapshotAttribution(): AttributionSnapshot {
   // URL com utm_source=ig e lead sem origem). persistUtmsFromLocation lê a URL, respeita o
   // primeiro toque já gravado e grava o cookie se ainda não existir.
   const utms = persistUtmsFromLocation();
+  persistVisita();
   const fbclid = sp.get("fbclid");
   if (fbclid && !readFbc()) persistFbcFromFbclid(fbclid);
   return {

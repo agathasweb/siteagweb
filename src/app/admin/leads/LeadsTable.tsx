@@ -57,7 +57,7 @@ function formatDate(iso: string): string {
 function exportCsv(leads: LeadRow[]) {
   const headers = [
     "id", "created_at", "source", "status", "tags", "name", "email", "phone",
-    "service", "message", "recaptcha_score", "origin_page", "locale", "ip",
+    "service", "message", "recaptcha_score", "origin_page", "visita_origem", "visita_referenciador", "locale", "ip",
   ];
   const escape = (v: unknown) => {
     if (v == null) return "";
@@ -376,6 +376,12 @@ export default function LeadsTable({ leads }: Props) {
                               <div>
                                 <dt className="text-gray-500">Página de origem</dt>
                                 <dd className="text-gray-200 font-mono">{lead.origin_page}</dd>
+                              </div>
+                            )}
+                            {lead.visita_origem && (
+                              <div>
+                                <dt className="text-gray-500">Origem da visita</dt>
+                                <dd className="text-gray-200">{lead.visita_origem}</dd>
                               </div>
                             )}
                             {lead.locale && (

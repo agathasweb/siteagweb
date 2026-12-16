@@ -13,6 +13,7 @@ import {
   metaEventAlreadySent,
 } from "@/lib/db/subscriptions";
 import { createLead } from "@/lib/db/leads";
+import { visitaDoPedido } from "@/lib/visita-servidor";
 import { validarCupom, aplicarDesconto } from "@/lib/db/cupons";
 import { salvarDadosSalomao } from "@/lib/db/salomao";
 import { verificarEndereco } from "@/lib/salomao/api";
@@ -231,8 +232,10 @@ async function processar(req: Request): Promise<NextResponse> {
 
     // Todo cliente de assinatura também consta em /admin/leads com a tag
     // "cliente agweb". Falha aqui não pode derrubar o checkout.
+    const visita = await visitaDoPedido();
     try {
       createLead({
+        visita,
         source: "quote_request",
         name: body.name,
         email: body.email.toLowerCase(),

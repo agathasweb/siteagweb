@@ -2,6 +2,7 @@ import "server-only";
 import { db } from "./index";
 import { syncLeadToVoyia } from "@/lib/voyia/leads";
 import { syncLeadToYeshua } from "@/lib/yeshua/leads";
+import type { Visita } from "@/lib/visita";
 import { categoriaDoPostPorUrl } from "@/lib/db/posts";
 import { assuntoDaCategoria } from "@/lib/blog-assunto";
 
@@ -35,6 +36,10 @@ export interface LeadRow {
   utm_campaign: string | null;
   utm_term: string | null;
   utm_content: string | null;
+  visita_origem: string | null;
+  visita_referenciador: string | null;
+  visita_pagina: string | null;
+  visita_em: string | null;
   meta_event_id: string | null;
   meta_lead_sent_at: string | null;
   meta_contact_sent_at: string | null;
@@ -67,6 +72,8 @@ export interface CreateLeadInput {
   utm_term?: string | null;
   utm_content?: string | null;
   meta_event_id?: string | null;
+  /** De onde a pessoa veio antes do site: `await visitaDoPedido()`. */
+  visita?: Visita | null;
   /**
    * Só vão ao YESHUA (não há coluna aqui). `company` vira o `empresa` do lead; `yeshuaForm`
    * marca o formulário (dados_extras.formulario) e liga a resposta automática por WhatsApp
@@ -84,12 +91,14 @@ const insertLeadStmt = db.prepare(`
     recaptcha_score, ip, user_agent, locale, tags, subscription_id,
     fbp, fbc, fbclid, gclid, ttclid,
     utm_source, utm_medium, utm_campaign, utm_term, utm_content,
+    visita_origem, visita_referenciador, visita_pagina, visita_em,
     meta_event_id
   ) VALUES (
     @source, @name, @email, @phone, @service, @message, @origin_page,
     @recaptcha_score, @ip, @user_agent, @locale, @tags, @subscription_id,
     @fbp, @fbc, @fbclid, @gclid, @ttclid,
     @utm_source, @utm_medium, @utm_campaign, @utm_term, @utm_content,
+    @visita_origem, @visita_referenciador, @visita_pagina, @visita_em,
     @meta_event_id
   )
 `);
@@ -158,6 +167,10 @@ export function createLead(input: CreateLeadInput): number {
     utm_campaign: input.utm_campaign ?? null,
     utm_term: input.utm_term ?? null,
     utm_content: input.utm_content ?? null,
+    visita_origem: input.visita?.origem ?? null,
+    visita_referenciador: input.visita?.referenciador ?? null,
+    visita_pagina: input.visita?.pagina ?? null,
+    visita_em: input.visita?.em ?? null,
     meta_event_id: input.meta_event_id ?? null,
   });
 
@@ -195,7 +208,15 @@ export function createLead(input: CreateLeadInput): number {
     ttclid: input.ttclid,
     company: input.company,
     form: input.yeshuaForm,
-    extras: input.yeshuaExtras,
+    extras: input.visita
+      ? {
+          ...(input.yeshuaExtras ?? {}),
+          origem_visita: input.visita.origem,
+          visita_referenciador: input.visita.referenciador,
+          visita_pagina: input.visita.pagina,
+          visita_em: input.visita.em,
+        }
+      : input.yeshuaExtras,
     fbclid: input.fbclid,
     fbp: input.fbp,
     fbc: input.fbc,

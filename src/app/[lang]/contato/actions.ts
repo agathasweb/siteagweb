@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { createLead, markLeadMetaSent } from "@/lib/db/leads";
+import { visitaDoPedido } from "@/lib/visita-servidor";
 import { verifyRecaptcha, isRecaptchaConfigured } from "@/lib/recaptcha";
 import { isLocale } from "@/lib/i18n";
 import { sendCapiEvent } from "@/lib/meta/capi";
@@ -87,9 +88,11 @@ export async function submitContactAction(
     recaptchaScore = verify.score ?? null;
   }
 
+  const visita = await visitaDoPedido();
   let leadId: number;
   try {
     leadId = createLead({
+      visita,
       source: "contact_form",
       name,
       email,

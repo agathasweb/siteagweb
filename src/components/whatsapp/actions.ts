@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { createLead, markLeadMetaSent } from "@/lib/db/leads";
+import { visitaDoPedido } from "@/lib/visita-servidor";
 import { sendCapiEvent } from "@/lib/meta/capi";
 import { extractGeoFromHeaders } from "@/lib/meta/user-data";
 import { verifyRecaptcha, isRecaptchaConfigured } from "@/lib/recaptcha";
@@ -84,9 +85,11 @@ export async function captureWhatsAppLeadAction(
     recaptchaScore = verify.score ?? null;
   }
 
+  const visita = await visitaDoPedido();
   let leadId: number;
   try {
     leadId = createLead({
+      visita,
       source: "whatsapp_cta",
       name,
       email,

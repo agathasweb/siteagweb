@@ -259,6 +259,11 @@ function migrateAddedColumns(conn: Database.Database): void {
     add("utm_campaign", "TEXT");
     add("utm_term", "TEXT");
     add("utm_content", "TEXT");
+    // De onde a pessoa veio antes do site (ver @/lib/visita)
+    add("visita_origem", "TEXT");
+    add("visita_referenciador", "TEXT");
+    add("visita_pagina", "TEXT");
+    add("visita_em", "TEXT");
     add("meta_event_id", "TEXT");
     add("meta_lead_sent_at", "TEXT");
     // Contact (qualificação) enviado ao Meta quando o lead é marcado qualificado

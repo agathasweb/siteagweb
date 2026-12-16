@@ -8,6 +8,7 @@ import {
   persistGclidFromLocation,
   ensureFbp,
   ensureExternalId,
+  persistVisita,
 } from "@/lib/meta/attribution";
 
 /**
@@ -36,6 +37,8 @@ export default function AttributionCapture() {
     persistUtmsFromLocation();
     // gclid sobrevive à navegação até o contato (conversão offline do Ads).
     persistGclidFromLocation();
+    // De onde veio: Google, Instagram, link direto... O servidor lê o cookie ao gravar o lead.
+    persistVisita();
   }, []);
 
   return null;

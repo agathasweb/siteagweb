@@ -4,6 +4,7 @@ import { decidirRecaptcha, verifyRecaptcha } from "@/lib/recaptcha";
 import { registrarRecusaRecaptcha } from "@/lib/db/recaptcha-recusas";
 import { validatePhone } from "@/lib/phone";
 import { createLead, markLeadMetaSent } from "@/lib/db/leads";
+import { visitaDoPedido } from "@/lib/visita-servidor";
 import { sendCapiEvent } from "@/lib/meta/capi";
 import { sendTikTokEvent } from "@/lib/tiktok/events-api";
 import { linksDemo, type LinksDemo } from "@/lib/salomao/api";
@@ -101,7 +102,9 @@ export async function POST(req: Request) {
   const pedidosDoEmail = !email ? 0 : (db.prepare("SELECT COUNT(*) AS n FROM leads WHERE service = ? AND lower(email) = ? AND created_at >= datetime('now', '-1 day')")
     .get(SERVICO, email) as { n: number }).n;
 
+  const visita = await visitaDoPedido();
   const leadId = createLead({
+    visita,
     source: "quote_request",
     name: nome,
     email,
