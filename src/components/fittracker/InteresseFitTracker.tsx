@@ -9,7 +9,7 @@ import { snapshotAttribution } from "@/lib/meta/attribution";
 import { dispararConversaoGoogle } from "@/lib/google/conversion";
 
 /**
- * Formulário de interesse do FitTracker Gym (pré-lançamento e orçamento acima de 600 alunos).
+ * Formulário de contratação do FitTracker Gym (e de orçamento acima de 600 alunos).
  * Vira lead no mesmo fluxo do /contato (reCAPTCHA, banco, CAPI), com o serviço "FitTracker Gym".
  */
 export const FAIXAS = ["Até 300 alunos", "De 301 a 600 alunos", "Acima de 600 alunos"] as const;
@@ -87,8 +87,8 @@ export default function InteresseFitTracker({ recaptchaSiteKey }: { recaptchaSit
   if (ok) {
     return (
       <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-8 text-center">
-        <p className="text-xl font-semibold text-white">Recebemos o seu interesse!</p>
-        <p className="mt-2 text-gray-300">A equipe da Agathas Web vai falar com você pelo WhatsApp ou e-mail informado.</p>
+        <p className="text-xl font-semibold text-white">Recebemos o seu pedido!</p>
+        <p className="mt-2 text-gray-300">A equipe da Agathas Web vai falar com você pelo WhatsApp ou e-mail informado para combinar a contratação.</p>
       </div>
     );
   }

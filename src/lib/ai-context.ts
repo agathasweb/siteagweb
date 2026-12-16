@@ -226,11 +226,11 @@ export async function buildPricingMd(lang: Locale): Promise<string> {
       ? [
           "## FitTracker Gym — Sistema de gestão para academias",
           "",
-          "Preço fixo por faixa de alunos ativos. Em pré-lançamento: a contratação é pelo formulário de interesse da página.",
+          "Preço fixo por faixa de alunos ativos. A contratação é pelo formulário da página ou pelo WhatsApp.",
           "",
           "- Essencial (até 300 alunos): R$ 249/mês. Alunos, planos, contratos e parcelas, cobrança e renovações pelo WhatsApp, trancamento e cancelamento com multa, equipe com papéis.",
           "- Pro com app próprio (301 a 600 alunos): R$ 549/mês. Tudo do Essencial e app com a marca da academia na Google Play e na App Store (white-label).",
-          "- Rede (acima de 600 alunos): sob orçamento, pelo formulário de interesse.",
+          "- Rede (acima de 600 alunos): sob orçamento, pelo formulário da página.",
           "",
           `${origin}/produtos/fittracker-gym`,
           "",

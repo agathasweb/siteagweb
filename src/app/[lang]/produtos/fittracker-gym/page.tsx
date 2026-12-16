@@ -12,7 +12,7 @@ import { WHATSAPP_NUMBER } from '@/lib/contact'
 
 /**
  * FitTracker Gym — sistema de gestão (ERP) para academias. Venda só no Brasil: página só em pt-BR.
- * Pré-lançamento (14/12/2026): sem checkout; todo botão leva ao formulário de interesse.
+ * À venda desde 16/12/2026 (decisão do Gutto; antes era pré-lançamento). Sem checkout: a contratação é pelo formulário.
  * Planos decididos pelo Gutto em 14/12/2026: até 300 alunos R$ 249; 301 a 600 R$ 549 com app
  * white-label nas lojas (como o Salomão); acima de 600, orçamento pelo formulário.
  */
@@ -35,15 +35,15 @@ const PRONTO = [
   ['Trancar e cancelar', 'Trancamento com nova data de vencimento e cancelamento com multa de fidelidade calculada.'],
   ['Renovações e cobrança', 'Lista de quem vence nos próximos 30 dias e de quem está em atraso, com botão de WhatsApp e mensagem pronta.'],
   ['Mensalidade automática', 'As parcelas dos planos recorrentes são geradas sozinhas, todo mês.'],
+  ['Aulas coletivas', 'Grade de aulas com reserva de vaga, fila de espera, presença e aviso por WhatsApp quando a aula é cancelada.'],
+  ['Cartão recorrente', 'Link de pagamento e cobrança recorrente no cartão pela conta ASAAS da academia, com baixa automática.'],
+  ['Experimental e diária', 'Registro de aula experimental e diária, com acompanhamento de quem virou aluno.'],
   ['Números do dia', 'A tela inicial mostra o que entrou, o que venceu e o que fazer agora.'],
   ['Equipe com papéis', 'Dono, gerente, recepção, professor e financeiro, cada um vê só o que precisa.'],
 ]
 
 const EM_BREVE = [
-  'Aulas coletivas com reserva de vaga e fila de espera',
   'Check-in de aplicativos de benefício corporativo',
-  'Cobrança recorrente no cartão com baixa automática',
-  'Aula experimental e diária, com acompanhamento da conversão',
   'Treinos montados pelo professor direto no app do aluno',
   'Avaliação física com histórico e reavaliação',
   'Nota fiscal a partir do recebimento',
@@ -78,7 +78,7 @@ const PLANOS = [
 ]
 
 const FAQ: { q: string; a: string }[] = [
-  { q: 'O FitTracker Gym já está disponível?', a: 'Está em pré-lançamento. Preencha o formulário de interesse e a equipe da Agathas Web fala com você para a implantação.' },
+  { q: 'O FitTracker Gym já está disponível?', a: 'Sim. A contratação é feita com a equipe da Agathas Web: envie o formulário desta página ou chame no WhatsApp, e combinamos a implantação na sua academia.' },
   { q: 'Quanto custa o FitTracker Gym?', a: 'R$ 249 por mês para academias com até 300 alunos e R$ 549 por mês de 301 a 600 alunos, já com o app da academia nas lojas. Acima de 600 alunos, o valor sai de um orçamento.' },
   { q: 'Como funciona o app com a marca da academia?', a: 'No plano Pro, a academia ganha um aplicativo próprio, com o nome e a logo dela, publicado na Google Play e na App Store, no mesmo modelo do app escolar Salomão, também da Agathas Web.' },
   { q: 'E se a academia passar de 300 alunos?', a: 'Ela passa para o plano Pro, de 301 a 600 alunos, que inclui o app próprio. Acima de 600, a proposta é feita sob medida.' },
@@ -108,7 +108,7 @@ export default async function FitTrackerGymPage({ params }: PageProps<'/[lang]/p
       <section className="py-24">
         <div className="mx-auto max-w-5xl px-6 text-center">
           <Image src="/assets/fittracker_icone.webp" alt="Logo do FitTracker Gym" width={96} height={96} priority className="mx-auto mb-6 h-24 w-24" />
-          <p className="text-sm font-semibold uppercase tracking-wide text-voyia-blue">Pré-lançamento · Sistema para academia</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-voyia-blue">Sistema para academia</p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">FitTracker Gym</h1>
           <p className="mx-auto mt-6 max-w-3xl text-xl text-gray-300">
             Alunos, planos, contratos, cobrança pelo WhatsApp e renovações numa tela que responde a pergunta do dia: <strong className="text-white">o que eu faço agora?</strong>
@@ -123,7 +123,7 @@ export default async function FitTrackerGymPage({ params }: PageProps<'/[lang]/p
 
       <section className="border-t border-gray-800 py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="text-3xl font-bold">O que já está pronto</h2>
+          <h2 className="text-3xl font-bold">O que o sistema faz</h2>
           <p className="mt-3 max-w-3xl text-gray-400">Feito a partir do uso real das academias: só o que a recepção, o financeiro e o dono usam todo dia.</p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PRONTO.map(([t, d]) => (
@@ -148,7 +148,7 @@ export default async function FitTrackerGymPage({ params }: PageProps<'/[lang]/p
             </p>
           </div>
           <div>
-            <h2 className="text-3xl font-bold">Em desenvolvimento</h2>
+            <h2 className="text-3xl font-bold">Próximas novidades</h2>
             <ul className="mt-4 space-y-2 text-gray-300">
               {EM_BREVE.map((i) => <li key={i} className="flex gap-2"><span className="text-voyia-blue">→</span>{i}</li>)}
             </ul>
@@ -169,7 +169,7 @@ export default async function FitTrackerGymPage({ params }: PageProps<'/[lang]/p
                 <ul className="mt-6 flex-1 space-y-2 text-sm text-gray-300">
                   {p.itens.map((i) => <li key={i} className="flex gap-2"><span className="text-voyia-blue">✓</span>{i}</li>)}
                 </ul>
-                <a href="#interesse" className={`${botao} mt-8`}>{p.preco === 'Sob orçamento' ? 'Pedir orçamento' : 'Tenho interesse'}</a>
+                <a href="#interesse" className={`${botao} mt-8`}>{p.preco === 'Sob orçamento' ? 'Pedir orçamento' : 'Contratar'}</a>
               </div>
             ))}
           </div>
@@ -178,8 +178,8 @@ export default async function FitTrackerGymPage({ params }: PageProps<'/[lang]/p
 
       <section id="interesse" className="scroll-mt-24 border-t border-gray-800 py-20">
         <div className="mx-auto max-w-3xl px-6">
-          <h2 className="text-3xl font-bold">Formulário de interesse</h2>
-          <p className="mt-3 text-gray-400">Conte um pouco da sua academia. Acima de 600 alunos, é por aqui que sai o orçamento.</p>
+          <h2 className="text-3xl font-bold">Leve o FitTracker Gym para a sua academia</h2>
+          <p className="mt-3 text-gray-400">Conte um pouco da sua academia e a nossa equipe fala com você para contratar e implantar. Acima de 600 alunos, é por aqui que sai o orçamento.</p>
           <div className="mt-8"><InteresseFitTracker recaptchaSiteKey={recaptcha} /></div>
           <p className="mt-6 text-center text-sm text-gray-500">Prefere conversar? <a href={whats} className="underline">Chame a Agathas Web no WhatsApp</a>.</p>
         </div>
