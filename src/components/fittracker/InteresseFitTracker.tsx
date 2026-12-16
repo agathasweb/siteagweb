@@ -6,6 +6,7 @@ import { executeRecaptcha } from "@/components/RecaptchaProvider";
 import { trackClient } from "@/lib/meta/track-client";
 import { newEventId } from "@/lib/meta/event-id";
 import { snapshotAttribution } from "@/lib/meta/attribution";
+import { dispararConversaoGoogle } from "@/lib/google/conversion";
 
 /**
  * Formulário de interesse do FitTracker Gym (pré-lançamento e orçamento acima de 600 alunos).
@@ -67,6 +68,12 @@ export default function InteresseFitTracker({ recaptchaSiteKey }: { recaptchaSit
         setErro(Object.values(res.fieldErrors ?? {})[0] ?? res.error ?? "Não foi possível enviar.");
         return;
       }
+      // Google Ads: sem este disparo a campanha não sabe quais cliques viraram interesse.
+      dispararConversaoGoogle({
+        eventId,
+        email: String(f.get("email") ?? ""),
+        telefone: String(f.get("whatsapp") ?? ""),
+      });
       void trackClient({
         eventName: "Lead",
         eventId,
