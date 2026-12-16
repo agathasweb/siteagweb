@@ -62,10 +62,11 @@ function exportCsv(leads: LeadRow[]) {
   const escape = (v: unknown) => {
     if (v == null) return "";
     let s = String(v);
-    // Texto digitado por visitante não pode virar fórmula no Excel. Telefone (+55...) fica como está.
-    if (/^\s*[=+\-@]/.test(s) && !/^\+?[\d\s()-]+$/.test(s)) s = `'${s}`;
-    if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-    return s;
+    // Texto digitado por visitante não pode virar fórmula no Excel. Vale também depois de
+    // separador: o Excel em português divide por ";" e abriria "x;=..." numa célula nova.
+    // Telefone (+55...) fica como está.
+    if (!/^\+?[\d ()-]+$/.test(s)) s = s.replace(/(^|[;,\t\r\n])([\s"]*)(?=[=+\-@])/g, "$1$2'");
+    return `"${s.replace(/"/g, '""')}"`;
   };
   const lines = [headers.join(",")];
   for (const lead of leads) {
