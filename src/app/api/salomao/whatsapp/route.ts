@@ -98,6 +98,8 @@ export async function POST(req: Request) {
     user_agent: userAgent,
     tags: `salomao whatsapp${suspeito ? " suspeito" : ""},${q.qualificado ? "salomao qualificado" : "salomao fora da regua"}`,
     company: escola,
+    // Suspeito ou fora da régua não recebe o primeiro contato automático.
+    yeshuaForm: conta ? "produto_salomao" : null,
     yeshuaExtras: { salomao_tipo: q.tipo, salomao_alunos: q.alunos, salomao_papel: q.papel, qualificado: q.qualificado, ...(q.qualificado ? {} : { desqualificado: true }) },
     fbp: opcional(b.fbp),
     fbc: opcional(b.fbc),

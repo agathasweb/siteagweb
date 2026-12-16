@@ -5,6 +5,7 @@ import { syncLeadToYeshua } from "@/lib/yeshua/leads";
 import type { Visita } from "@/lib/visita";
 import { categoriaDoPostPorUrl } from "@/lib/db/posts";
 import { assuntoDaCategoria } from "@/lib/blog-assunto";
+import { formularioDoLead } from "@/lib/produto-do-lead";
 
 export type LeadSource = "contact_form" | "whatsapp_cta" | "quote_request" | "other";
 export type LeadStatus = "new" | "contacted" | "qualified" | "lost" | "spam";
@@ -142,6 +143,20 @@ function buildVoyiaTags(input: CreateLeadInput): string[] {
   ];
 }
 
+const leadsDoIpStmt = db.prepare(
+  "SELECT COUNT(*) AS n FROM leads WHERE ip = ? AND created_at >= datetime('now', '-1 hour')",
+);
+
+/** Acima disso, o mesmo IP em uma hora não gera mais mensagem de WhatsApp (o lead é gravado). */
+const DISPAROS_POR_IP_HORA = 3;
+
+/** Formulário do disparo automático, ou null se este lead não deve receber mensagem. */
+function formularioDoDisparo(input: CreateLeadInput, categoriaBlog: string | null): string | null {
+  if (input.yeshuaForm !== undefined) return input.yeshuaForm;
+  if (input.ip && (leadsDoIpStmt.get(input.ip) as { n: number }).n > DISPAROS_POR_IP_HORA) return null;
+  return formularioDoLead(input, categoriaBlog);
+}
+
 export function createLead(input: CreateLeadInput): number {
   const info = insertLeadStmt.run({
     source: input.source,
@@ -207,7 +222,8 @@ export function createLead(input: CreateLeadInput): number {
     gclid: input.gclid,
     ttclid: input.ttclid,
     company: input.company,
-    form: input.yeshuaForm,
+    // undefined = descobre pelo contexto; null = quem chamou decidiu que não dispara (ex.: suspeito).
+    form: formularioDoDisparo(input, categoriaBlog),
     extras: input.visita
       ? {
           ...(input.yeshuaExtras ?? {}),
