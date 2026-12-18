@@ -89,6 +89,8 @@ const nextConfig: NextConfig = {
       "https://analytics-ipv6.tiktokw.us",
       "https://*.clarity.ms",
       "https://c.bing.com",
+      // OpenAI Ads: o pixel busca a configuração em bzrcdn e envia os eventos para bzr
+      "https://bzrcdn.openai.com",
       "https://bzr.openai.com",
       "https://voyia.agathasweb.com",
     ];
