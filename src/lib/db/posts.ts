@@ -827,7 +827,10 @@ export function getTagBySlug(slug: string) {
     | undefined ?? null;
 }
 
-const listAllCategorySlugsStmt = db.prepare("SELECT slug FROM categories");
+// Só categorias com post publicado: a página vazia não deve ir para o sitemap.
+const listAllCategorySlugsStmt = db.prepare(
+  "SELECT DISTINCT c.slug FROM categories c INNER JOIN posts p ON p.category_id = c.id WHERE p.status = 'published'",
+);
 const listAllTagSlugsStmt = db.prepare(`
   SELECT DISTINCT tg.slug
   FROM tags tg
