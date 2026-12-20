@@ -898,24 +898,24 @@
         "description": "Juego de construir con bloques en el que los niños aprenden matemáticas, ciencias y geografía, sin anuncios, con límite de tiempo de pantalla y un panel para que los padres hagan el seguimiento."
       },
       "hero": {
-        "badge": "En fase piloto",
+        "badge": "Disponible en Brasil en Google Play y App Store",
         "titlePrefix": "Tu hijo construye un mundo.",
         "titleHighlight": "Y aprende de verdad mientras juega.",
         "subtitle": "Juego educativo de bloques alineado con el currículo escolar, con seguimiento de los padres.",
         "lead": "En SaveMind World el niño explora islas, volcanes, el cielo e incluso la Luna. Las cuentas, la química y la geografía aparecen dentro de la aventura, al nivel de su curso. Tú lo sigues todo desde un panel y decides cuánto tiempo de pantalla tiene.",
-        "ctaPrimary": "Quiero conocer el juego",
         "ctaSecondary": "Ver funcionalidades",
         "bullets": [
           "Sin anuncios",
-          "Sin compras dentro del juego",
+          "15 minutos de prueba gratis",
           "Tiempo de pantalla controlado por los padres"
         ],
-        "prefill": "¡Hola! He visto la página de SaveMind World y quiero conocer el juego.",
         "floatTips": [
           "¡+1 acierto en Matemáticas!",
           "Pista: 7 × 8 = 7 × 4 × 2",
           "Nuevo árbol plantado 🌱"
-        ]
+        ],
+        "ctaPlay": "Ver en Google Play",
+        "ctaApple": "Ver en App Store"
       },
       "stats": [
         {
@@ -928,7 +928,7 @@
         },
         {
           "value": "0",
-          "label": "anuncios y compras con dinero"
+          "label": "anuncios"
         },
         {
           "value": "100%",
@@ -962,12 +962,12 @@
           {
             "icon": "🛡️",
             "title": "Entorno seguro",
-            "desc": "Sin anuncios, sin compras y sin chat con desconocidos. El modo multijugador es solo con la familia, con frases y gestos predefinidos."
+            "desc": "Sin anuncios y sin conversación con extraños. La suscripción está solo en el Área de padres, protegida con contraseña. El modo multijugador es solo con la familia, con frases y gestos predefinidos."
           },
           {
             "icon": "🗣️",
             "title": "El niño es escuchado",
-            "desc": "Envía ideas por texto o audio desde el juego y los padres responden. La respuesta aparece en el juego, con lo que se ha convertido en novedad y por qué."
+            "desc": "Envía ideas por texto dentro del juego y los padres responden. La respuesta aparece en el juego, con lo que se convirtió en novedad y por qué."
           }
         ]
       },
@@ -1095,19 +1095,13 @@
           }
         ]
       },
-      "pilot": {
-        "heading": "Abrimos plazas para el piloto",
-        "body": "SaveMind World ya funciona en tabletas Android y está en pruebas con familias. Ahora buscamos nuevas familias, colegios e iglesias que quieran probarlo con nosotros. Déjanos tu contacto y cuéntanos qué buscas.",
-        "cta": "Quiero participar en el piloto",
-        "prefill": "¡Hola! Quiero participar en el piloto de SaveMind World."
-      },
       "faq": {
         "heading": "Preguntas frecuentes",
         "subheading": "¿Aún tienes dudas? Habla con nosotros.",
         "items": [
           {
             "q": "¿En qué dispositivos funciona?",
-            "a": "En tabletas y móviles Android. Las versiones para ordenador están en preparación."
+            "a": "En móviles y tabletas Android y en iPhone y iPad, desde las tiendas de Brasil. También hay versión para ordenador."
           },
           {
             "q": "¿Para qué edad está indicado?",
@@ -1115,7 +1109,7 @@
           },
           {
             "q": "¿Cuánto cuesta?",
-            "a": "El juego está en fase piloto y los planes aún se están definiendo. Escríbenos para participar y conocer las condiciones."
+            "a": "La descarga es gratuita e incluye 15 minutos de prueba por familia. Después, la suscripción Familia cuesta R$ 19,90 al mes y vale para todos los hijos. Por ahora solo se vende en Brasil."
           },
           {
             "q": "¿Necesita internet?",
@@ -1137,9 +1131,13 @@
       },
       "finalCta": {
         "heading": "¿Quieres SaveMind World en tu casa, colegio o iglesia?",
-        "lead": "Escríbenos por WhatsApp. Respondemos personalmente y te explicamos cómo participar.",
+        "lead": "Escríbenos por WhatsApp. Respondemos personalmente y resolvemos tus dudas.",
         "ctaPrimary": "Hablar con el equipo",
         "prefill": "¡Hola! He visto la página de SaveMind World y quiero saber más."
+      },
+      "stores": {
+        "heading": "Ya disponible en las tiendas de Brasil",
+        "body": "El juego está en portugués y, por ahora, solo se vende en Brasil: 15 minutos de prueba gratis y después la suscripción Familia, de R$ 19,90 al mes, para todos los hijos. ¿Lo quieres en tu país? Escríbenos."
       }
     }
   },

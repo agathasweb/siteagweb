@@ -927,24 +927,24 @@
         "description": "Jogo de construir com blocos em que a criança aprende matemática, ciências e geografia pela BNCC, sem anúncios, com limite de tempo de tela e painel para os pais acompanharem."
       },
       "hero": {
-        "badge": "Em fase piloto",
+        "badge": "Disponível na Google Play e na App Store",
         "titlePrefix": "Seu filho constrói um mundo.",
         "titleHighlight": "E aprende de verdade enquanto brinca.",
         "subtitle": "Jogo educativo de blocos alinhado à BNCC, com acompanhamento dos pais.",
         "lead": "No SaveMind World a criança explora ilhas, vulcões, o céu e até a Lua. As contas, a química e a geografia aparecem dentro da aventura, no nível do ano escolar dela. Você acompanha tudo por um painel e decide quanto tempo de tela ela tem.",
-        "ctaPrimary": "Quero conhecer o jogo",
         "ctaSecondary": "Ver funcionalidades",
         "bullets": [
           "Sem anúncios",
-          "Sem compras no jogo",
+          "15 minutos de teste grátis",
           "Tempo de tela controlado pelos pais"
         ],
-        "prefill": "Olá! Vi a página do SaveMind World e quero conhecer o jogo.",
         "floatTips": [
           "+1 acerto em Matemática!",
           "Dica: 7 × 8 = 7 × 4 × 2",
           "Nova árvore plantada 🌱"
-        ]
+        ],
+        "ctaPlay": "Baixar na Google Play",
+        "ctaApple": "Baixar na App Store"
       },
       "stats": [
         {
@@ -957,7 +957,7 @@
         },
         {
           "value": "0",
-          "label": "anúncios e compras com dinheiro"
+          "label": "anúncios"
         },
         {
           "value": "100%",
@@ -991,12 +991,12 @@
           {
             "icon": "🛡️",
             "title": "Ambiente seguro",
-            "desc": "Sem anúncios, sem compras e sem conversa com estranhos. O modo multijogador é só com a família, com frases e gestos prontos."
+            "desc": "Sem anúncios e sem conversa com estranhos. A assinatura fica só na Área dos pais, protegida por senha. O modo multijogador é só com a família, com frases e gestos prontos."
           },
           {
             "icon": "🗣️",
             "title": "A criança é ouvida",
-            "desc": "Ela manda ideias por texto ou áudio dentro do jogo, e os pais respondem. A resposta aparece no jogo, com o que virou novidade e por quê."
+            "desc": "Ela manda ideias por texto dentro do jogo, e os pais respondem. A resposta aparece no jogo, com o que virou novidade e por quê."
           }
         ]
       },
@@ -1124,19 +1124,13 @@
           }
         ]
       },
-      "pilot": {
-        "heading": "Estamos abrindo vagas para o piloto",
-        "body": "O SaveMind World já roda em tablets Android e está em teste com famílias. Agora queremos novas famílias, escolas e igrejas para testar com a gente. Deixe seu contato e conte o que você procura.",
-        "cta": "Quero participar do piloto",
-        "prefill": "Olá! Quero participar do piloto do SaveMind World."
-      },
       "faq": {
         "heading": "Perguntas frequentes",
         "subheading": "Ainda com dúvida? Fale com a gente.",
         "items": [
           {
             "q": "Em quais aparelhos o jogo funciona?",
-            "a": "Em tablets e celulares Android. As versões para computador estão em preparação."
+            "a": "Em celulares e tablets Android e em iPhone e iPad, pelas lojas. Também há versão para computador."
           },
           {
             "q": "Para qual idade é indicado?",
@@ -1144,7 +1138,7 @@
           },
           {
             "q": "Quanto custa?",
-            "a": "O jogo está em fase piloto e os planos ainda estão sendo definidos. Fale com a gente para participar e saber as condições."
+            "a": "Baixar é grátis e a família tem 15 minutos de teste. Depois, a assinatura Família custa R$ 19,90 por mês, vale para todos os perfis dos filhos e é cobrada pela Google Play ou pela App Store. Renova sozinha até você cancelar."
           },
           {
             "q": "Precisa de internet?",
@@ -1166,9 +1160,13 @@
       },
       "finalCta": {
         "heading": "Quer o SaveMind World na sua casa, escola ou igreja?",
-        "lead": "Fale com a gente pelo WhatsApp. Respondemos pessoalmente e explicamos como participar.",
+        "lead": "Fale com a gente pelo WhatsApp. Respondemos pessoalmente e tiramos as suas dúvidas.",
         "ctaPrimary": "Falar com a equipe",
         "prefill": "Olá! Vi a página do SaveMind World e quero saber mais."
+      },
+      "stores": {
+        "heading": "Já disponível nas lojas",
+        "body": "Baixe grátis e teste por 15 minutos. Depois, a assinatura Família custa R$ 19,90 por mês e libera o jogo para todos os filhos. A cobrança é feita pela própria loja e você cancela quando quiser."
       }
     }
   },

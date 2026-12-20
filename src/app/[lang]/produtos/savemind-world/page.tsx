@@ -10,11 +10,13 @@ import { pageSchemas } from '@/lib/structured-data'
 
 /**
  * SaveMind World — jogo educativo de blocos (repo ~/DDEV/savemind-world).
- * Está em fase piloto: sem preço, o contato é a lista de interesse pelo WhatsApp.
+ * À venda desde 12/2026 na Google Play e na App Store (só Brasil): R$ 19,90/mês por família, 15 min de teste.
  * Textos em productsPages.savemind (4 idiomas).
  */
 
 const PATH = '/produtos/savemind-world'
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.agathasweb.savemindworld'
+const APPLE_URL = 'https://apps.apple.com/br/app/savemind-world/id6836720356'
 
 const CHECK = 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z'
 
@@ -63,6 +65,13 @@ export default async function SaveMindWorldPage({ params }: PageProps<'/[lang]/p
   )
   const btnPrimario = 'inline-flex items-center gap-2 bg-[#6cc04a] hover:bg-[#82d45f] text-[#10240a] px-6 py-3.5 rounded-lg font-bold transition-colors text-base shadow-lg shadow-[#6cc04a]/20'
 
+  const lojas = (
+    <div className="flex flex-wrap justify-center gap-4">
+      <a href={PLAY_URL} target="_blank" rel="noopener" className={btnPrimario}>{t.hero.ctaPlay}</a>
+      <a href={APPLE_URL} target="_blank" rel="noopener" className={btnPrimario}>{t.hero.ctaApple}</a>
+    </div>
+  )
+
   return (
     <main id="main-content" role="main">
       <JsonLd
@@ -93,7 +102,7 @@ export default async function SaveMindWorldPage({ params }: PageProps<'/[lang]/p
               <p className="mt-5 text-xl text-sky-300 font-semibold">{t.hero.subtitle}</p>
               <p className="mt-5 text-lg leading-8 text-gray-300">{t.hero.lead}</p>
               <div className="mt-8 flex flex-wrap gap-4">
-                {cta(t.hero.ctaPrimary, t.hero.prefill, 'savemind-hero', btnPrimario)}
+                {lojas}
                 <a href="#funcionalidades" className="inline-flex items-center gap-2 border border-gray-600 hover:border-[#6cc04a] text-white px-6 py-3.5 rounded-lg font-semibold transition-colors text-base">
                   {t.hero.ctaSecondary}
                 </a>
@@ -253,14 +262,14 @@ export default async function SaveMindWorldPage({ params }: PageProps<'/[lang]/p
         </div>
       </section>
 
-      {/* Piloto */}
+      {/* Lojas */}
       <section className="py-24 bg-voyia-dark">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
           <div className="rounded-3xl border border-[#6cc04a]/40 bg-gradient-to-br from-[#6cc04a]/10 via-voyia-gray to-voyia-gray p-10 lg:p-14 text-center">
             <Cubo className="w-16 mx-auto mb-6" />
-            <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">{t.pilot.heading}</h2>
-            <p className="text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">{t.pilot.body}</p>
-            {cta(t.pilot.cta, t.pilot.prefill, 'savemind-piloto', btnPrimario)}
+            <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">{t.stores.heading}</h2>
+            <p className="text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">{t.stores.body}</p>
+            {lojas}
           </div>
         </div>
       </section>

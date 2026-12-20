@@ -63,10 +63,7 @@ export const MONEY_PAGES: readonly string[] = [
   "https://render-interiores.agathasweb.com",
   "https://render-mensal.agathasweb.com",
   "https://render-assinatura.agathasweb.com",
-  // App Boi (gestão pecuária, em desenvolvimento): ainda sem landing; o portal
-  // abre no login. O convite de consultor no texto vai para o WhatsApp.
-  "https://app-boi.agathasweb.com",
-  // SaveMind World (jogo educativo, fase piloto): página em pt-BR; CTA = lista do piloto pelo WhatsApp.
+  // SaveMind World (jogo educativo): à venda na Google Play e na App Store desde 12/2026 (só Brasil).
   "/produtos/savemind-world",
 ];
 
