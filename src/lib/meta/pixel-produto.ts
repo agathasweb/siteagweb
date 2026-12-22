@@ -9,8 +9,8 @@
 export type ProdutoComPixel = "abdom" | "balsamo";
 
 export const PIXEL_PRODUTO: Record<ProdutoComPixel, { slug: string; pixelId: string }> = {
-  abdom: { slug: "abdom", pixelId: "" },
-  balsamo: { slug: "balsamo-clinic", pixelId: "" },
+  abdom: { slug: "abdom", pixelId: "1858844875318325" },
+  balsamo: { slug: "balsamo-clinic", pixelId: "1705517161100799" },
 };
 
 /** Produto com pixel próprio desta página (aceita endereço completo ou só o caminho). */
