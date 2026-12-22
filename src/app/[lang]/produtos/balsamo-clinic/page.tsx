@@ -130,7 +130,7 @@ const PRODUTO: ProdutoInteresse = {
     },
     {
       q: "Serve para médico e para dentista?",
-      a: "Sim. A agenda, a recepção, o financeiro e o prontuário básico atendem os dois. Odontograma, orçamento odontológico e modelos por especialidade médica são as próximas fases."
+      a: "Sim. A agenda, a recepção, o financeiro e o prontuário básico atendem os dois. A clínica odontológica tem também o odontograma: marcação por dente e por face, adulto e infantil, com o que o paciente já tinha separado do tratamento a fazer e do que já foi feito. Orçamento odontológico e modelos por especialidade médica são as próximas fases."
     },
     {
       q: "O atendimento pelo WhatsApp já funciona?",
