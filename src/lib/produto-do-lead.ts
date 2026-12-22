@@ -9,7 +9,7 @@ import { assuntoDaCategoria, type ProdutoBlog } from "@/lib/blog-assunto";
  */
 export type ProdutoLead =
   | "voyia" | "salomao" | "sk_render" | "moodle" | "sites_sistemas" | "hospedagem"
-  | "yeshua" | "savemind" | "fittracker" | "trafego" | "geral";
+  | "yeshua" | "savemind" | "fittracker" | "abdom" | "balsamo" | "trafego" | "geral";
 
 /** Trecho do endereço → produto. A ordem importa: o mais específico primeiro. */
 const POR_PAGINA: [string, ProdutoLead][] = [
@@ -23,8 +23,19 @@ const POR_PAGINA: [string, ProdutoLead][] = [
   ["/produtos/yeshua", "yeshua"],
   ["/produtos/savemind-world", "savemind"],
   ["/produtos/fittracker-gym", "fittracker"],
+  ["/produtos/abdom", "abdom"],
+  ["/produtos/balsamo-clinic", "balsamo"],
   ["/servicos/desenvolvimento", "sites_sistemas"],
 ];
+
+/** Etiqueta do contato no Voyia, para produtos que a equipe filtra por etiqueta. */
+const ETIQUETA: Partial<Record<ProdutoLead, string>> = { abdom: "abdom", balsamo: "balsamo clinic" };
+
+export function etiquetaDoProduto(originPage: string | null | undefined): string | null {
+  const pagina = (originPage ?? "").toLowerCase();
+  const produto = POR_PAGINA.find(([trecho]) => pagina.includes(trecho))?.[1];
+  return (produto && ETIQUETA[produto]) ?? null;
+}
 
 /** Opção escolhida no formulário de contato (ver SERVICE_VALUE em ContactForm). */
 const POR_SERVICO: Record<string, ProdutoLead> = {

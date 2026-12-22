@@ -452,6 +452,32 @@
           "image": "/assets/logo_fittracker_gym.webp"
         },
         {
+          "title": "Abdom — Sistema para Advocacia",
+          "description": "Gestão para escritórios de advocacia: publicações da sua OAB em 89 tribunais, prazos contados dia por dia, processos, peças, agenda e financeiro, com a marca do escritório.",
+          "features": [
+            "Intimações pela OAB em 89 tribunais",
+            "Prazo com a conta aberta para conferir",
+            "Peças preenchidas em Word ou PDF",
+            "Honorários, horas e faturas"
+          ],
+          "href": "/produtos/abdom",
+          "cta": "Conhecer o Abdom",
+          "image": "/assets/abdom/logo-abdom.webp"
+        },
+        {
+          "title": "Balsamo Clinic — Sistema para Clínicas",
+          "description": "Agenda, recepção, prontuário e financeiro para clínicas médicas e odontológicas, com agendamento online e a marca da clínica.",
+          "features": [
+            "Agendamento online e confirmação por link",
+            "Senhas, totem e chamada na TV",
+            "Prontuário só para quem atende",
+            "Agenda sem choque de horário"
+          ],
+          "href": "/produtos/balsamo-clinic",
+          "cta": "Conhecer o Balsamo Clinic",
+          "image": "/assets/balsamo/logo-balsamo.webp"
+        },
+        {
           "title": "SaveMind World",
           "description": "Jogo educativo de blocos alinhado à BNCC: a criança aprende matemática, ciências e geografia explorando, e os pais acompanham tudo por um painel.",
           "features": [

@@ -63,6 +63,8 @@ type PageSchemaInput = {
   description: string;
   /** "Service" para serviço/hospedagem; "SoftwareApplication" para SaaS. */
   kind: "Service" | "SoftwareApplication";
+  /** Só para SoftwareApplication. Padrão: "Web, iOS, Android". */
+  operatingSystem?: string;
   faq?: FaqItem[];
   offers?: Offer[];
 };
@@ -73,6 +75,7 @@ export function pageSchemas({
   title,
   description,
   kind,
+  operatingSystem = "Web, iOS, Android",
   faq,
   offers,
 }: PageSchemaInput) {
@@ -109,7 +112,7 @@ export function pageSchemas({
           url,
           applicationCategory: "BusinessApplication",
           applicationSubCategory: category,
-          operatingSystem: "Web, iOS, Android",
+          operatingSystem,
           inLanguage: lang,
           publisher: org,
           provider: org,

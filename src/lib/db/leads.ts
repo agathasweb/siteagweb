@@ -5,7 +5,7 @@ import { syncLeadToYeshua } from "@/lib/yeshua/leads";
 import type { Visita } from "@/lib/visita";
 import { categoriaDoPostPorUrl } from "@/lib/db/posts";
 import { assuntoDaCategoria } from "@/lib/blog-assunto";
-import { formularioDoLead } from "@/lib/produto-do-lead";
+import { etiquetaDoProduto, formularioDoLead } from "@/lib/produto-do-lead";
 
 export type LeadSource = "contact_form" | "whatsapp_cta" | "quote_request" | "other";
 export type LeadStatus = "new" | "contacted" | "qualified" | "lost" | "spam";
@@ -139,6 +139,7 @@ function buildVoyiaTags(input: CreateLeadInput): string[] {
     "site",
     SOURCE_TAG[input.source] ?? "site",
     ...(input.utm_source ? [`utm:${input.utm_source}`] : []),
+    etiquetaDoProduto(input.origin_page) ?? "",
     ...(input.tags ?? "").split(","),
   ];
 }

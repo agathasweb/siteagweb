@@ -53,6 +53,9 @@ export const MONEY_PAGES: readonly string[] = [
   "/produtos/salomao",
   // FitTracker Gym (ERP de academias): página só em pt-BR, desde 14/12/2026.
   "/produtos/fittracker-gym",
+  // Abdom (advocacia) e Balsamo Clinic (clínicas): páginas de interesse só em pt-BR, desde 22/12/2026.
+  "/produtos/abdom",
+  "/produtos/balsamo-clinic",
   // SK Render (plugin de render do SketchUp): página de apresentação em /produtos/sk-render;
   // a venda é em skrender.agathas.com.br (desde 18/11/2026). Os endereços antigos redirecionam.
   "https://skrender.agathas.com.br",
