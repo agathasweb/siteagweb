@@ -7,6 +7,9 @@
  */
 
 import type { MetaStandardEvent, MetaCustomData } from "./capi";
+import { getClientPixels } from "./config";
+import { PIXEL_PRODUTO, produtoComPixel } from "./pixel-produto";
+import { ehPaginaSalomao } from "./salomao";
 
 declare global {
   interface Window {
@@ -19,6 +22,7 @@ declare global {
       loaded?: boolean;
       version?: string;
     };
+    __pixelsIniciados?: string[];
   }
 }
 
@@ -26,8 +30,29 @@ export function isPixelReady(): boolean {
   return typeof window !== "undefined" && typeof window.fbq === "function";
 }
 
+/** Pixels que recebem os eventos desta página; null = todos os já iniciados (páginas do Salomão). */
+export function pixelsDaPagina(): string[] | null {
+  const { hostname, pathname } = window.location;
+  if (ehPaginaSalomao(hostname, pathname)) return null;
+  const produto = produtoComPixel(pathname);
+  return produto ? [PIXEL_PRODUTO[produto].pixelId] : getClientPixels().map((p) => p.id);
+}
+
+/** Inicia o pixel uma vez só. Devolve true se foi agora (quem chama decide mandar o PageView). */
+export function iniciarPixel(pixelId: string): boolean {
+  if (!isPixelReady()) return false;
+  const prontos = (window.__pixelsIniciados ??= []);
+  if (prontos.includes(pixelId)) return false;
+  prontos.push(pixelId);
+  window.fbq!("init", pixelId);
+  return true;
+}
+
 /**
  * Dispara um evento padrão Meta no client com event_id explícito.
+ *
+ * Vai só para o(s) pixel(s) da página atual: depois de navegar entre produtos sem recarregar, há
+ * mais de um pixel iniciado e o `track` comum mandaria o evento para todos.
  *
  * O mesmo `eventId` PRECISA ser enviado pelo servidor via CAPI pra Meta
  * deduplicar — caso contrário 1 conversão vira 2.
@@ -38,7 +63,15 @@ export function trackPixelEvent(
   customData?: MetaCustomData,
 ): void {
   if (!isPixelReady()) return;
-  window.fbq!("track", eventName, customData ?? {}, { eventID: eventId });
+  const pixels = pixelsDaPagina();
+  if (!pixels) {
+    window.fbq!("track", eventName, customData ?? {}, { eventID: eventId });
+    return;
+  }
+  for (const id of pixels) {
+    iniciarPixel(id);
+    window.fbq!("trackSingle", id, eventName, customData ?? {}, { eventID: eventId });
+  }
 }
 
 /** Evento customizado (não-padrão). Útil pra micro-conversões. */

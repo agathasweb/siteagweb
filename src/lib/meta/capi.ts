@@ -1,5 +1,6 @@
 import "server-only";
 import { capiEndpoint, META_PIXEL_ID } from "./config";
+import { PIXEL_PRODUTO, produtoComPixel, type ProdutoComPixel } from "./pixel-produto";
 import { buildMetaUserData, type RawUserData } from "./user-data";
 import { recordCapiEvent } from "@/lib/db/capi-log";
 
@@ -17,7 +18,7 @@ import { recordCapiEvent } from "@/lib/db/capi-log";
 export interface CapiTarget {
   pixelId: string;
   token: string;
-  label: "site" | "mensagens" | "salomao";
+  label: "site" | "mensagens" | "salomao" | ProdutoComPixel;
   testCode?: string;
 }
 
@@ -33,7 +34,19 @@ export function getSalomaoCapiTarget(): CapiTarget | null {
   return { pixelId: id, token, label: "salomao", testCode: process.env.META_CAPI_TEST_EVENT_CODE_SALOMAO?.trim() || undefined };
 }
 
+/** Destino do produto com pixel próprio; null enquanto não houver pixel ou token. */
+function alvoDoProduto(produto: ProdutoComPixel): CapiTarget | null {
+  const { pixelId } = PIXEL_PRODUTO[produto];
+  const token = process.env[`META_CAPI_ACCESS_TOKEN_${produto.toUpperCase()}`]?.trim();
+  return pixelId && token ? { pixelId, token, label: produto } : null;
+}
+
 export function getCapiTargets(produto?: string): CapiTarget[] {
+  if (produto === "abdom" || produto === "balsamo") {
+    // Sem token, não cai no pixel do site: misturaria os públicos.
+    const alvo = alvoDoProduto(produto);
+    return alvo ? [alvo] : [];
+  }
   if (produto === "salomao") {
     const salomao = getSalomaoCapiTarget();
     if (salomao) return [salomao];
@@ -64,7 +77,7 @@ export function getCapiTargets(produto?: string): CapiTarget[] {
 
 /** Resolve o target de um pixel específico — usado pelo retry. */
 export function getCapiTargetByPixel(pixelId: string): CapiTarget | null {
-  return [...getCapiTargets(), getSalomaoCapiTarget()].find((t) => t?.pixelId === pixelId) ?? null;
+  return [...getCapiTargets(), getSalomaoCapiTarget(), alvoDoProduto("abdom"), alvoDoProduto("balsamo")].find((t) => t?.pixelId === pixelId) ?? null;
 }
 
 /**
@@ -151,7 +164,8 @@ export interface CapiResult {
 }
 
 export async function sendCapiEvent(input: SendCapiEventInput): Promise<CapiResult> {
-  const targets = getCapiTargets(input.produto);
+  // Página de produto com pixel próprio: o endereço do evento decide, venha do formulário ou do WhatsApp.
+  const targets = getCapiTargets(input.produto ?? produtoComPixel(input.eventSourceUrl) ?? undefined);
   if (targets.length === 0) {
     // Meta desligado — não é erro, só não envia. Em dev/sandbox vai cair aqui.
     return { ok: false, status: 0, error: "meta_disabled" };
@@ -281,8 +295,7 @@ export async function replayCapiLog(row: {
   } catch {
     return { ok: false, status: 0, fbtrace_id: null, error: "payload_parse_error" };
   }
-  const targets = getCapiTargets();
-  const target = row.pixel_id ? targets.find((t) => t.pixelId === row.pixel_id) : targets[0];
+  const target = row.pixel_id ? getCapiTargetByPixel(row.pixel_id) : getCapiTargets()[0];
   if (!target) return { ok: false, status: 0, fbtrace_id: null, error: "pixel_not_configured" };
 
   const payload: CapiPayload = {

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { submitContactAction } from "@/app/[lang]/contato/actions";
 import { executeRecaptcha } from "@/components/RecaptchaProvider";
 import { trackClient } from "@/lib/meta/track-client";
 import { newEventId } from "@/lib/meta/event-id";
+import { pixelsDaPagina, trackPixelCustomSingle } from "@/lib/meta/pixel";
 import { snapshotAttribution } from "@/lib/meta/attribution";
 import { dispararConversaoGoogle } from "@/lib/google/conversion";
 
@@ -36,6 +37,15 @@ export default function FormularioInteresse({ recaptchaSiteKey, produto, categor
   const [erro, setErro] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
   const [enviando, startTransition] = useTransition();
+  const comecou = useRef(false);
+
+  /** Passo do funil entre ver a página e enviar: tocou no primeiro campo. Uma vez por visita. */
+  function aoComecar() {
+    if (comecou.current) return;
+    comecou.current = true;
+    const id = newEventId();
+    for (const pixel of pixelsDaPagina() ?? []) trackPixelCustomSingle(pixel, "ComecouFormulario", id, { content_name: produto, content_category: categoria });
+  }
 
   function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -103,7 +113,7 @@ export default function FormularioInteresse({ recaptchaSiteKey, produto, categor
 
   const campo = "w-full rounded-lg border border-gray-700 bg-black/60 px-4 py-3 text-white placeholder-gray-500 focus:border-voyia-blue focus:outline-none";
   return (
-    <form onSubmit={enviar} className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={enviar} onFocus={aoComecar} className="grid gap-4 sm:grid-cols-2">
       <input name="nome" required aria-label="Seu nome" placeholder="Seu nome" className={campo} autoComplete="name" />
       <input name="email" type="email" required aria-label="E-mail" placeholder="E-mail" className={campo} autoComplete="email" />
       <input name="whatsapp" type="tel" required aria-label="WhatsApp com DDD" placeholder="WhatsApp com DDD" className={campo} autoComplete="tel" />

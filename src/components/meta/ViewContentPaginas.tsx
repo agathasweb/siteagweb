@@ -4,6 +4,9 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { trackClient } from "@/lib/meta/track-client";
 import { ehPaginaSalomao } from "@/lib/meta/salomao";
+import { iniciarPixel, isPixelReady, trackPixelEventSingle } from "@/lib/meta/pixel";
+import { PIXEL_PRODUTO, produtoComPixel } from "@/lib/meta/pixel-produto";
+import { newEventId } from "@/lib/meta/event-id";
 
 /**
  * Dispara `ViewContent` (Pixel + CAPI) ao abrir qualquer página de produto ou serviço.
@@ -37,16 +40,31 @@ export default function ViewContentPaginas({ locale }: { locale: string }) {
     if (COM_VIEWCONTENT_PROPRIO.has(slug) || ultima.current === pathname) return;
     ultima.current = pathname;
 
-    void trackClient({
-      eventName: "ViewContent",
-      customData: {
-        content_name: slug,
-        content_category: tipo === "produtos" ? "produto" : "servico",
-        content_type: "product",
-        content_ids: [slug],
-        locale,
-      },
-    });
+    const enviar = () =>
+      void trackClient({
+        eventName: "ViewContent",
+        customData: {
+          content_name: slug,
+          content_category: tipo === "produtos" ? "produto" : "servico",
+          content_type: "product",
+          content_ids: [slug],
+          locale,
+        },
+      });
+
+    // Produto com pixel próprio: o snippet do layout não inicia nada nesta página; aqui saem o
+    // PageView e o ViewContent, só para o pixel dele. A fila do fbq pode chegar um pouco depois.
+    const produto = produtoComPixel(pathname);
+    if (!produto) return enviar();
+    const { pixelId } = PIXEL_PRODUTO[produto];
+    let tentativas = 0;
+    const iniciar = () => {
+      if (!isPixelReady() && tentativas++ < 20) return void setTimeout(iniciar, 250);
+      iniciarPixel(pixelId);
+      trackPixelEventSingle(pixelId, "PageView", newEventId());
+      enviar();
+    };
+    iniciar();
   }, [pathname, locale]);
 
   return null;
