@@ -107,8 +107,8 @@ const PRODUTO: ProdutoInteresse = {
   segurancaTitulo: "Dado de saúde não é dado comum",
   seguranca: [
     [
-      "Prontuário só para quem atende",
-      "Recepção, gestor e até o dono da conta não leem o prontuário. Cada abertura fica registrada."
+      "Prontuário com dono",
+      "Só o profissional de saúde escreve. O dono da clínica decide se o resto da equipe pode ler, e cada abertura fica registrada."
     ],
     [
       "Registro que não se apaga",
@@ -130,7 +130,7 @@ const PRODUTO: ProdutoInteresse = {
     },
     {
       q: "Serve para médico e para dentista?",
-      a: "Sim. A agenda, a recepção, o financeiro e o prontuário básico atendem os dois. A clínica odontológica tem também o odontograma: marcação por dente e por face, adulto e infantil, com o que o paciente já tinha separado do tratamento a fazer e do que já foi feito. Orçamento odontológico e modelos por especialidade médica são as próximas fases."
+      a: "Sim. A agenda, a recepção, o financeiro e o prontuário básico atendem os dois. A clínica odontológica tem também o odontograma: marcação por dente e por face, adulto e infantil, com o que o paciente já tinha separado do tratamento a fazer e do que já foi feito. O tratamento vira orçamento, que o paciente aprova pelo celular. Modelos por especialidade médica são a próxima fase."
     },
     {
       q: "O atendimento pelo WhatsApp já funciona?",

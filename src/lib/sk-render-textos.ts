@@ -36,7 +36,7 @@ export interface SkRenderTextos {
 const pt: SkRenderTextos = {
   metadata: {
     title: 'SK Render — render com IA para SketchUp e Revit, fiel ao projeto | Agathas Web',
-    description: 'Plugin para SketchUp e Revit que transforma a vista do projeto em imagem fotorrealista em cerca de 30 segundos. Vendido por assinatura, a partir de R$ 0,65 por render, sem fidelidade.',
+    description: 'Plugin para SketchUp e Revit que transforma a vista do projeto em imagem fotorrealista em cerca de 30 segundos. Assinatura sem fidelidade ou pacote avulso, a partir de R$ 1,00 por render.',
   },
   badge: 'Plugin para SketchUp e Revit',
   titlePrefix: 'Render com IA que',
@@ -62,8 +62,9 @@ const pt: SkRenderTextos = {
   pricingHeading: 'Quanto custa',
   pricing: [
     'Instalar o plugin não custa nada, mas cada render usa créditos.',
-    'Assinatura de 25, 50 ou 100 renders por mês (R$ 19,90, R$ 34,90 ou R$ 64,90), até 50% mais barata, e o que sobra do mês acumula.',
-    'Por enquanto, o SK Render é vendido só por assinatura, sem fidelidade: cancele quando quiser. PIX ou cartão.',
+    'Assinatura de 25, 50 ou 100 renders por mês: R$ 29,90, R$ 59,90 ou R$ 99,90. A cota se renova a cada mês e não acumula.',
+    'Os planos de 50 e de 100 renders também trazem vídeos do projeto: 5 e 10 por mês, um cômodo por vídeo.',
+    'Sem fidelidade: cancele quando quiser. Para um projeto pontual, há pacote avulso a partir de 50 renders. PIX ou cartão.',
     'Render que não gerar imagem não é cobrado.',
   ],
   faqHeading: 'Perguntas frequentes',
@@ -75,14 +76,14 @@ const pt: SkRenderTextos = {
     { q: 'Quem está por trás do SK Render?', a: 'A Agathas Web, empresa brasileira de tecnologia com mais de 15 anos de mercado. O pagamento é processado pelo ASAAS e o suporte é pelo nosso WhatsApp.' },
   ],
   finalHeading: 'Mostre o projeto como ele vai ficar',
-  finalBody: 'Instale o plugin, escolha a assinatura e renderize o próximo projeto do cliente.',
+  finalBody: 'Instale o plugin, escolha o plano e renderize o próximo projeto do cliente.',
   trademark: 'SketchUp é marca da Trimble Inc. e Revit é marca da Autodesk, Inc. O SK Render não é afiliado à Trimble nem à Autodesk.',
 }
 
 const es: SkRenderTextos = {
   metadata: {
     title: 'SK Render — render con IA para SketchUp y Revit, fiel al proyecto | Agathas Web',
-    description: 'Plugin para SketchUp y Revit que convierte la vista del proyecto en una imagen fotorrealista en unos 30 segundos. Se vende por suscripción, desde 0,32 € por render, sin permanencia.',
+    description: 'Plugin para SketchUp y Revit que convierte la vista del proyecto en una imagen fotorrealista en unos 30 segundos. Suscripción sin permanencia o paquetes sueltos, desde 0,32 € por render.',
   },
   badge: 'Plugin para SketchUp y Revit',
   titlePrefix: 'Render con IA que',
@@ -108,8 +109,8 @@ const es: SkRenderTextos = {
   pricingHeading: 'Cuánto cuesta',
   pricing: [
     'Instalar el plugin no cuesta nada, pero cada render usa créditos.',
-    'Suscripción de 25, 50 o 100 renders al mes (9,95 €, 17,45 € o 32,45 €), hasta un 50% más barata, y lo que no uses se acumula.',
-    'Por ahora, SK Render se vende solo por suscripción, sin permanencia: cancela cuando quieras. Pago con tarjeta en euros.',
+    'Suscripción de 25, 50 o 100 renders al mes (9,95 €, 17,45 € o 32,45 €). La cuota se renueva cada mes y no se acumula.',
+    'Sin permanencia: cancela cuando quieras. Para un proyecto puntual, también hay paquetes sueltos. Pago con tarjeta en euros.',
     'El render que no genera imagen no se cobra.',
   ],
   faqHeading: 'Preguntas frecuentes',
@@ -121,14 +122,14 @@ const es: SkRenderTextos = {
     { q: '¿Quién está detrás de SK Render?', a: 'Agathas Web, empresa brasileña de tecnología con más de 15 años en el mercado. La cuenta está en español y el pago es en euros, procesado por Stripe.' },
   ],
   finalHeading: 'Muestra el proyecto como va a quedar',
-  finalBody: 'Instala el plugin, elige la suscripción y renderiza el próximo proyecto del cliente.',
+  finalBody: 'Instala el plugin, elige el plan y renderiza el próximo proyecto del cliente.',
   trademark: 'SketchUp es una marca de Trimble Inc. y Revit es una marca de Autodesk, Inc. SK Render no está afiliado a Trimble ni a Autodesk.',
 }
 
 const en: SkRenderTextos = {
   metadata: {
     title: 'SK Render — AI rendering for SketchUp and Revit, faithful to your design | Agathas Web',
-    description: 'Plugin for SketchUp and Revit that turns the current view into a photorealistic image in about 30 seconds. Sold by subscription, from $0.65 per render, cancel anytime.',
+    description: 'Plugin for SketchUp and Revit that turns the current view into a photorealistic image in about 30 seconds. Subscription with no lock-in or one-off packs, from $0.65 per render.',
   },
   badge: 'Plugin for SketchUp and Revit',
   titlePrefix: 'AI rendering that',
@@ -154,8 +155,8 @@ const en: SkRenderTextos = {
   pricingHeading: 'Pricing',
   pricing: [
     'Installing the extension costs nothing, but each render uses credits.',
-    'Subscription of 25, 50 or 100 renders a month ($19.90, $34.90 or $64.90), up to 50% cheaper, and unused renders roll over.',
-    'For now, SK Render is sold by subscription only, with no lock-in: cancel anytime. Card payment in US dollars.',
+    'Subscription of 25, 50 or 100 renders a month ($19.90, $34.90 or $64.90). The allowance renews every month and unused renders do not roll over.',
+    'No lock-in: cancel anytime. For a one-off project, there are render packs too. Card payment in US dollars.',
     'A render that fails to produce an image is not charged.',
   ],
   faqHeading: 'Frequently asked questions',
