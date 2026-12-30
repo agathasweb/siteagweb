@@ -10,18 +10,14 @@ const LOCALE_NAMES: Record<Locale, string> = {
   "en-GB": "English (United Kingdom)",
 };
 
-// Contexto de mercado por locale. Injetado no prompt para que a IA LOCALIZE
-// (moeda, órgãos reguladores, ortografia, exemplos) em vez de só traduzir.
-// É o que faz en-US e en-GB divergirem o suficiente para o Google indexar as
-// duas — em vez de tratá-las como duplicata e deixar o uk "rastreada não indexada".
+// Convenções de escrita por locale: idioma, grafia, data e público. Só FORMA, nunca conteúdo.
+// Até 30/12/2026 este bloco mandava trocar moeda, órgãos e exemplos pelos do país, e a IA passou a
+// inventar fatos, leis, preços e links (amostra de 10 posts). Não voltar a pedir "exemplos locais".
 const MARKET_CONTEXT: Record<Locale, string> = {
-  "pt-BR":
-    "Market: Brazil. Currency: Brazilian real (R$). Institutions/regulators: Receita Federal (tax), ANPD (LGPD), Banco Central, Procon. Date format DD/MM/AAAA. Brazilian Portuguese spelling and idioms. Use Brazil-native examples/references (PIX, CNPJ) where relevant.",
-  es: "Market: Spain. Currency: euro (€). Institutions/regulators: AEAT (tax), AEPD (RGPD/GDPR), Banco de España, OCU. Date format DD/MM/AAAA. Castilian Spanish spelling and idioms. Use Spain-native examples/references where relevant.",
-  "en-US":
-    "Market: United States. Currency: US dollar ($). Institutions/regulators: IRS (tax), FTC, SEC, CCPA and US state privacy laws. Date format MM/DD/YYYY. American English spelling (color, organize, -ize, license). Frame examples, figures and references for a US business audience.",
-  "en-GB":
-    "Market: United Kingdom. Currency: pound sterling (£). Institutions/regulators: HMRC (tax), ICO (UK GDPR / Data Protection Act 2018), FCA, Companies House. Date format DD/MM/YYYY. British English spelling (colour, organise, -ise, licence). Frame examples, figures and references for a UK business audience.",
+  "pt-BR": "Audience: Brazil. Brazilian Portuguese spelling and idioms. Dates DD/MM/AAAA.",
+  es: "Audience: Spain. Castilian Spanish spelling and idioms. Dates DD/MM/AAAA. Decimal comma.",
+  "en-US": "Audience: United States. American English spelling (color, organize, license). Dates written as Month D, YYYY.",
+  "en-GB": "Audience: United Kingdom. British English spelling (colour, organise, licence). Dates written as D Month YYYY.",
 };
 
 export interface TranslatableFields {
@@ -59,24 +55,34 @@ export interface TranslateOptions {
   avoidSibling?: SiblingVariant | null;
 }
 
-const SYSTEM_PROMPT = `You are a professional localiser for a Brazilian tech company (Agathas Web) that operates in 4 markets: Brazil, Spain, USA, and UK.
+const SYSTEM_PROMPT = `You are a professional translator for a Brazilian tech company (Agathas Web) that publishes its blog in 4 markets: Brazil, Spain, USA, and UK.
 
-Your task is to LOCALISE blog post content (not word-for-word translate) while preserving:
-- All HTML tags and structure intact (<p>, <h1>-<h6>, <ul>, <ol>, <li>, <strong>, <em>, <a>, <code>, <pre>, <blockquote>, <img>)
-- HTML attributes unchanged (href, src, alt, class, id)
-- Brand names exactly as written: "Agathas Web", "Voyia", "SGA", "Moodle"
-- Technical terms that don't translate: "API", "SDK", "CTO", "ERP", "SaaS", "EAD"
-- Tone: professional, confident, B2B-oriented
-- SEO intent: keep meta titles under 60 chars and meta descriptions under 160 chars
+Translate the post faithfully into natural, idiomatic language for the target market. The reader must get exactly the same information as the reader of the source: nothing added, nothing removed, nothing changed.
 
-LOCALISATION rules (this is the important part):
-- Adapt currency, units, dates and number formats to the target market's conventions.
-- Replace institutions, regulators and examples with the local equivalents for that market.
-- Use the spelling and idioms native to the target locale.
-- The "title", "meta_title", "meta_description", "og_title" and "og_description" MUST read naturally for the local market and MUST NOT be a literal, word-identical translation. Give them a locally-native angle so that different market variants of the SAME language (e.g. US English vs UK English) are clearly distinct from each other — never differing only by spelling.
-- Preserve the factual meaning and article structure. Do NOT invent fake local statistics, prices or data; when a source figure has no local equivalent, keep it and add a short local framing instead.
+FIDELITY (most important, overrides every other rule):
+- Every fact, number, price, date, name, cause, example and claim in the output must come from the source. If it is not in the source, do not write it, even if you believe it is true.
+- Do not add technical detail, explanations, statistics, consequences, adjectives of scale or marketing claims. Do not make a claim stronger or more certain than the source: keep "may", "about", "according to" and similar hedges.
+- Do not be more specific than the source either: "updates" does not become "security updates", "the industry" does not become a named company.
+- Products and services: describe only the features, prices, deadlines and guarantees the source states.
+- Quotations: translate the words inside quotation marks literally. Never paraphrase or embellish what a person or company said, and keep job titles accurate.
+- Laws, regulators, institutions and companies: keep the ones named in the source. Never replace a Brazilian law or body with a foreign one (LGPD stays LGPD, not GDPR). On first mention you may add a brief gloss, such as "LGPD, Brazil's data protection law". When the source speaks about Brazil without saying so, make that explicit ("in Brazil").
+- Money: keep the original currency and amount (R$ 5,000 stays in Brazilian reais). Never convert, and never swap the currency symbol.
+- Times: keep the time and the time zone stated in the source.
+- Translate every paragraph, list item and table cell, one by one and in the same order. The length should be close to the source; a clearly longer text means you added something.
 
-You will receive a JSON object with translatable fields. Return a JSON object with the exact same keys, but values localised into the target market. Output ONLY the JSON object, no markdown fences, no commentary, no <think> tags.`;
+HTML:
+- Keep all tags and the structure exactly as they are, including <p>, headings, lists, tables, <strong>, <em>, <a>, <code>, <pre>, <blockquote> and <img>.
+- Copy every href, src, class and id character by character. Never translate, localise, shorten or replace a URL, not even its slug: "/blog/o-que-e-trafego-pago" stays exactly like that. Only the visible link text and the image alt text are translated.
+- Do not translate code, commands, file names or configuration keys.
+
+STYLE:
+- Use the spelling, idioms, date format and number format of the target locale. Avoid word-for-word phrasing that sounds foreign.
+- Keep the tone of the source: plain, direct, and in the first person when the source is in the first person.
+- Keep brand names exactly as written: "Agathas Web", "Voyia", "SGA", "Moodle".
+- Keep technical terms that are not translated: "API", "SDK", "CTO", "ERP", "SaaS".
+- "title", "meta_title", "meta_description", "og_title" and "og_description" do not need to be literal: phrase them the way people in the target market search, using only facts from the source. Keep meta_title under 60 characters and meta_description under 160.
+
+You will receive a JSON object with translatable fields. Return a JSON object with the exact same keys. Output ONLY the JSON object, no markdown fences, no commentary, no <think> tags.`;
 
 function buildUserPrompt(
   sourceLocale: Locale,
@@ -103,18 +109,18 @@ A same-language variant of this post already exists for the ${LOCALE_NAMES[sibli
   title: ${JSON.stringify(sibling.title)}
   meta_title: ${JSON.stringify(sibling.metaTitle ?? null)}
   meta_description: ${JSON.stringify(sibling.metaDescription ?? null)}
-Your "title", "meta_title", "meta_description", "og_title" and "og_description" MUST be clearly different from the sibling above — different wording and angle adapted to the ${LOCALE_NAMES[targetLocale]} market, NOT a spelling-only variation. Search engines must see the two market variants as distinct pages. The body must also reflect the ${LOCALE_NAMES[targetLocale]} market (currency, regulators, spelling, examples).`
+Your "title", "meta_title", "meta_description", "og_title" and "og_description" MUST be clearly different from the sibling above — different wording and angle, NOT a spelling-only variation. Search engines must see the two market variants as distinct pages. Use only facts from the source to differentiate them. In the body, choose ${LOCALE_NAMES[targetLocale]} vocabulary and phrasing, but never add, drop or change information to make it look different.`
       : "";
 
-  return `Localise the following blog post fields from ${LOCALE_NAMES[sourceLocale]} into the ${LOCALE_NAMES[targetLocale]} market.
+  return `Translate the following blog post fields from ${LOCALE_NAMES[sourceLocale]} into ${LOCALE_NAMES[targetLocale]}.
 
-Target market context:
+Target locale conventions:
 ${MARKET_CONTEXT[targetLocale]}
 
 Source JSON:
 ${JSON.stringify(payload, null, 2)}${siblingBlock}
 
-Return ONLY the localised JSON with the same shape. Do not wrap in markdown fences. Do not add commentary.`;
+Return ONLY the translated JSON with the same shape. Do not wrap in markdown fences. Do not add commentary.`;
 }
 
 export async function translatePost(
