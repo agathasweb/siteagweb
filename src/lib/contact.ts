@@ -1,14 +1,14 @@
 // Centraliza dados de contato pra evitar hardcoding espalhado.
 
 /**
- * Número WhatsApp API Oficial (só dígitos, com DDI). Desde 26/11/2026 todos os botões dos sites
+ * Número WhatsApp API Oficial (só dígitos, com DDI). Desde 30/12/2026 todos os botões dos sites
  * (agathasweb.com, agathas.com.br, agathas.es, uk.agathasweb.com e Salomão) chamam no
- * +55 62 9690-1469, o número do atendimento por IA por produto no Voyia. O 9123-9558 saiu.
+ * +55 62 99508-2785, o número do atendimento por IA por produto no Voyia. O 9690-1469 saiu (só redireciona).
  */
-export const WHATSAPP_NUMBER = "556296901469";
+export const WHATSAPP_NUMBER = "556295082785";
 
 /** Versão formatada human-readable. Sincronizar com /messages/*.json. */
-export const WHATSAPP_DISPLAY = "+55 62 9690-1469";
+export const WHATSAPP_DISPLAY = "+55 62 99508-2785";
 
 /**
  * Script de origem do lead do Voyia (uma linha em todas as páginas). A chave é PÚBLICA por

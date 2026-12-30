@@ -4,7 +4,7 @@ import { assuntoDaCategoria, type ProdutoBlog } from "@/lib/blog-assunto";
  * De qual produto é este lead? Vira `dados_extras.formulario` no YESHUA ("produto_voyia"...), que
  * escolhe o modelo de WhatsApp do primeiro contato e, por ele, o roteiro da IA no Voyia.
  *
- * Só leads em português do Brasil: os modelos e a operação do 62 9690-1469 são em pt-BR. Post de
+ * Só leads em português do Brasil: os modelos e a operação do 62 99508-2785 são em pt-BR. Post de
  * conteúdo do blog e checkout devolvem null (sem disparo).
  */
 export type ProdutoLead =
