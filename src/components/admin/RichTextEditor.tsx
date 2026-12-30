@@ -7,6 +7,7 @@ import Link from "@tiptap/extension-link";
 import Image from "@tiptap/extension-image";
 import Placeholder from "@tiptap/extension-placeholder";
 import Typography from "@tiptap/extension-typography";
+import { TableKit } from "@tiptap/extension-table";
 
 interface Props {
   value: string;
@@ -214,6 +215,8 @@ export default function RichTextEditor({
         placeholder: placeholder ?? "Comece a escrever…",
       }),
       Typography,
+      // Sem isto o editor descarta as tabelas do post ao salvar e cola o texto das células.
+      TableKit.configure({ table: { resizable: false } }),
     ],
     content: value || "",
     immediatelyRender: false,

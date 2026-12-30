@@ -330,3 +330,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .wa-chama, .wa-chama::before, .wa-chama::after { animation: none; }
 }
+
+/* Tabelas dos posts: no celular rolam dentro do próprio bloco, sem alargar a página */
+.prose table p {
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prose table :is(th, td) {
+    min-width: 7rem;
+  }
+}
