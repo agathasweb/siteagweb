@@ -5,17 +5,14 @@ export type OfertaId = "diagnostico" | "protecao" | "limpeza";
 
 export interface TextosFormulario {
   nome: string;
-  documento: string;
-  documentoObrigatorio: boolean;
   email: string;
   whatsapp: string;
-  servico: string;
   privacidade: [antes: string, link: string, depois: string];
   botao: string;
   enviando: string;
   okTitulo: string;
   okTexto: string;
-  erros: { nome: string; documento: string; email: string; whatsapp: string; servico: string; envio: string };
+  erros: { nome: string; email: string; whatsapp: string; envio: string };
 }
 
 interface Conteudo {
@@ -115,11 +112,8 @@ const ptBR: Conteudo = {
   interesse: { titulo: "Conte para nós que você tem interesse", texto: "Preencha os dados e a nossa equipe fala com você pelo WhatsApp para entender o que a sua empresa precisa." },
   form: {
     nome: "Nome completo",
-    documento: "CNPJ ou CPF",
-    documentoObrigatorio: true,
     email: "E-mail",
-    whatsapp: "WhatsApp com DDD",
-    servico: "Serviço de interesse",
+    whatsapp: "Telefone / WhatsApp com DDD",
     privacidade: ["Concordo com a", "política de privacidade", "e com o contato da Agathas Web pelo WhatsApp e por e-mail."],
     botao: "Enviar interesse",
     enviando: "Enviando…",
@@ -127,10 +121,8 @@ const ptBR: Conteudo = {
     okTexto: "A equipe da Agathas Web vai falar com você pelo WhatsApp informado.",
     erros: {
       nome: "Informe o nome completo.",
-      documento: "Confira o CNPJ ou CPF: o número não é válido.",
       email: "Confira o e-mail.",
-      whatsapp: "Confira o WhatsApp, com DDD.",
-      servico: "Escolha o serviço.",
+      whatsapp: "Confira o telefone, com DDD.",
       envio: "Não foi possível enviar. Recarregue a página e tente de novo.",
     },
   },
@@ -221,11 +213,8 @@ const es: Conteudo = {
   interesse: { titulo: "Cuéntanos que te interesa", texto: "Rellena los datos y nuestro equipo te contactará para entender qué necesita tu empresa." },
   form: {
     nome: "Nombre completo",
-    documento: "NIF de la empresa o personal (opcional)",
-    documentoObrigatorio: false,
     email: "Correo electrónico",
-    whatsapp: "WhatsApp con prefijo (+34…)",
-    servico: "Servicio de interés",
+    whatsapp: "Teléfono / WhatsApp con prefijo (+34…)",
     privacidade: ["Acepto la", "política de privacidad", "y que Agathas Web me contacte por WhatsApp y correo."],
     botao: "Enviar",
     enviando: "Enviando…",
@@ -233,10 +222,8 @@ const es: Conteudo = {
     okTexto: "El equipo de Agathas Web te contactará con los datos que has indicado.",
     erros: {
       nome: "Indica tu nombre completo.",
-      documento: "Revisa el NIF.",
       email: "Revisa el correo electrónico.",
-      whatsapp: "Revisa el WhatsApp, con el prefijo del país (por ejemplo, +34).",
-      servico: "Elige el servicio.",
+      whatsapp: "Revisa el teléfono, con el prefijo del país (por ejemplo, +34).",
       envio: "No se ha podido enviar. Recarga la página e inténtalo de nuevo.",
     },
   },
@@ -327,11 +314,8 @@ const enUS: Conteudo = {
   interesse: { titulo: "Tell us you're interested", texto: "Fill in your details and our team will contact you to understand what your company needs." },
   form: {
     nome: "Full name",
-    documento: "Company tax ID / EIN (optional)",
-    documentoObrigatorio: false,
     email: "Email",
-    whatsapp: "WhatsApp with country code (+1…)",
-    servico: "Service you're interested in",
+    whatsapp: "Phone / WhatsApp with country code (+1…)",
     privacidade: ["I agree to the", "privacy policy", "and to being contacted by Agathas Web via WhatsApp and email."],
     botao: "Send",
     enviando: "Sending…",
@@ -339,10 +323,8 @@ const enUS: Conteudo = {
     okTexto: "The Agathas Web team will contact you using the details you provided.",
     erros: {
       nome: "Enter your full name.",
-      documento: "Check the tax ID.",
       email: "Check the email address.",
-      whatsapp: "Check the WhatsApp number, including the country code (for example, +1).",
-      servico: "Choose a service.",
+      whatsapp: "Check the phone number, including the country code (for example, +1).",
       envio: "We couldn't send it. Reload the page and try again.",
     },
   },
@@ -370,9 +352,8 @@ const enGB: Conteudo = {
   veja: { ...enUS.veja, consultoria: ["Need a broader view, with processes, team and costs? See our", "technology consultancy"] },
   form: {
     ...enUS.form,
-    documento: "Company number (optional)",
-    whatsapp: "WhatsApp with country code (+44…)",
-    erros: { ...enUS.form.erros, documento: "Check the company number.", whatsapp: "Check the WhatsApp number, including the country code (for example, +44)." },
+    whatsapp: "Phone / WhatsApp with country code (+44…)",
+    erros: { ...enUS.form.erros, whatsapp: "Check the phone number, including the country code (for example, +44)." },
   },
 };
 

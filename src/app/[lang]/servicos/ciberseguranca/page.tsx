@@ -143,7 +143,6 @@ export default async function CibersegurancaPage({ params }: PageProps<"/[lang]/
             locale={lang}
             recaptchaSiteKey={getRecaptchaSiteKey()}
             t={c.form}
-            servicos={c.ofertas.itens.map(({ id, nome }) => ({ id, nome }))}
           />
         </div>
       </section>

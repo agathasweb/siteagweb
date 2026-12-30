@@ -8,7 +8,7 @@ import { trackClient } from "@/lib/meta/track-client";
 import { newEventId } from "@/lib/meta/event-id";
 import { snapshotAttribution } from "@/lib/meta/attribution";
 import { dispararConversaoGoogle } from "@/lib/google/conversion";
-import { maskDocumentoBr, validarDocumentoBr, validateEmail, validatePhone } from "@/lib/phone";
+import { validateEmail, validatePhone } from "@/lib/phone";
 import type { Locale } from "@/lib/i18n";
 import type { OfertaId, TextosFormulario } from "./conteudo";
 
@@ -16,7 +16,6 @@ interface Props {
   locale: Locale;
   recaptchaSiteKey: string | null;
   t: TextosFormulario;
-  servicos: { id: OfertaId; nome: string }[];
 }
 
 /** No banco e no YESHUA o serviço entra sempre em português, qualquer que seja o idioma do visitante. */
@@ -27,15 +26,14 @@ const SERVICO_PT: Record<OfertaId, string> = {
 };
 
 /** Interesse em cibersegurança. Mesmo fluxo do /contato: banco, CAPI, YESHUA e CRM do Voyia. */
-export default function FormularioCiberseguranca({ locale, recaptchaSiteKey, t, servicos }: Props) {
+export default function FormularioCiberseguranca({ locale, recaptchaSiteKey, t }: Props) {
   const [erro, setErro] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
   const [servico, setServico] = useState<OfertaId | "">("");
-  const [documento, setDocumento] = useState("");
   const [enviando, startTransition] = useTransition();
   const brasil = locale === "pt-BR";
 
-  // Os botões de cada serviço são links para #interesse: o clique já deixa o serviço escolhido.
+  // Os botões de cada serviço são links para #interesse: o clique marca o serviço, que vai junto no lead.
   useEffect(() => {
     function aoClicar(e: MouseEvent) {
       const id = (e.target as Element | null)?.closest?.("[data-servico]")?.getAttribute("data-servico");
@@ -54,15 +52,12 @@ export default function FormularioCiberseguranca({ locale, recaptchaSiteKey, t, 
     const email = validateEmail(v("email"));
     // Fora do Brasil o número precisa vir com o código do país; sem ele, viraria um número brasileiro.
     const fone = validatePhone(v("whatsapp"));
-    const doc = documento.trim();
 
     if (nome.split(" ").length < 2) return setErro(t.erros.nome);
-    if (brasil ? !validarDocumentoBr(doc) : doc.length > 40) return setErro(t.erros.documento);
     if (!email.ok) return setErro(t.erros.email);
     if (!fone.ok || (!brasil && !v("whatsapp").startsWith("+"))) return setErro(t.erros.whatsapp);
-    if (!servico) return setErro(t.erros.servico);
 
-    const mensagem = [`Serviço: ${SERVICO_PT[servico]}`, doc && `${brasil ? "CNPJ/CPF" : "Documento"}: ${doc}`].filter(Boolean).join("\n");
+    const interesse = servico ? SERVICO_PT[servico] : "não especificado";
 
     startTransition(async () => {
       try {
@@ -73,8 +68,8 @@ export default function FormularioCiberseguranca({ locale, recaptchaSiteKey, t, 
           name: nome,
           email: email.normalized!,
           phone: fone.normalized!,
-          service: `Cibersegurança — ${SERVICO_PT[servico]}`,
-          message: mensagem,
+          service: servico ? `Cibersegurança — ${interesse}` : "Cibersegurança",
+          message: `Serviço de interesse: ${interesse}`,
           privacy: f.get("privacy") === "on",
           locale,
           recaptchaToken: token,
@@ -121,21 +116,9 @@ export default function FormularioCiberseguranca({ locale, recaptchaSiteKey, t, 
   const campo = "w-full rounded-lg border border-gray-600 bg-black/60 px-4 py-3 text-base font-normal text-white focus:border-voyia-blue focus:outline-none focus:ring-2 focus:ring-voyia-blue/50";
   return (
     <form onSubmit={enviar} className="grid gap-5 rounded-2xl border border-gray-700 bg-voyia-gray p-6 text-left sm:grid-cols-2 sm:p-8">
-      <label className={rotulo}>
+      <label className={`${rotulo} sm:col-span-2`}>
         {t.nome}
         <input name="nome" required maxLength={120} autoComplete="name" className={campo} />
-      </label>
-      <label className={rotulo}>
-        {t.documento}
-        <input
-          name="documento"
-          required={t.documentoObrigatorio}
-          maxLength={40}
-          autoComplete="off"
-          value={documento}
-          onChange={(e) => setDocumento(brasil ? maskDocumentoBr(e.target.value) : e.target.value)}
-          className={campo}
-        />
       </label>
       <label className={rotulo}>
         {t.email}
@@ -144,13 +127,6 @@ export default function FormularioCiberseguranca({ locale, recaptchaSiteKey, t, 
       <label className={rotulo}>
         {t.whatsapp}
         <input name="whatsapp" type="tel" required maxLength={25} autoComplete="tel" className={campo} />
-      </label>
-      <label className={`${rotulo} sm:col-span-2`}>
-        {t.servico}
-        <select name="servico" required value={servico} onChange={(e) => setServico(e.target.value as OfertaId)} className={campo}>
-          <option value="" disabled>—</option>
-          {servicos.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
-        </select>
       </label>
       <label className="flex items-start gap-2 text-sm text-gray-300 sm:col-span-2">
         <input type="checkbox" name="privacy" required className="mt-1" />
