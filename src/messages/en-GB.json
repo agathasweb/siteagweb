@@ -645,6 +645,11 @@
             "desc": "Each product with its own instructions. The AI identifies where the lead came from (Meta ad, UTM, website click), handles the conversation, follows up before the 24-hour window closes and hands over to a human at the right time."
           },
           {
+            "icon": "📸",
+            "title": "Instagram and Messenger",
+            "desc": "Instagram Direct, Messenger and Instagram comments in the same dashboard, answered by your team and by AI. Access approved by Meta on 29 December 2026; rolling out company by company, expected in January 2027."
+          },
+          {
             "icon": "🛒",
             "title": "Sell inside WhatsApp",
             "desc": "Charge right in the chat with Pix, payment link or boleto, product catalog and orders with status updates for the customer."
@@ -688,11 +693,6 @@
             "icon": "🔐",
             "title": "Security & GDPR/LGPD",
             "desc": "Meta tokens encrypted, OWASP Top 10 hardening and GDPR/LGPD-compatible operations."
-          },
-          {
-            "icon": "📚",
-            "title": "Templates & quick replies",
-            "desc": "Library of canned replies, Meta-approved templates and per-contact dynamic variables."
           }
         ]
       },
@@ -842,6 +842,10 @@
           {
             "q": "Do you use the Official WhatsApp API?",
             "a": "Yes. Voyia is integrated directly with Meta's WhatsApp Business Cloud API — no QR code, no ban risk and full official features (templates, buttons, flows, etc.)."
+          },
+          {
+            "q": "Does Voyia also handle Instagram Direct and Messenger?",
+            "a": "Yes, it is rolling out. On 29 December 2026, Meta approved Voyia's permissions for Instagram Direct, Instagram comments and Messenger. The feature already runs on pilot accounts and is enabled company by company, expected in January 2027. You need an Instagram professional account linked to a Facebook Page. Talk to our team to join the list."
           },
           {
             "q": "How are Meta message fees charged?",

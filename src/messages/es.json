@@ -645,6 +645,11 @@
             "desc": "Cada producto con sus propias instrucciones. La IA identifica de dónde vino el lead (anuncio de Meta, UTM, clic en el sitio), atiende, hace seguimiento antes de que cierre la ventana de 24 h y pasa a un humano en el momento adecuado."
           },
           {
+            "icon": "📸",
+            "title": "Instagram y Messenger",
+            "desc": "Direct, Messenger y comentarios de Instagram en el mismo panel, con respuestas del equipo y de la IA. Acceso aprobado por Meta el 29/12/2026; activación por empresa, prevista para enero de 2027."
+          },
+          {
             "icon": "🛒",
             "title": "Ventas dentro de WhatsApp",
             "desc": "Cobros en la propia conversación con Pix, enlace de pago o boleto, catálogo de productos y pedidos con estado actualizado para el cliente."
@@ -688,11 +693,6 @@
             "icon": "🔐",
             "title": "Seguridad y GDPR/LGPD",
             "desc": "Tokens de Meta cifrados, hardening OWASP Top 10 y operación compatible con GDPR/LGPD."
-          },
-          {
-            "icon": "📚",
-            "title": "Plantillas y respuestas rápidas",
-            "desc": "Biblioteca de respuestas preconfiguradas, plantillas aprobadas por Meta y variables dinámicas por contacto."
           }
         ]
       },
@@ -842,6 +842,10 @@
           {
             "q": "¿Usáis la API Oficial de WhatsApp?",
             "a": "Sí. Voyia está integrado directamente a la WhatsApp Business Cloud API de Meta — sin código QR, sin riesgo de baneo y con todos los recursos oficiales (plantillas, botones, flujos, etc.)."
+          },
+          {
+            "q": "¿Voyia también atiende el Direct de Instagram y Messenger?",
+            "a": "Sí, en fase de activación. Meta aprobó el 29/12/2026 los permisos de Voyia para Direct, comentarios de Instagram y Messenger. La función ya se usa en cuentas piloto y la activación se hace por empresa, prevista para enero de 2027. Se necesita una cuenta profesional de Instagram vinculada a una página de Facebook. Habla con nuestro equipo para entrar en la lista."
           },
           {
             "q": "¿Cómo se cobran los mensajes de Meta?",

@@ -699,6 +699,11 @@
             "desc": "Cada produto com suas próprias instruções. A IA identifica de onde veio o lead (anúncio da Meta, UTM, clique no site), atende, faz follow-up antes de a janela de 24h fechar e passa para um humano na hora certa."
           },
           {
+            "icon": "📸",
+            "title": "Instagram e Messenger",
+            "desc": "Direct, Messenger e comentários do Instagram no mesmo painel, com a equipe e a IA respondendo. Acesso aprovado pela Meta em 29/12/2026; liberação por empresa, prevista para janeiro de 2027."
+          },
+          {
             "icon": "🛒",
             "title": "Venda dentro do WhatsApp",
             "desc": "Cobrança na própria conversa com Pix copia e cola, link de pagamento ou boleto, catálogo de produtos e pedidos com situação atualizada para o cliente."
@@ -742,11 +747,6 @@
             "icon": "🔐",
             "title": "Segurança e LGPD",
             "desc": "Tokens da Meta criptografados, hardening OWASP Top 10 e operação compatível com LGPD."
-          },
-          {
-            "icon": "📚",
-            "title": "Templates e quick-replies",
-            "desc": "Biblioteca de respostas prontas, templates Meta aprovados e variáveis dinâmicas por contato."
           }
         ]
       },
@@ -897,6 +897,10 @@
           {
             "q": "Vocês usam a API Oficial do WhatsApp?",
             "a": "Sim. O Voyia é integrado direto à WhatsApp Business Cloud API da Meta — sem QR Code, sem risco de banimento e com todos os recursos oficiais (templates, botões, fluxos, etc.)."
+          },
+          {
+            "q": "O Voyia também atende o Direct do Instagram e o Messenger?",
+            "a": "Sim, em fase de liberação. A Meta aprovou em 29/12/2026 as permissões do Voyia para Direct, comentários do Instagram e Messenger. O recurso já roda em contas piloto e a liberação é feita por empresa, prevista para janeiro de 2027. Precisa de conta profissional do Instagram ligada a uma Página do Facebook. Fale com a nossa equipe para entrar na lista."
           },
           {
             "q": "Como funciona a cobrança das mensagens da Meta?",
