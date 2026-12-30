@@ -27,7 +27,7 @@ const STRINGS: Record<Locale, {
       subheading: '15+ anos focados em verticais onde tecnologia faz diferença real.',
       items: [
         { icon: '🎓', title: 'Educação online (EAD)', body: 'Moodle hospedado e customizado, aplicativos próprios, integração com sistemas acadêmicos. Centenas de instituições atendidas no Brasil, Reino Unido e EUA.' },
-        { icon: '💬', title: 'Atendimento WhatsApp Empresarial', body: 'API Oficial Meta com nossa plataforma Voyia: sem markup, agentes ilimitados, integração com CRMs e ERPs brasileiros.' },
+        { icon: '💬', title: 'Atendimento WhatsApp Empresarial', body: 'API Oficial Meta com nossa plataforma Voyia: sem markup, até 5 atendentes, integração com CRMs e ERPs brasileiros.' },
         { icon: '🏥', title: 'Saúde e farmácia', body: 'Sistemas com filtros regulatórios específicos da área médica — onde começamos em 2010 com sistema de nutrição parenteral.' },
         { icon: '🛒', title: 'E-commerce e SaaS B2B', body: 'Hospedagem gerenciada, performance e otimização de conversão, alinhadas ao funil real do cliente.' },
         { icon: '📊', title: 'Marketing de performance', body: 'Google Ads, Meta Ads e LinkedIn Ads gerenciados internamente. Sem black box: você vê cada otimização e métrica.' },
@@ -73,7 +73,7 @@ const STRINGS: Record<Locale, {
       subheading: '15+ años enfocados en verticales donde la tecnología hace diferencia real.',
       items: [
         { icon: '🎓', title: 'Educación online (LMS)', body: 'Moodle alojado y customizado, apps propios, integración con sistemas académicos. Cientos de instituciones atendidas en España, Brasil, Reino Unido y EE.UU.' },
-        { icon: '💬', title: 'Atención WhatsApp Empresarial', body: 'API Oficial Meta con nuestra plataforma Voyia: sin markup, agentes ilimitados, integración con CRMs y ERPs.' },
+        { icon: '💬', title: 'Atención WhatsApp Empresarial', body: 'API Oficial Meta con nuestra plataforma Voyia: sin markup, hasta 5 agentes, integración con CRMs y ERPs.' },
         { icon: '🏥', title: 'Salud y farmacia', body: 'Sistemas con filtros regulatorios específicos del área médica — donde empezamos en 2010 con sistema de nutrición parenteral.' },
         { icon: '🛒', title: 'E-commerce y SaaS B2B', body: 'Alojamiento gestionado, performance y optimización de conversión, alineados al embudo real del cliente.' },
         { icon: '📊', title: 'Marketing de performance', body: 'Google Ads, Meta Ads y LinkedIn Ads gestionados internamente. Sin caja negra: ves cada optimización y métrica.' },
@@ -119,7 +119,7 @@ const STRINGS: Record<Locale, {
       subheading: '15+ years focused on verticals where technology makes a real difference.',
       items: [
         { icon: '🎓', title: 'Online education (LMS)', body: 'Hosted and customized Moodle, custom apps, integration with academic systems. Hundreds of institutions served across the US, Brazil, UK and Europe.' },
-        { icon: '💬', title: 'WhatsApp Business support', body: 'Meta Official API with our Voyia platform: no markup, unlimited agents, integration with CRMs and ERPs.' },
+        { icon: '💬', title: 'WhatsApp Business support', body: 'Meta Official API with our Voyia platform: no markup, up to 5 agents, integration with CRMs and ERPs.' },
         { icon: '🏥', title: 'Healthcare and pharmacy', body: 'Systems with regulation-specific filters — where we started in 2010 with a parenteral nutrition system.' },
         { icon: '🛒', title: 'E-commerce and B2B SaaS', body: 'Managed hosting, performance and conversion optimization, aligned with the real customer funnel.' },
         { icon: '📊', title: 'Performance marketing', body: 'Google Ads, Meta Ads and LinkedIn Ads managed in-house. No black box: you see every optimization and metric.' },
@@ -165,7 +165,7 @@ const STRINGS: Record<Locale, {
       subheading: '15+ years focused on verticals where technology makes a real difference.',
       items: [
         { icon: '🎓', title: 'Online education (LMS)', body: 'Hosted and customised Moodle, custom apps, integration with academic systems. Hundreds of institutions served across the UK, Brazil, the US and Europe.' },
-        { icon: '💬', title: 'WhatsApp Business support', body: 'Meta Official API with our Voyia platform: no markup, unlimited agents, integration with CRMs and ERPs.' },
+        { icon: '💬', title: 'WhatsApp Business support', body: 'Meta Official API with our Voyia platform: no markup, up to 5 agents, integration with CRMs and ERPs.' },
         { icon: '🏥', title: 'Healthcare and pharmacy', body: 'Systems with regulation-specific filters — where we started in 2010 with a parenteral nutrition system.' },
         { icon: '🛒', title: 'E-commerce and B2B SaaS', body: 'Managed hosting, performance and conversion optimisation, aligned with the real customer funnel.' },
         { icon: '📊', title: 'Performance marketing', body: 'Google Ads, Meta Ads and LinkedIn Ads managed in-house. No black box: you see every optimisation and metric.' },
