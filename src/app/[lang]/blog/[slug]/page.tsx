@@ -21,6 +21,7 @@ import {
 import { listPostTags, listPostFaqs } from "@/lib/db/taxonomy";
 import { founderSchema, isoDate, organizationId } from "@/lib/structured-data";
 import { buildToc } from "@/lib/toc";
+import { apontarPostsSemTraducao } from "@/lib/blog-links";
 import { assuntoDaCategoria, PRODUTO_BLOG, type AssuntoBlog } from "@/lib/blog-assunto";
 
 // Renderizado sob demanda, lendo o banco a cada request. O build roda em
@@ -251,7 +252,9 @@ export default async function BlogPostPage({
   const tags = listPostTags(post.id);
   const faqs = listPostFaqs(post.id, lang);
   const related = getRelatedPosts(post.id, post.category_id ?? null, lang, 3);
-  const { htmlWithIds, toc } = buildToc(post.content_html);
+  const { htmlWithIds, toc } = buildToc(
+    apontarPostsSemTraducao(post.content_html, lang, listPublishedLocalesForSlug),
+  );
   const assunto = assuntoDaCategoria(post.category_slug);
 
   const schemas = [
