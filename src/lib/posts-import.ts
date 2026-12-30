@@ -49,6 +49,7 @@ export const MONEY_PAGES: readonly string[] = [
   "/servicos/desenvolvimento",
   "/servicos/desenvolvimento-sites",
   "/servicos/consultoria",
+  "/servicos/ciberseguranca",
   // Salomão (SaaS escolar): página só em pt-BR.
   "/produtos/salomao",
   // FitTracker Gym (ERP de academias): página só em pt-BR, desde 14/12/2026.

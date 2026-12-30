@@ -83,6 +83,7 @@ const INSTITUTIONAL_PATHS = [
   "/servicos/desenvolvimento-sites",
   "/servicos/moodle",
   "/servicos/consultoria",
+  "/servicos/ciberseguranca",
   "/produtos",
   "/produtos/hospedagem-moodle",
   "/produtos/hospedagem-gerenciada",

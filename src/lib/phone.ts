@@ -281,6 +281,30 @@ export function maskCpfCnpj(input: string): string {
     .replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/, "$1.$2.$3/$4-$5");
 }
 
+/** CPF ou CNPJ para cadastro de interesse. Aceita o CNPJ com letras (empresas abertas desde julho de 2026). */
+export function validarDocumentoBr(input: string): boolean {
+  const d = input.toUpperCase().replace(/[^0-9A-Z]/g, "");
+  if (/^\d{11}$/.test(d)) return isValidCpf(d);
+  if (!/^[0-9A-Z]{12}\d{2}$/.test(d) || /^(\d)\1{13}$/.test(d)) return false;
+  // Mesmo módulo 11 do CNPJ numérico; o valor de cada caractere é o código ASCII menos 48.
+  const digito = (len: number): number => {
+    let soma = 0;
+    for (let i = 0; i < len; i++) soma += (d.charCodeAt(i) - 48) * (((len - 1 - i) % 8) + 2);
+    const r = soma % 11;
+    return r < 2 ? 0 : 11 - r;
+  };
+  return digito(12) === Number(d[12]) && digito(13) === Number(d[13]);
+}
+
+/** Máscara de CPF/CNPJ que preserva as letras do CNPJ novo. */
+export function maskDocumentoBr(input: string): string {
+  const d = input.toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 14);
+  if (/^\d{0,11}$/.test(d)) return maskCpfCnpj(d);
+  const fim = d.length > 12 ? `-${d.slice(12)}` : "";
+  const filial = d.length > 8 ? `/${d.slice(8, 12)}` : "";
+  return [d.slice(0, 2), d.slice(2, 5), d.slice(5, 8)].filter(Boolean).join(".") + filial + fim;
+}
+
 export function validateName(input: string): NameValidationResult {
   const trimmed = input.trim().replace(/\s+/g, " ");
   if (!trimmed) {

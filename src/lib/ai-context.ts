@@ -116,6 +116,7 @@ const SERVICE_PATHS = [
   ["development", "/servicos/desenvolvimento"],
   ["developmentSites", "/servicos/desenvolvimento-sites"],
   ["consultoria", "/servicos/consultoria"],
+  ["ciberseguranca", "/servicos/ciberseguranca"],
 ] as const;
 
 /** "Plataforma Moodle - Agathas Web | Especialistas em EAD" → "Plataforma Moodle — Especialistas em EAD". */

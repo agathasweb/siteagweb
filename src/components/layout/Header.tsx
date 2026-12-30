@@ -52,6 +52,7 @@ const LABELS: Record<Locale, Labels> = {
       { href: "/servicos/desenvolvimento-sites", label: "Desenvolvimento de Sites" },
       { href: "/servicos/moodle", label: "Moodle (LMS)" },
       { href: "/servicos/consultoria", label: "Consultoria TI" },
+      { href: "/servicos/ciberseguranca", label: "Cibersegurança" },
     ],
     productsMenu: [
       { href: "/produtos/hospedagem-moodle", label: "Hospedagem Moodle" },
@@ -89,6 +90,7 @@ const LABELS: Record<Locale, Labels> = {
       { href: "/servicos/desenvolvimento-sites", label: "Desarrollo de Sitios" },
       { href: "/servicos/moodle", label: "Moodle (LMS)" },
       { href: "/servicos/consultoria", label: "Consultoría TI" },
+      { href: "/servicos/ciberseguranca", label: "Ciberseguridad" },
     ],
     productsMenu: [
       { href: "/produtos/hospedagem-moodle", label: "Alojamiento Moodle" },
@@ -123,6 +125,7 @@ const LABELS: Record<Locale, Labels> = {
       { href: "/servicos/desenvolvimento-sites", label: "Website Development" },
       { href: "/servicos/moodle", label: "Moodle (LMS)" },
       { href: "/servicos/consultoria", label: "IT Consulting" },
+      { href: "/servicos/ciberseguranca", label: "Cybersecurity" },
     ],
     productsMenu: [
       { href: "/produtos/hospedagem-moodle", label: "Moodle Hosting" },
@@ -157,6 +160,7 @@ const LABELS: Record<Locale, Labels> = {
       { href: "/servicos/desenvolvimento-sites", label: "Website Development" },
       { href: "/servicos/moodle", label: "Moodle (LMS)" },
       { href: "/servicos/consultoria", label: "IT Consultancy" },
+      { href: "/servicos/ciberseguranca", label: "Cybersecurity" },
     ],
     productsMenu: [
       { href: "/produtos/hospedagem-moodle", label: "Moodle Hosting" },

@@ -128,6 +128,15 @@
             "CTO as a Service",
             "Consultoría en Moodle y Desarrollo"
           ]
+        },
+        "ciberseguranca": {
+          "title": "Ciberseguridad",
+          "description": "Encontramos los puntos débiles de tu web, servidor, correo y copias de seguridad, y ayudamos a corregir lo más urgente.",
+          "features": [
+            "Diagnóstico de seguridad",
+            "Protección mensual",
+            "Limpieza de web hackeada"
+          ]
         }
       },
       "schemaServiceType": "Servicios Digitales",
@@ -356,6 +365,12 @@
         }
       ],
       "cta": "Solicitar Presupuesto"
+    },
+    "ciberseguranca": {
+      "metadata": {
+        "title": "Ciberseguridad para Empresas - Agathas Web",
+        "description": "Diagnóstico de seguridad, protección mensual y limpieza de webs hackeadas para pymes. Informe claro, con lo que hay que corregir primero."
+      }
     }
   },
   "productsPages": {
@@ -1379,7 +1394,7 @@
       "sections": [
         {
           "heading": "1. Datos que Recopilamos",
-          "body": "Recopilamos información cuando rellenas formularios en nuestro sitio, incluyendo nombre, email, teléfono e información sobre tu proyecto. También recopilamos datos de navegación automáticamente mediante cookies y herramientas de analítica."
+          "body": "Recopilamos información cuando rellenas formularios en nuestro sitio, incluyendo nombre, email, teléfono, número de identificación fiscal (cuando el formulario lo pida) e información sobre tu proyecto. También recopilamos datos de navegación automáticamente mediante cookies y herramientas de analítica."
         },
         {
           "heading": "2. Cómo Usamos tus Datos",

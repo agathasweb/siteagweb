@@ -128,6 +128,15 @@
             "CTO as a Service",
             "Moodle & Development Consultancy"
           ]
+        },
+        "ciberseguranca": {
+          "title": "Cybersecurity",
+          "description": "We find the weak spots in your website, server, email and backups, and help you fix what is most urgent.",
+          "features": [
+            "Security assessment",
+            "Monthly protection",
+            "Hacked website cleanup"
+          ]
         }
       },
       "schemaServiceType": "Digital Services",
@@ -356,6 +365,12 @@
         }
       ],
       "cta": "Request a Quote"
+    },
+    "ciberseguranca": {
+      "metadata": {
+        "title": "Cybersecurity for Small Businesses - Agathas Web",
+        "description": "Security assessment, monthly protection and hacked website cleanup for small and mid-sized businesses. A clear report on what to fix first."
+      }
     }
   },
   "productsPages": {
@@ -1379,7 +1394,7 @@
       "sections": [
         {
           "heading": "1. Data We Collect",
-          "body": "We collect information when you fill out forms on our site, including name, email, phone number and information about your project. We also collect navigation data automatically through cookies and analytics tools."
+          "body": "We collect information when you fill out forms on our site, including name, email, phone number, company number (when the form asks for it) and information about your project. We also collect navigation data automatically through cookies and analytics tools."
         },
         {
           "heading": "2. How We Use Your Data",

@@ -33,6 +33,8 @@ const ETIQUETA: Partial<Record<ProdutoLead, string>> = { abdom: "abdom", balsamo
 
 export function etiquetaDoProduto(originPage: string | null | undefined): string | null {
   const pagina = (originPage ?? "").toLowerCase();
+  // Cibersegurança só tem a etiqueta: no WhatsApp o primeiro contato é o modelo geral (não há modelo próprio).
+  if (pagina.includes("/servicos/ciberseguranca")) return "ciberseguranca";
   const produto = POR_PAGINA.find(([trecho]) => pagina.includes(trecho))?.[1];
   return (produto && ETIQUETA[produto]) ?? null;
 }

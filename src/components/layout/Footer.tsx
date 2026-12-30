@@ -37,6 +37,7 @@ type FooterLabels = {
     moodlePlatform: string;
     development: string;
     consulting: string;
+    cybersecurity: string;
     moodleHosting: string;
     managedHosting: string;
     voyia: string;
@@ -66,6 +67,7 @@ const LABELS: Record<Locale, FooterLabels> = {
       moodlePlatform: "Plataforma Moodle",
       development: "Desenvolvimento",
       consulting: "Consultoria",
+      cybersecurity: "Cibersegurança",
       moodleHosting: "Hospedagem Moodle",
       managedHosting: "Hospedagem Gerenciada",
       voyia: "Voyia",
@@ -93,6 +95,7 @@ const LABELS: Record<Locale, FooterLabels> = {
       moodlePlatform: "Plataforma Moodle",
       development: "Desarrollo",
       consulting: "Consultoría",
+      cybersecurity: "Ciberseguridad",
       moodleHosting: "Alojamiento Moodle",
       managedHosting: "Alojamiento Gestionado",
       voyia: "Voyia",
@@ -120,6 +123,7 @@ const LABELS: Record<Locale, FooterLabels> = {
       moodlePlatform: "Moodle Platform",
       development: "Development",
       consulting: "Consulting",
+      cybersecurity: "Cybersecurity",
       moodleHosting: "Moodle Hosting",
       managedHosting: "Managed Hosting",
       voyia: "Voyia",
@@ -147,6 +151,7 @@ const LABELS: Record<Locale, FooterLabels> = {
       moodlePlatform: "Moodle Platform",
       development: "Development",
       consulting: "Consultancy",
+      cybersecurity: "Cybersecurity",
       moodleHosting: "Moodle Hosting",
       managedHosting: "Managed Hosting",
       voyia: "Voyia",
@@ -230,6 +235,7 @@ export default function Footer({
               <li><Link href="/servicos/moodle" className="text-gray-300 hover:text-white transition-colors">{t.links.moodlePlatform}</Link></li>
               <li><Link href="/servicos/desenvolvimento" className="text-gray-300 hover:text-white transition-colors">{t.links.development}</Link></li>
               <li><Link href="/servicos/consultoria" className="text-gray-300 hover:text-white transition-colors">{t.links.consulting}</Link></li>
+              <li><Link href="/servicos/ciberseguranca" className="text-gray-300 hover:text-white transition-colors">{t.links.cybersecurity}</Link></li>
             </ul>
           </div>
 
