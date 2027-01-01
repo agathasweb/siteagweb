@@ -11,6 +11,7 @@ import MedicaoSalomao from '@/components/salomao/MedicaoSalomao'
 import { Compra, Confianca, Perguntas, TabelaPrecos } from '@/components/salomao/lp/Secoes'
 import { AntesDepois, AppFamilia, Avisos, ComoComeca, CtaFinal, Extras, FAQ_VENDA, FaixaConfianca, GestaoEscolar, HeroVenda, PortariaVenda, TudoNumApp, diasDeOferta, VagasLancamento } from '@/components/salomao/lp/Venda'
 import { getRecaptchaSiteKey } from '@/lib/recaptcha'
+import CalculadoraPrejuizo from '@/components/produto/CalculadoraPrejuizo'
 import JsonLd from '@/components/JsonLd'
 import { pageSchemas } from '@/lib/structured-data'
 import { vagasLancamento } from '@/lib/db/salomao'
@@ -78,6 +79,7 @@ export default async function SalomaoPage({ params, searchParams }: PageProps<'/
       <PortariaVenda />
       <AppFamilia />
       <GestaoEscolar />
+      <CalculadoraPrejuizo produto="salomao" claro acao={<>{demo('Testar grátis agora')}{whats('calculadora', 'Falar com um especialista')}</>} />
       <Confianca acao={<>{demo('Testar grátis agora')}{whats('confiança', 'Falar com um especialista')}</>} />
       <ComoComeca acao={<>{demo('Começar pelo teste grátis')}{whats('migração', 'Tirar dúvidas sobre a migração')}</>} />
       <Compra titulo={oferta ? 'Assine até 31/12 com 30% de desconto' : 'Comece hoje'} texto={<>

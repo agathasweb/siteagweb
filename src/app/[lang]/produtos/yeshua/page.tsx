@@ -11,6 +11,7 @@ import WhatsAppCta from "@/components/whatsapp/WhatsAppCta";
 import AnaliseForm, { type AnaliseLabels } from "./AnaliseForm";
 import { getRecaptchaSiteKey } from "@/lib/recaptcha";
 import { WHATSAPP_MODAL_LABELS } from "@/lib/whatsapp-modal-labels";
+import CalculadoraPrejuizo from "@/components/produto/CalculadoraPrejuizo";
 import JsonLd from "@/components/JsonLd";
 import { pageSchemas } from "@/lib/structured-data";
 
@@ -740,6 +741,13 @@ export default async function YeshuaPage({ params }: PageProps<"/[lang]/produtos
           <p className="text-center text-sm text-gray-400 mt-10 max-w-3xl mx-auto">{x.roi.note}</p>
         </div>
       </section>
+
+      {lang === "pt-BR" && (
+        <CalculadoraPrejuizo
+          produto="yeshua"
+          acao={<a href="#analise" className="inline-flex items-center justify-center rounded-lg bg-amber-500 px-6 py-3.5 font-bold text-black transition-colors hover:bg-amber-400">{x.hero.ctaPrimary}</a>}
+        />
+      )}
 
       {/* Integrações */}
       <section className="py-24 bg-black">

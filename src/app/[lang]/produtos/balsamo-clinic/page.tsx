@@ -15,6 +15,7 @@ const TITULO = "Balsamo Clinic — sistema para clínicas médicas e odontológi
 const PRODUTO: ProdutoInteresse = {
   nome: "Balsamo Clinic",
   categoria: "balsamo",
+  calculadora: "balsamo",
   path: "/produtos/balsamo-clinic",
   tituloSchema: "Balsamo Clinic — Sistema para clínicas médicas e odontológicas",
   descricao: "Sistema para clínicas médicas e odontológicas: agendamento online, confirmação, senhas e chamada na TV, prontuário e financeiro, com a marca da sua clínica.",

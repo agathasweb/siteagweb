@@ -10,6 +10,7 @@ import ViewContentVoyia from '@/components/meta/ViewContentVoyia'
 import { getRecaptchaSiteKey } from '@/lib/recaptcha'
 import { WHATSAPP_MODAL_LABELS } from '@/lib/whatsapp-modal-labels'
 import { getPlan } from '@/lib/asaas/plans'
+import CalculadoraPrejuizo from '@/components/produto/CalculadoraPrejuizo'
 import JsonLd from '@/components/JsonLd'
 import { pageSchemas } from '@/lib/structured-data'
 
@@ -165,6 +166,23 @@ export default async function VoyiaPage({ params }: PageProps<'/[lang]/produtos/
           </div>
         </div>
       </section>
+
+      {brOnly && (
+        <CalculadoraPrejuizo
+          produto="voyia"
+          acao={
+            <WhatsAppCta
+              label="Quero recuperar essas vendas"
+              prefillMessage="Olá! Fiz a conta na página do Voyia e quero melhorar o meu atendimento."
+              ctaContext="voyia-calculadora"
+              locale={lang}
+              recaptchaSiteKey={recaptchaSiteKey}
+              modalLabels={modalLabels}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-500 px-6 py-3.5 font-bold text-black transition-colors hover:bg-green-400"
+            />
+          }
+        />
+      )}
 
       {/* Features */}
       <section className="py-24 bg-voyia-dark">

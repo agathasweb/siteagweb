@@ -15,6 +15,7 @@ const TITULO = "Abdom — sistema para escritório de advocacia | Agathas Web"
 const PRODUTO: ProdutoInteresse = {
   nome: "Abdom",
   categoria: "abdom",
+  calculadora: "abdom",
   path: "/produtos/abdom",
   tituloSchema: "Abdom — Sistema de gestão para escritórios de advocacia",
   descricao: "Sistema para escritórios de advocacia: publicações da sua OAB em 89 tribunais, prazos contados dia por dia, processos, peças, agenda e financeiro com a marca do escritório.",

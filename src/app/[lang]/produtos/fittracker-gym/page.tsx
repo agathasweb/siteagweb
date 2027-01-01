@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { buildPageMetadata } from '@/lib/i18n'
 import { getRecaptchaSiteKey } from '@/lib/recaptcha'
 import RecaptchaProvider from '@/components/RecaptchaProvider'
+import CalculadoraPrejuizo from '@/components/produto/CalculadoraPrejuizo'
 import JsonLd from '@/components/JsonLd'
 import { pageSchemas } from '@/lib/structured-data'
 import InteresseFitTracker from '@/components/fittracker/InteresseFitTracker'
@@ -155,6 +156,8 @@ export default async function FitTrackerGymPage({ params }: PageProps<'/[lang]/p
           </div>
         </div>
       </section>
+
+      <CalculadoraPrejuizo produto="fittracker" acao={<a href="#interesse" className={botao}>Quero na minha academia</a>} />
 
       <section id="planos" className="scroll-mt-24 border-t border-gray-800 py-20">
         <div className="mx-auto max-w-6xl px-6">

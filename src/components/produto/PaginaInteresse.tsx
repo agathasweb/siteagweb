@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { getRecaptchaSiteKey } from "@/lib/recaptcha";
 import RecaptchaProvider from "@/components/RecaptchaProvider";
+import CalculadoraPrejuizo from "@/components/produto/CalculadoraPrejuizo";
+import type { ProdutoCalculadora } from "@/lib/calculadora-prejuizo";
 import JsonLd from "@/components/JsonLd";
 import { pageSchemas } from "@/lib/structured-data";
 import { buildWhatsAppUrl } from "@/lib/contact";
@@ -11,6 +13,7 @@ interface Tela { src: string; w: number; h: number; alt: string }
 export interface ProdutoInteresse {
   nome: string;
   categoria: string;
+  calculadora: ProdutoCalculadora;
   path: string;
   tituloSchema: string;
   descricao: string;
@@ -77,6 +80,11 @@ export default function PaginaInteresse({ p }: { p: ProdutoInteresse }) {
           </div>
         </div>
       </section>
+
+      <CalculadoraPrejuizo
+        produto={p.calculadora}
+        acao={<a href="#interesse" className="rounded-lg bg-voyia-blue px-6 py-3.5 text-center font-bold text-white hover:opacity-90">Tenho interesse</a>}
+      />
 
       {p.destaques.map((d, i) => (
         <section key={d.titulo} className="border-t border-gray-800 py-20">
